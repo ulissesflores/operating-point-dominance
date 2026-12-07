@@ -1,7 +1,35 @@
-"""Results contract: the paper's numbers are assertions, not prose.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Results contract: the paper's thesis numbers are assertions, not prose.
 
-Every quantitative claim family the paper makes must hold in output/results.json —
-numbers in the prose equal numbers in the run, or the suite fails.
+Purpose
+-------
+Every quantitative claim family of the sealed run (threshold swing, uncensored tie, censored-
+grid artifact, bootstrap block, closed-form prior shift, confusion matrices) must hold in
+``output/results.json``.
+
+Inputs
+------
+``output/results.json`` and ``output/priorshift_bug_verification.json``. Skipped when the run
+outputs are absent.
+
+Outputs
+-------
+Pass/fail per claim family.
+
+How to run
+----------
+``python -m pytest tests/test_results.py -q``.
+
+Status
+------
+Registered checks on the sealed outputs; the printed numbers that have an output key are
+covered one by one in ``tests/test_paper_numbers.py``.
+
+Author
+------
+Carlos Ulisses Flores (Codex Hash Ltda.), ORCID 0000-0002-6034-7765.
+Repository: https://github.com/ulissesflores/operating-point-dominance
 """
 
 import json
@@ -17,10 +45,38 @@ pytestmark = pytest.mark.skipif(not RESULTS.exists(), reason="run not executed y
 
 @pytest.fixture(scope="module")
 def results():
+    """Load the sealed run results.
+
+    Returns
+    -------
+    dict
+        Parsed content of ``output/results.json``.
+
+    """
     return json.loads(RESULTS.read_text(encoding="utf-8"))
 
 
 def _metric(results, model):
+    """Return the metric row of one model.
+
+    Parameters
+    ----------
+    results : dict
+        Parsed ``output/results.json``.
+    model : str
+        Model label as written in the metrics table.
+
+    Returns
+    -------
+    dict
+        The metric row for that model.
+
+    Raises
+    ------
+    KeyError
+        If no row has that model label.
+
+    """
     for m in results["metrics"]:
         if m["model"] == model:
             return m
@@ -67,6 +123,14 @@ def test_censored_artifact_documented(results):
 
 
 def test_supervised_beat_unsupervised(results):
+    """The supervised MLP outperforms both unsupervised detectors on F1.
+
+    Parameters
+    ----------
+    results : dict
+        Parsed ``output/results.json``.
+
+    """
     mlp = _metric(results, "MLP_test@t*unc")["f1"]
     ae = _metric(results, "AE_test@F1")["f1"]
     iforest = _metric(results, "IF_test@F1")["f1"]
@@ -74,13 +138,20 @@ def test_supervised_beat_unsupervised(results):
 
 
 def test_bootstrap_block_is_complete(results):
+    """Both bootstrap regimes keep 9,900+ effective replicates and a CI narrower than the swing.
+
+    Parameters
+    ----------
+    results : dict
+        Parsed ``output/results.json``.
+
+    """
     for regime in ("censored_v32_grid", "uncensored_primary"):
         b = results["bootstrap_mlp_vs_lr_test"][regime]
         assert b["n_replicates_effective"] >= 9900
         lo, hi = b["delta_f1_ci"]
         assert lo < hi
-    swing = (_metric(results, "MLP_test@t*unc")["f1"]
-             - _metric(results, "MLP_test@0.5")["f1"])
+    swing = _metric(results, "MLP_test@t*unc")["f1"] - _metric(results, "MLP_test@0.5")["f1"]
     b = results["bootstrap_mlp_vs_lr_test"]["uncensored_primary"]
     assert (b["delta_f1_ci"][1] - b["delta_f1_ci"][0]) < swing
 
@@ -109,6 +180,7 @@ def test_confusion_matrices_consistent_with_metrics(results):
 
 
 def test_corrected_prior_shift_reaches_nominal_prevalence():
+    """The corrected prior shift hits the target prevalence; the superseded one stays near 0.2%."""
     path = ROOT / "output" / "priorshift_bug_verification.json"
     if not path.exists():
         pytest.skip("verification script not run")
@@ -120,12 +192,21 @@ def test_corrected_prior_shift_reaches_nominal_prevalence():
 
 
 def test_v14_dominates_permutation_importance(results):
+    """Feature V14 leads permutation importance by more than a factor of two.
+
+    Parameters
+    ----------
+    results : dict
+        Parsed ``output/results.json``.
+
+    """
     imp = results["permutation_importance_top20"]
     assert imp[0]["feature"] == "V14"
     assert imp[0]["importance"] > 2 * imp[1]["importance"]
 
 
 def test_every_figure_has_pdf_and_svg():
+    """Every figure is shipped in both PDF and SVG, with at least seven figures."""
     fig_dir = ROOT / "output" / "figures"
     if not fig_dir.exists():
         pytest.skip("figures not generated")

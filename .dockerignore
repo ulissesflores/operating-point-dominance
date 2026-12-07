@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Keeps the build context small and free of local files: the 150 MB dataset (downloaded
+# and hash-checked by scripts/get_data.py when needed), version control, caches and
+# virtual environments. Everything the tests and the replication scripts read is kept.
+.git
+.venv
+data/
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.DS_Store
+.profile

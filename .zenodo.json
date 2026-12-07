@@ -1,6 +1,6 @@
 {
-  "title": "O limiar importa mais que o modelo: dominância do ponto de operação na detecção de fraude em cartões — paper + replication package",
-  "description": "Estudo de caso confirmatório e auditável no benchmark ULB/Worldline: decomposição do desempenho operacional em efeito do ponto de operação (limiar de decisão) versus efeito da escolha de arquitetura (MLP, Regressão Logística, Autoencoder, Isolation Forest), sob protocolo sem vazamento de pré-processamento, com bootstrap pareado, estudo multi-seed de variância de treino, forense de protocolo (censura de grade de limiares; defeito de prior-shift) e reprodutibilidade determinística verificada (manifest + SHA-256). Paper em português (PT-BR) com abstract em inglês.",
+  "title": "When the threshold matters more than the model: class reweighting and operating-point dominance in card fraud detection — paper + replication package",
+  "description": "Credit-card fraud detection is a rare-class problem — in the public ULB/Worldline benchmark, 0.173% of 284,807 transactions — and the literature disputes which architecture detects best. This study measures how much of operational performance comes from architecture and how much from the decision threshold (the operating point) chosen on validation under reweighting. Four families — Multi-Layer Perceptron (MLP), Logistic Regression (LR), Autoencoder, and Isolation Forest — are compared under an auditable, leakage-free protocol. Under reweighting, moving the MLP threshold from .5 to the validation optimum raises test F1 from .267 to .812 (+.545): about 10 times the architecture gap against the edge of the confidence interval (about 80 at the point); the ratio is not commensurable (the threshold corrects a misconfiguration; architecture compares optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055, +.042]); but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6% of replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact of a threshold grid truncated at .99. An additional analysis outside the sealed protocol, without reweighting, reverses the picture: the threshold stops mattering (F1 of .855 at .5 and .847 at the optimum) and the MLP beats LR (ΔF1 = +.097 [+.043, +.156]). The conclusion is conditional: cost reweighting couples threshold and architecture, and the operating point should be an auditable artifact.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -22,7 +22,7 @@
     "credit card fraud",
     "class imbalance"
   ],
-  "language": "por",
+  "language": "eng",
   "related_identifiers": [
     {
       "relation": "isSupplementTo",

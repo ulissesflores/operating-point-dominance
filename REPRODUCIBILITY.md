@@ -64,33 +64,69 @@ delta, and the ordering of the four families.
 
 The published results were produced on **Python 3.11.15 (CPython), macOS-26.6
 arm64**, recorded in `runs/20260704T204343Z/manifest.json`. CI additionally runs
-the suite on Linux under Python 3.11 and 3.12.
+the suite on Linux under Python 3.11 (the pinned stack targets 3.11 only).
 
-Cost note: step 4 of the protocol (`multiseed_mlp.py --n-seeds 20`) is the
-expensive one, ~25 min CPU, and is opt-in — `run_all.py` skips it unless asked.
+Cost note: step 4 of the protocol (`multiseed_mlp.py --n-seeds 20`, ~25 min CPU) and the
+section 6.7 arm (`scripts/v120/noweight_arm.py`, ~10 min CPU) are opt-in — `run_all.py` skips
+them unless asked (`--with-multiseed`, `--with-noweight`).
 
-## Test suite — 33 invariants
+## The section 6.7 arm: post hoc, outside the sealed run
+
+Paper section 6.7 reports an additional analysis of version 1.2.0 that removes the cost
+reweighting (`pos_weight` set to 1 in the MLP, no `class_weight` in the Logistic Regression)
+and keeps everything else of the sealed run: same partition, scaler, architectures, threshold
+rule, paired bootstrap (10,000 replicates, seed 42) and 20 training seeds. It is **not
+pre-registered** and is **not** covered by `runs/20260704T204343Z/checksums.sha256`.
+
+| Item | Where |
+|---|---|
+| Script | `scripts/v120/noweight_arm.py` (writes only `output/v120/noweight_arm.json`) |
+| Output | `output/v120/noweight_arm.json` |
+| Seal of the arm | `output/v120/SHA256SUMS` (script and output, paths relative to the repository root) |
+| Control | the reweighted MLP, retrained by the same script, reproduces the sealed test F1 at the uncensored threshold (`control_weighted_mlp.abs_diff` = 0.0) |
+| Cost | about 10 min of CPU (580 s measured) |
+| Environment | Python 3.11.18, torch 2.6.0, scikit-learn 1.6.1, numpy 2.0.2, pandas 2.2.2 (the pinned libraries of `requirements.lock`; the sealed run recorded Python 3.11.15) |
+
+```bash
+python run_all.py --seals-only           # verifies the sealed-run seal AND the arm's seal
+python run_all.py --with-noweight        # re-runs the pipeline and the arm (needs the dataset)
+python scripts/v120/noweight_arm.py      # re-runs only the arm
+```
+
+A re-run of the arm rewrites `output/v120/noweight_arm.json`; `runtime_seconds` and
+`environment` change, so the hash in `output/v120/SHA256SUMS` will differ while the content
+does not. A re-run of the script from a clean copy of this tree on 2026-11-30 reproduced every
+other field of the committed file. `python verify_paper_numbers.py` checks each number printed
+in the two editions against the outputs of both runs (see `paper_numbers.json`).
+
+## Test suite
+
+947 tests are collected. Without `data/creditcard.csv`, 9 of them are
+skipped (they read the dataset) and 938 run; CI downloads the dataset, so nothing is skipped there.
 
 | File | Tests | Covers |
 |---|---|---|
 | `tests/test_data.py` | 3 | dataset SHA-256 anchor, shape and prevalence, column set |
 | `tests/test_protocol.py` | 5 | split sizes and stratification, scaler fit on train only, `pos_weight` = class ratio, no SMOTE anywhere — the leakage classes are excluded by construction, and the tests assert it |
 | `tests/test_results.py` | 10 | the thesis itself: threshold swing dominates, uncensored gap is a tie within noise, the censored-grid artifact, bootstrap block complete, closed-form prior shift vs. Monte Carlo, confusion matrices consistent with the reported metrics |
-| `tests/test_metadata.py` | 2 | the version agrees across `CITATION.cff`, `.zenodo.json`, `codemeta.json` and `pyproject.toml`, and with the CHANGELOG — a three-of-four bump would ship an **immutable** Zenodo deposit showing the wrong version |
-| `tests/test_export.py` | 13 | published-DOCX contract, checked on **both editions** (PT-BR and EN): page breaks, keep-together, bibliography style and hanging indent, no confidential strings — including the academic affiliation removed in 1.1.0 — figures numbered in mention order, and that the two editions are genuinely different documents |
+| `tests/test_metadata.py` | 1 | the version agrees across `CITATION.cff`, `.zenodo.json`, `codemeta.json` and `pyproject.toml` — a three-of-four bump would ship an **immutable** Zenodo deposit showing the wrong version |
+| `tests/test_export.py` | 11 | published-DOCX contract, checked on **both editions** (PT-BR and EN): page breaks, keep-together, bibliography style and hanging indent, figures numbered in mention order, and that the two editions are genuinely different documents |
+| `tests/test_paper_numbers.py` | 671 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 171 numbers, 666 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text; the recorded hashes of scripts and outputs are unchanged |
+| `tests/test_brand.py` | 246 | every number drawn on the README artwork (banner, finding cards, results chart; five languages) is a number the paper prints, in the locale of the language, and equals the committed output value rendered in the same shape; the 30 SVG and 2 lockup PNG files exist; regenerating the artwork twice gives identical files, equal to the committed ones (skipped without matplotlib 3.11 or newer); `docs/findings.md` restates the same values |
 
 ## What cannot be fixed inside this package
 
 `runs/20260704T204343Z/checksums.sha256` seals the scripts themselves. Editing a
 sealed script without re-running the experiment breaks the data-to-results
 chain, so the following are **declared debt, scheduled for the next re-run**
-rather than patched out of band (see [`CHANGELOG.md`](CHANGELOG.md) § declared
-debt):
+rather than patched out of band (file by file in
+[`docs/code-reference.md`](docs/code-reference.md)):
 
 - The dead `datahub.io` mirror in `scripts/get_data.py` (the primary mirror
   answers `200`; the script tries them in order, so replication is unaffected).
-- Docstring coverage at 50% (41/82) and 13 `ruff` findings, reported by an
-  informational CI job rather than enforced.
+- Docstring coverage at 63.8% (30 of 47 definitions) and 25 `ruff` findings, all inside
+  the seven sealed scripts (measured 2026-11-30), reported by an informational CI job
+  rather than enforced.
 - `scripts/make_run.py` hardcodes the authoring repository in the manifest's
   `git.repository_url`, so the sealed run record names the private repository
   and internal path where the experiment was executed on 2026-07-04. That is the

@@ -8,13 +8,31 @@ authors:
     orcid: "https://orcid.org/0000-0002-6034-7765"
     affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
 version: "1.1.0"
-date-released: "2026-08-01"
+date-released: "2026-08-02"
 # doi is the Zenodo concept (umbrella) DOI 10.5281/zenodo.21708708 — it always resolves to
 # the latest deposited version, so it stays correct as versions are added. Release 1.0.0 was
 # archived as Version DOI 10.5281/zenodo.21708709; each later release gets its own.
 doi: "10.5281/zenodo.21708708"
 repository-code: "https://github.com/ulissesflores/operating-point-dominance"
 license: Apache-2.0
+abstract: >-
+  Credit-card fraud detection is a rare-class problem — in the public ULB/Worldline benchmark,
+  0.173% of 284,807 transactions — and the literature disputes which architecture detects best.
+  This study measures how much of operational performance comes from architecture and how much
+  from the decision threshold (the operating point) chosen on validation under reweighting. Four
+  families — Multi-Layer Perceptron (MLP), Logistic Regression (LR), Autoencoder, and Isolation
+  Forest — are compared under an auditable, leakage-free protocol. Under reweighting, moving the
+  MLP threshold from .5 to the validation optimum raises test F1 from .267 to .812 (+.545): about
+  10 times the architecture gap against the edge of the confidence interval (about 80 at the
+  point); the ratio is not commensurable (the threshold corrects a misconfiguration; architecture
+  compares optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055,
+  +.042]); but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6%
+  of replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact
+  of a threshold grid truncated at .99. An additional analysis outside the sealed protocol,
+  without reweighting, reverses the picture: the threshold stops mattering (F1 of .855 at .5 and
+  .847 at the optimum) and the MLP beats LR (ΔF1 = +.097 [+.043, +.156]). The conclusion is
+  conditional: cost reweighting couples threshold and architecture, and the operating point should
+  be an auditable artifact.
 keywords:
   - fraud detection
   - rare class
@@ -24,7 +42,7 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "O limiar importa mais que o modelo: dominância do ponto de operação na detecção de fraude em cartões: um estudo de caso confirmatório e auditável no benchmark ULB/Worldline"
+  title: "When the threshold matters more than the model: class reweighting and operating-point dominance in card fraud detection"
   authors:
     - family-names: "Flores"
       given-names: "Carlos Ulisses"
@@ -33,4 +51,100 @@ preferred-citation:
   year: 2026
   doi: "10.5281/zenodo.21708708"
   languages:
-    - pt
+    - en
+  notes: "Also published in Brazilian Portuguese as: Quando o limiar importa mais que o modelo: reponderação e ponto de operação na detecção de fraude em cartões."
+references:
+  - type: article
+    title: "Balancing the scales: A comprehensive study on tackling class imbalance in binary classification"
+    authors:
+      - family-names: "Abdelhamid"
+        given-names: "Mohamed"
+      - family-names: "Desai"
+        given-names: "Abhyuday"
+    year: 2024
+    doi: "10.48550/arXiv.2409.19751"
+    journal: "arXiv"
+  - type: conference-paper
+    title: "Accounting for variance in machine learning benchmarks"
+    authors:
+      - family-names: "Bouthillier"
+        given-names: "Xavier"
+      - family-names: "Delaunay"
+        given-names: "Pierre"
+      - family-names: "Bronzi"
+        given-names: "Mirko"
+      - family-names: "Trofimov"
+        given-names: "Assya"
+      - family-names: "Nichyporuk"
+        given-names: "Brennan"
+      - family-names: "Szeto"
+        given-names: "Justin"
+      - family-names: "Mohammadi Sepahvand"
+        given-names: "N."
+      - family-names: "Raff"
+        given-names: "Edward"
+      - family-names: "Madan"
+        given-names: "Kanika"
+      - family-names: "Voleti"
+        given-names: "Vikram"
+      - family-names: "Ebrahimi Kahou"
+        given-names: "S."
+      - family-names: "Michalski"
+        given-names: "Vincent"
+      - family-names: "Serdyuk"
+        given-names: "Dmitriy"
+      - family-names: "Arbel"
+        given-names: "Tal"
+      - family-names: "Pal"
+        given-names: "Chris"
+      - family-names: "Varoquaux"
+        given-names: "Gaël"
+      - family-names: "Vincent"
+        given-names: "Pascal"
+    year: 2021
+    doi: "10.48550/arXiv.2103.03098"
+    collection-title: "Proceedings of Machine Learning and Systems"
+    volume: 3
+  - type: article
+    title: "Classifier technology and the illusion of progress"
+    authors:
+      - family-names: "Hand"
+        given-names: "David J."
+    year: 2006
+    doi: "10.1214/088342306000000060"
+    journal: "Statistical Science"
+    volume: 21
+    issue: 1
+    start: 1
+    end: 14
+  - type: article
+    title: "Data leakage and deceptive performance: A critical examination of credit card fraud detection methodologies"
+    authors:
+      - family-names: "Hayat"
+        given-names: "Khizar"
+      - family-names: "Magnier"
+        given-names: "Baptiste"
+    year: 2025
+    doi: "10.3390/math13162563"
+    journal: "Mathematics"
+    volume: 13
+    issue: 16
+    number: "2563"
+  - type: article
+    title: "The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression"
+    authors:
+      - family-names: "van den Goorbergh"
+        given-names: "Ruben"
+      - family-names: "van Smeden"
+        given-names: "Maarten"
+      - family-names: "Timmerman"
+        given-names: "Dirk"
+      - family-names: "Van Calster"
+        given-names: "Ben"
+    year: 2022
+    doi: "10.1093/jamia/ocac093"
+    journal: "Journal of the American Medical Informatics Association"
+    volume: 29
+    issue: 9
+    start: 1525
+    end: 1534

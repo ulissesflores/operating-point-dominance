@@ -3,11 +3,13 @@ Copyright 2026 Carlos Ulisses Flores, Codex Hash Research Laboratory.
 
 This repository is dual-licensed:
 
-  * Source code (scripts/, tests/, run_all.py) — Apache License 2.0.
+  * Source code (scripts/, tests/, run_all.py, verify_paper_numbers.py, colab/, .github/,
+    assets/brand/make_brand.py) — Apache License 2.0.
     See LICENSE and LICENSES/Apache-2.0.txt.
 
-  * Paper text and figures (docs/paper/*, output/figures/*) — Creative Commons
-    Attribution 4.0 International (CC BY 4.0). See LICENSES/CC-BY-4.0.txt.
+  * Paper text and figures (docs/paper/*, output/figures/*), documentation, and the README
+    artwork (assets/brand/*.svg, assets/demo/*.gif) — Creative Commons Attribution 4.0
+    International (CC BY 4.0). See LICENSES/CC-BY-4.0.txt.
 
 Third-party data — NOT redistributed here:
 
@@ -23,3 +25,7 @@ Third-party data — NOT redistributed here:
 
 The derived outputs in output/ (results.json, scores, tables, figures) are
 products of this code over that data and fall under the licensing above.
+
+The Codex Hash Research Laboratory mark (docs/assets/codex-hash-lockup-stacked@2x.png and
+assets/brand/lab-lockup-light.png, the laboratory's original files, and assets/brand/lab-lockup-dark.png,
+derived from the light one) is the one exception: all rights reserved; it is outside the Apache-2.0 and CC-BY-4.0 licenses.

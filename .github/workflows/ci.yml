@@ -1,3 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Continuous integration for operating-point-dominance.
+# Purpose: on every push and pull request, (1) download the dataset and check its SHA-256,
+# (2) run the full test suite, (3) verify both seals (the sealed run
+# runs/20260704T204343Z/checksums.sha256 and the section 6.7 arm output/v120/SHA256SUMS),
+# (4) check every number printed in the paper against the outputs, (5) run the REUSE
+# licensing lint. On pushes to main it also attests the two seal files (build provenance).
+# An informational job reports lint and docstring coverage.
+# Author: Carlos Ulisses Flores (Codex Hash Ltda.), ORCID 0000-0002-6034-7765.
+# Repository: https://github.com/ulissesflores/operating-point-dominance
 name: ci
 
 on:
@@ -5,45 +17,89 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: read-only by default; only the attest job widens it.
+permissions:
+  contents: read
+
 jobs:
   verify:
-    name: tests + sealed-run integrity
+    name: tests + seals + paper numbers + REUSE
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: ${{ matrix.python-version }}
+          persist-credentials: false
+      # Python 3.11 only. requirements.lock pins the exact environment of the sealed run
+      # (CPython 3.11.15, torch 2.6.0, numpy 2.0.2, ...) and pyproject.toml declares
+      # requires-python ">=3.11,<3.12"; the pinned stack was never tested on 3.12, so the
+      # matrix does not claim it.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
       - name: Install deps
         run: pip install -r requirements.txt
       - name: Syntax check
         run: python -m compileall -q scripts tests
-      - name: Test suite
-        run: python -m pytest tests/ -q
-      # The run manifest seals every script and output of the published run. Any
-      # edit to a sealed file without a re-run breaks the chain — this check is
-      # what makes that failure loud instead of silent.
-      # The dataset itself is sealed separately (checksums-data.sha256) and is NOT
-      # redistributed, so this manifest covers only files present in the repo.
-      - name: Sealed-run integrity (scripts, configs, outputs)
-        run: sha256sum -c runs/20260704T204343Z/checksums.sha256
+      # Downloads data/creditcard.csv from a public mirror and checks its SHA-256 against
+      # configs/run.json. If every mirror fails or the hash differs the script exits non-zero
+      # and the job fails: the dataset tests must never be skipped silently.
+      - name: Download dataset and check its SHA-256
+        run: python scripts/get_data.py
+      # With the dataset present nothing is skipped: 947 tests.
+      - name: Test suite (full)
+        run: python -m pytest -q
+      # The run manifest seals every script and output of the published run, and
+      # output/v120/SHA256SUMS seals the section 6.7 arm. Any edit to a sealed file without a
+      # re-run breaks the chain; this check makes that failure loud instead of silent.
+      - name: Seals (sealed run and section 6.7 arm)
+        run: |
+          shasum -a 256 -c runs/20260704T204343Z/checksums.sha256
+          shasum -a 256 -c output/v120/SHA256SUMS
+      - name: Paper numbers against outputs
+        run: python verify_paper_numbers.py
+      - name: REUSE lint
+        run: |
+          pip install "reuse[charset-normalizer]==6.3.0"
+          reuse lint
+
+  attest:
+    name: build provenance of the seals
+    needs: verify
+    # Only on pushes to main: pull requests from forks get no write token.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Attest the two seal files
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            output/v120/SHA256SUMS
+            runs/20260704T204343Z/checksums.sha256
 
   quality:
-    # Declared debt, reported not enforced: docstring coverage is 50% (41/82) and
-    # ruff flags 13 findings, all inside scripts sealed by the run manifest — they
-    # cannot be fixed without invalidating the published run. Both are scheduled
-    # for the next re-run; failing CI on them would only invite a chain-breaking fix.
+    # Declared debt, reported not enforced: it sits only in the files sealed by the run
+    # manifest. Docstring coverage of the sealed scripts is 63.8% and ruff flags 25 findings,
+    # all inside scripts sealed by runs/20260704T204343Z/checksums.sha256; they cannot be
+    # fixed without invalidating the published run (see docs/code-reference.md). Unsealed
+    # files are kept clean. Failing CI on the sealed debt would only invite a chain-breaking
+    # fix, so the job reports and does not block.
     name: lint + docstrings (informational)
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: "3.12"
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
       - run: pip install ruff interrogate
       - run: ruff check scripts tests
-      - run: interrogate -vv scripts
+      - run: interrogate -vv scripts tests

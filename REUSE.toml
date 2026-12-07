@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# REUSE annotations (https://reuse.software) for files that carry no inline header.
+# Sealed files cannot be edited without breaking runs/20260704T204343Z/checksums.sha256,
+# so they are covered here instead of by a header. NOTICE assigns Apache-2.0 to the source
+# code and CC-BY-4.0 to paper text and figures; files it does not name are assigned by class:
+# Apache-2.0 for configuration, metadata and the archival notebook, CC-BY-4.0 for data
+# outputs, documentation and images.
+version = 1
+
+[[annotations]]
+# Sealed code and configuration, and the sealed run record: covered here, never edited.
+path = [
+  "scripts/get_data.py",
+  "scripts/hash_utils.py",
+  "scripts/make_figures.py",
+  "scripts/make_run.py",
+  "scripts/multiseed_mlp.py",
+  "scripts/run_experiment.py",
+  "scripts/verify_original_priorshift_bug.py",
+  "configs/run.json",
+  "runs/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# Packaging, metadata, schemas and the archival notebook (code and configuration).
+path = [
+  ".gitignore",
+  ".zenodo.json",
+  "CITATION.cff",
+  "codemeta.json",
+  "Dockerfile",
+  "NOTICE",
+  "pyproject.toml",
+  "requirements.lock",
+  "requirements.txt",
+  "schema/**",
+  "docs/source/*.ipynb",
+  "colab/*.ipynb",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# Figures (sealed run and English edition), data outputs, paper and documentation.
+path = [
+  "output/**",
+  "docs/paper/**",
+  "docs/assets/**",
+  "paper_numbers.json",
+  "docs/*.md",
+  "README.md",
+  "README.*.md",
+  "assets/brand/*.svg",
+  "assets/demo/*.gif",
+  "REPRODUCIBILITY.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# Codex Hash Research Laboratory mark: all rights reserved, outside both licences (NOTICE, last item).
+path = [
+  "docs/assets/codex-hash-lockup-stacked@2x.png",
+  "assets/brand/lab-lockup-light.png",
+  "assets/brand/lab-lockup-dark.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Codex Hash Ltda."
+SPDX-License-Identifier = "LicenseRef-CodexHash-mark"

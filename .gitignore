@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .profile
+.ruff_cache/
+CLAUDE.md
+# new runs written by run_all.py stay out of the repository; the sealed run is kept
+runs/*
+!runs/20260704T204343Z/
