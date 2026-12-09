@@ -40,10 +40,10 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 # (docx, page-break count, figure label) — the PT edition breaks before Resumo,
-# Abstract, Introdução and Referências; the EN edition has no Resumo, so 3.
+# Abstract, Introdução, Declarações and Referências; the EN edition has no Resumo, so 4.
 EDITIONS = [
-    ("paper-final.docx", 4, "Figura"),
-    ("paper-final-en.docx", 3, "Figure"),
+    ("paper-final.docx", 5, "Figura"),
+    ("paper-final-en.docx", 4, "Figure"),
 ]
 
 
@@ -106,7 +106,7 @@ def test_bibliography_style_no_bullets(name, _breaks, _fig):
     doc = _xml(_docx(name), "word/document.xml")
     head = "Referências" if name == "paper-final.docx" else "References"
     refs = doc[doc.find(head) :]
-    assert refs.count('w:val="Bibliography"') == 40  # 39 + self-citation Flores (2026)
+    assert refs.count('w:val="Bibliography"') == 53  # 52 + self-citation Flores (2026)
     assert "<w:numPr>" not in refs
 
 
