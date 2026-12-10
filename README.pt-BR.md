@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img src="assets/brand/banner-pt-BR-light.svg" width="100%" alt="Quando o limiar importa mais que o modelo: reponderação e ponto de operação na detecção de fraude em cartões">
+  <img src="assets/brand/banner-pt-BR-light.svg" width="100%" alt="Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação na detecção de fraude em cartões">
 </picture>
 
 <h3>Sob reponderação de classes, o limiar de decisão move o F1 de um detector de fraude muito mais que a escolha do modelo; sem reponderação, o quadro se inverte. O ponto de operação deveria ser um artefato auditável.</h3>
@@ -11,7 +11,7 @@
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-947%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/operating-point-dominance/blob/main/colab/replication.ipynb)
 
@@ -24,8 +24,7 @@
 > de classes, mover o limiar do MLP de 0,5 para o ótimo de validação eleva o F1 de teste de
 > **0,267 para 0,812 (+0,545)**, enquanto a diferença MLP menos LR no F1 é de **−0,007** (IC de 95%
 > pareado [−0,055; +0,042]). Os dois efeitos **não são comensuráveis**: o limiar corrige uma
-> configuração errada, a arquitetura compara alternativas otimizadas (a razão é cerca de 10 contra
-> a borda do intervalo, cerca de 80 contra o ponto). Na AUC-PR, a métrica primária, **a LR está à frente
+> configuração errada, a arquitetura compara alternativas otimizadas. Na AUC-PR, a métrica primária, **a LR está à frente
 > do MLP nas 20 sementes e em 95,6% das réplicas**. Uma análise adicional fora do protocolo selado,
 > **sem reponderação, inverte o quadro**: o limiar deixa de importar (F1 0,855 em
 > 0,5, 0,847 no ótimo) e o MLP vence a LR (ΔF1 = +0,097 [+0,043; +0,156]).
@@ -37,12 +36,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Gravação de terminal: os 37 arquivos da execução selada e os 2 arquivos do braço sem reponderação passam nas verificações SHA-256; em seguida, verify_paper_numbers.py confirma que todos os 666 números impressos no artigo coincidem com suas saídas">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Gravação de terminal: os 37 arquivos da execução selada e os 2 arquivos do braço sem reponderação passam nas verificações SHA-256; em seguida, verify_paper_numbers.py confirma que as 574 ocorrências de números do artigo que vêm de um arquivo de saída coincidem com essas saídas">
 </picture>
 
 ## Artigo
 
-**Quando o limiar importa mais que o modelo: reponderação e ponto de operação na detecção de fraude em cartões** (Codex Hash Research Laboratory, versão 1.2.0).
+**Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação na detecção de fraude em cartões** (Codex Hash Research Laboratory, versão 1.2.0).
 
 | Edição | PDF | DOCX |
 |---|---|---|
@@ -66,8 +65,10 @@ Mesmos dados, mesmos números em todas as edições.
    reamostragem travou a prevalência efetiva em cerca de 0,2%).
 3. **Um protocolo auditável e sem vazamento.** Scaler ajustado só na partição de treino, reponderação
    de custos (sem sobreamostragem sintética), limiar escolhido só na validação, dados ancorados em SHA-256,
-   determinismo verificado por reexecução idêntica, e **cada número impresso no artigo
-   (666 ocorrências de 171 valores) afirmado por um teste** contra a saída que o produziu.
+   determinismo verificado por reexecução idêntica, e **cada número do artigo que vem
+   de um arquivo de saída (574 ocorrências de 157 valores) afirmado por um teste** contra essa saída;
+   constantes de configuração, números citados da literatura e valores do caderno de arquivo constam
+   em `paper_numbers.json` como não cobertos.
 
 ## Em resumo
 
@@ -89,8 +90,8 @@ Verifique os resultados publicados sem reexecutar nada (cerca de um minuto):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every number printed in the paper against its output
-pytest tests/ -q                   # 947 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # every paper number with an output key, against that output
+pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
 ```
 
 Saída esperada:
@@ -98,7 +99,7 @@ Saída esperada:
 ```text
 [seal] sealed run 20260704T204343Z: 37/37 OK (runs/20260704T204343Z/checksums.sha256)
 [seal] v1.2.0 no-weight arm (section 6.7): 2/2 OK (output/v120/SHA256SUMS)
-[hashes] 11 files; [numbers] 171 entries, 666 printed values
+[hashes] 11 files; [numbers] 157 entries, 574 printed values
 [OK] every mapped number matches its output
 ```
 
@@ -189,7 +190,7 @@ A dívida declarada em arquivos selados está listada em [`docs/code-reference.m
 ```bash
 shasum -a 256 -c runs/20260704T204343Z/checksums.sha256   # 37 files: 7 scripts, config, manifest, 28 outputs
 shasum -a 256 -c output/v120/SHA256SUMS                     # 2 files: the no-reweighting arm and its output
-python verify_paper_numbers.py                              # 171 values, 666 printed occurrences
+python verify_paper_numbers.py                              # 157 values, 574 printed occurrences
 ```
 
 No Linux, `sha256sum -c` faz o mesmo. A CI roda estas verificações, os testes e `reuse lint` a cada push,
@@ -210,7 +211,7 @@ scripts/v120/           the additional no-reweighting arm
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
-paper_numbers.json      every number printed in the paper -> script -> output -> key
+paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
 tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook

@@ -45,7 +45,7 @@ jobs:
       # and the job fails: the dataset tests must never be skipped silently.
       - name: Download dataset and check its SHA-256
         run: python scripts/get_data.py
-      # With the dataset present nothing is skipped: 947 tests.
+      # With the dataset present nothing is skipped: 855 tests.
       - name: Test suite (full)
         run: python -m pytest -q
       # The run manifest seals every script and output of the published run, and

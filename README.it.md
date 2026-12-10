@@ -11,7 +11,7 @@
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-947%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/operating-point-dominance/blob/main/colab/replication.ipynb)
 
@@ -24,8 +24,7 @@
 > delle classi, spostare la soglia dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da
 > **0,267 a 0,812 (+0,545)**, mentre la differenza MLP meno LR nell'F1 è di **−0,007** (IC al 95%
 > appaiato [−0,055; +0,042]). I due effetti **non sono commensurabili**: la soglia corregge una
-> configurazione sbagliata, l'architettura confronta alternative ottimizzate (il rapporto è circa 10 rispetto
-> al bordo dell'intervallo, circa 80 rispetto al punto). Nell'AUC-PR, la metrica primaria, **la LR è davanti
+> configurazione sbagliata, l'architettura confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, **la LR è davanti
 > all'MLP in tutti i 20 seed e nel 95,6% delle repliche**. Un'analisi aggiuntiva fuori dal protocollo sigillato,
 > **senza ripesatura, ribalta il quadro**: la soglia smette di contare (F1 0,855 a
 > 0,5, 0,847 all'ottimo) e l'MLP batte la LR (ΔF1 = +0,097 [+0,043; +0,156]).
@@ -37,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Registrazione del terminale: i 37 file dell'esecuzione sigillata e i 2 file del ramo senza ripesatura superano le verifiche SHA-256; poi verify_paper_numbers.py conferma che tutti i 666 numeri stampati nell'articolo coincidono con le loro uscite">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Registrazione del terminale: i 37 file dell'esecuzione sigillata e i 2 file del ramo senza ripesatura superano le verifiche SHA-256; poi verify_paper_numbers.py conferma che le 574 occorrenze di numeri dell'articolo che provengono da un file di uscita coincidono con quelle uscite">
 </picture>
 
 ## Articolo
@@ -66,8 +65,10 @@ Stessi dati, stessi numeri in ogni edizione.
    ricampionamento bloccava la prevalenza effettiva intorno allo 0,2%).
 3. **Un protocollo verificabile e senza fuga di dati.** Scaler adattato solo sulla partizione di addestramento, ripesatura
    dei costi (senza sovracampionamento sintetico), soglia scelta solo sulla validazione, dati ancorati a SHA-256,
-   determinismo verificato da una riesecuzione identica, e **ogni numero stampato nell'articolo
-   (666 occorrenze di 171 valori) asserito da un test** rispetto all'uscita che lo ha prodotto.
+   determinismo verificato da una riesecuzione identica, e **ogni numero dell'articolo che proviene
+   da un file di uscita (574 occorrenze di 157 valori) asserito da un test** rispetto a quell'uscita;
+   le costanti di configurazione, le cifre citate dalla letteratura e i valori del notebook d'archivio
+   figurano in `paper_numbers.json` come non coperti.
 
 ## In sintesi
 
@@ -89,8 +90,8 @@ Verificare i risultati pubblicati senza rieseguire nulla (circa un minuto):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every number printed in the paper against its output
-pytest tests/ -q                   # 947 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # every paper number with an output key, against that output
+pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
 ```
 
 Uscita attesa:
@@ -98,7 +99,7 @@ Uscita attesa:
 ```text
 [seal] sealed run 20260704T204343Z: 37/37 OK (runs/20260704T204343Z/checksums.sha256)
 [seal] v1.2.0 no-weight arm (section 6.7): 2/2 OK (output/v120/SHA256SUMS)
-[hashes] 11 files; [numbers] 171 entries, 666 printed values
+[hashes] 11 files; [numbers] 157 entries, 574 printed values
 [OK] every mapped number matches its output
 ```
 
@@ -189,7 +190,7 @@ Il debito dichiarato nei file sigillati è elencato in [`docs/code-reference.md`
 ```bash
 shasum -a 256 -c runs/20260704T204343Z/checksums.sha256   # 37 files: 7 scripts, config, manifest, 28 outputs
 shasum -a 256 -c output/v120/SHA256SUMS                     # 2 files: the no-reweighting arm and its output
-python verify_paper_numbers.py                              # 171 values, 666 printed occurrences
+python verify_paper_numbers.py                              # 157 values, 574 printed occurrences
 ```
 
 Su Linux, `sha256sum -c` fa lo stesso. La CI esegue queste verifiche, i test e `reuse lint` a ogni push,
@@ -210,7 +211,7 @@ scripts/v120/           the additional no-reweighting arm
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
-paper_numbers.json      every number printed in the paper -> script -> output -> key
+paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
 tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook

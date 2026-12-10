@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
-# Verifies both SHA-256 seals and every number printed in the paper, offline, without the dataset.
+# Verifies both SHA-256 seals and every paper number that has an output key, offline, without the dataset.
 # Recorded with charmbracelet/vhs from the repository root: vhs assets/demo/verify-dark.tape
 Output assets/demo/verify-dark.gif
 Set Shell "bash"
@@ -15,7 +15,7 @@ Env PYTHONDONTWRITEBYTECODE "1"
 Hide
 Type "clear" Enter
 Show
-Type "# Verify both SHA-256 seals, then every number printed in the paper" Enter
+Type "# Verify both SHA-256 seals, then every paper number with an output key" Enter
 Sleep 600ms
 Type "python run_all.py --seals-only" Enter
 Sleep 5s

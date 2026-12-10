@@ -50,10 +50,12 @@ the seed (42), the split, and every hyperparameter are fixed in
 
 Bit-for-bit equality is **not** claimed across platforms: PyTorch and BLAS
 kernels differ by CPU architecture and library build, which can move the last
-decimals. What the paper claims is robust to that noise — the two-orders-of-
-magnitude asymmetry (threshold +0.545 in F1 vs. architecture −0.007, whose 95%
-paired-bootstrap interval [−0.055; +0.042] contains zero), the sign of every
-delta, and the ordering of the four families.
+decimals. What the paper claims does not depend on those decimals: the threshold
+effect (+0.545 in F1) is about 10 times the edge of the 95% paired-bootstrap
+interval of the architecture gap (−0.007; interval [−0.055; +0.042], which contains
+zero). The sign of the architecture gap is **not** claimed: it changes with the
+training seed (the MLP beats the Logistic Regression in 8 of the 20 seeds) and with
+the ceiling of the threshold grid (paper, Sections 6.2 and 6.3).
 
 ## Environment
 
@@ -97,12 +99,12 @@ A re-run of the arm rewrites `output/v120/noweight_arm.json`; `runtime_seconds` 
 `environment` change, so the hash in `output/v120/SHA256SUMS` will differ while the content
 does not. A re-run of the script from a clean copy of this tree on 2026-11-30 reproduced every
 other field of the committed file. `python verify_paper_numbers.py` checks each number printed
-in the two editions against the outputs of both runs (see `paper_numbers.json`).
+in the two editions that has an output key against the outputs of both runs (see `paper_numbers.json`).
 
 ## Test suite
 
-947 tests are collected. Without `data/creditcard.csv`, 9 of them are
-skipped (they read the dataset) and 938 run; CI downloads the dataset, so nothing is skipped there.
+855 tests are collected. Without `data/creditcard.csv`, 9 of them are
+skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothing is skipped there.
 
 | File | Tests | Covers |
 |---|---|---|
@@ -111,7 +113,7 @@ skipped (they read the dataset) and 938 run; CI downloads the dataset, so nothin
 | `tests/test_results.py` | 10 | the thesis itself: threshold swing dominates, uncensored gap is a tie within noise, the censored-grid artifact, bootstrap block complete, closed-form prior shift vs. Monte Carlo, confusion matrices consistent with the reported metrics |
 | `tests/test_metadata.py` | 1 | the version agrees across `CITATION.cff`, `.zenodo.json`, `codemeta.json` and `pyproject.toml` — a three-of-four bump would ship an **immutable** Zenodo deposit showing the wrong version |
 | `tests/test_export.py` | 11 | published-DOCX contract, checked on **both editions** (PT-BR and EN): page breaks, keep-together, bibliography style and hanging indent, figures numbered in mention order, and that the two editions are genuinely different documents |
-| `tests/test_paper_numbers.py` | 671 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 171 numbers, 666 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text; the recorded hashes of scripts and outputs are unchanged |
+| `tests/test_paper_numbers.py` | 579 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 157 numbers, 574 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text; the recorded hashes of scripts and outputs are unchanged |
 | `tests/test_brand.py` | 246 | every number drawn on the README artwork (banner, finding cards, results chart; five languages) is a number the paper prints, in the locale of the language, and equals the committed output value rendered in the same shape; the 30 SVG and 2 lockup PNG files exist; regenerating the artwork twice gives identical files, equal to the committed ones (skipped without matplotlib 3.11 or newer); `docs/findings.md` restates the same values |
 
 ## What cannot be fixed inside this package

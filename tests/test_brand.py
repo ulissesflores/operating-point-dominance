@@ -42,6 +42,7 @@ Repository: https://github.com/ulissesflores/operating-point-dominance
 
 import hashlib
 import importlib.util
+import json
 import re
 import shutil
 import sys
@@ -72,10 +73,16 @@ EXTRA_FOR_FINDINGS = {
     "ms.f1_mean": 3,
     "ms.f1_std": 3,
     "ms.n_mlp_beats_lr": 0,
-    "nw.mlp_aucpr": 3,
-    "nw.lr_aucpr": 3,
     "nw.n_mlp_beats_f1": 0,
     "dF1.censored": 3,
+}
+
+# Values that findings.md states but the paper no longer prints (it points to the output file
+# instead): read from the output.
+_NOWEIGHT = json.loads((ROOT / "output" / "v120" / "noweight_arm.json").read_text(encoding="utf-8"))
+EXTRA_FROM_OUTPUT = {
+    "no-weight MLP test AUC-PR": _NOWEIGHT["mlp_noweight"]["auc_pr_test"],
+    "no-weight LR test AUC-PR": _NOWEIGHT["lr_noweight"]["auc_pr_test"],
 }
 
 
@@ -176,6 +183,9 @@ def test_findings_page_states_the_numbers_of_the_paper():
         spec = (decimals, number_id == "dF1.censored", False, False)
         shown = _with_zero(brand.fmt(ENTRIES[number_id]["value_at_generation"], spec, False))
         assert shown in text, f"findings.md lacks {number_id} = {shown}"
+    for label, value in EXTRA_FROM_OUTPUT.items():
+        shown = f"{value:.3f}"
+        assert shown in text, f"findings.md lacks {label} = {shown}"
 
 
 def _digests(folder):

@@ -8,23 +8,23 @@
   "rendering": "A printed value is checked by rendering the output value in the shape of the printed text (decimals, percent, sign, thousands separator, omitted leading zero, exponent) and comparing the strings; pt uses the comma as decimal separator, en the point; the English abstract inside the pt edition is rendered with the en locale.",
   "coverage": {
     "en": {
-      "excluded": 264,
-      "claim": 321,
-      "config": 34,
-      "cited": 12,
-      "approx": 7,
-      "math": 7,
-      "nokey": 5,
-      "notebook": 4
-    },
-    "pt": {
-      "excluded": 264,
-      "claim": 345,
+      "excluded": 275,
+      "claim": 276,
       "config": 35,
       "cited": 12,
       "approx": 7,
       "math": 7,
-      "nokey": 5,
+      "nokey": 4,
+      "notebook": 4
+    },
+    "pt": {
+      "excluded": 275,
+      "claim": 298,
+      "config": 36,
+      "cited": 12,
+      "approx": 7,
+      "math": 7,
+      "nokey": 4,
       "notebook": 4
     }
   },
@@ -333,13 +333,6 @@
         },
         {
           "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": "42",
-          "context": "over the mean, .047 at seed 42, against a standard"
-        },
-        {
-          "edition": "en",
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "42",
@@ -361,17 +354,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "42",
           "context": "ma configuração com semente 42 produziu F1 de ,747"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": "42",
-          "context": "re a média, ,047 na semente 42, contra desvio-padr"
         },
         {
           "edition": "pt",
@@ -607,7 +593,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "74",
           "context": "istinguibilidade em F1. Com 74 positivos no teste,"
@@ -1006,7 +992,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",01",
           "context": "que grades truncadas como [,01; ,99] são, na exper"
@@ -1118,7 +1104,7 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": ".99",
-          "context": "int of the fidelity grid (τ=.99), the same one as t"
+          "context": "t of the fidelity grid (τ = .99), the same one as t"
         },
         {
           "edition": "pt",
@@ -1178,28 +1164,28 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",99",
           "context": "grade herdada censurada em ,99, o MLP aparenta vit"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",99",
           "context": "os modelos residem além de ,99 (τ\\*MLP = ,9994; τ\\"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",99",
           "context": "grades truncadas como [,01; ,99] são, na experiênci"
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": ",99",
           "context": "regime censurado (grade até ,99) porque só ele exis"
@@ -1209,7 +1195,7 @@
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": ",99",
-          "context": "o da grade de fidelidade (τ=,99), o mesmo do teste"
+          "context": "da grade de fidelidade (τ = ,99), o mesmo do teste"
         }
       ]
     },
@@ -1332,7 +1318,7 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": ".5",
-          "context": "the MLP: test F1 is .855 at .5 and .847 at the val"
+          "context": "F1 changes by −.008 between .5 and the validation"
         },
         {
           "edition": "en",
@@ -1430,7 +1416,7 @@
           "section": "5. Protocolo de avaliação",
           "locale": "pt",
           "printed": ",5",
-          "context": "lasse rara (99,2% no limiar ,5 coexistindo com pre"
+          "context": "lasse rara (99,2% no limiar ,5, com precisão de ,1"
         },
         {
           "edition": "pt",
@@ -1479,7 +1465,7 @@
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": ",5",
-          "context": "LP: o F1 de teste é ,855 em ,5 e ,847 no ótimo de"
+          "context": "1 de teste muda −,008 entre ,5 e o ótimo de valida"
         },
         {
           "edition": "pt",
@@ -1546,7 +1532,7 @@
           "section": "1. Introduction",
           "locale": "en",
           "printed": "10,000",
-          "context": "with a paired bootstrap of 10,000 replicates and a tr"
+          "context": "t cases for both models) of 10,000 replicates and a tr"
         },
         {
           "edition": "en",
@@ -1581,7 +1567,7 @@
           "section": "1. Introdução",
           "locale": "pt",
           "printed": "10.000",
-          "context": "com *bootstrap* pareado de 10.000 réplicas e um estud"
+          "context": "te para os dois modelos) de 10.000 réplicas e um estud"
         },
         {
           "edition": "pt",
@@ -1592,14 +1578,14 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "10.000",
           "context": "plicas; o IC de 95% vem das 10.000 do bootstrap paread"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "10.000",
           "context": "gressão Logística no teste (10.000 réplicas, IC 95% pe"
@@ -1662,7 +1648,7 @@
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": "20",
-          "context": "ats the LR in only 8 of the 20 seeds. Ceteris pari"
+          "context": "P beats it in only 8 of the 20 seeds (per-seed val"
         },
         {
           "edition": "en",
@@ -1708,10 +1694,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "20",
-          "context": "supera a LR em apenas 8 das 20 sementes. Ceteris p"
+          "context": "LP a supera em apenas 8 das 20 sementes (valores p"
         },
         {
           "edition": "pt",
@@ -1782,7 +1768,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "1",
           "context": "retreinos do MLP (sementes 1–20; partição, padro"
@@ -1835,7 +1821,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "20",
           "context": "etreinos do MLP (sementes 1–20; partição, padroniz"
@@ -1916,21 +1902,21 @@
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": ".9994",
-          "context": "the uncensored optimum τ\\*=.9994 (star) marked. Shif"
+          "context": "he uncensored optimum τ\\* = .9994 (star) marked. Shif"
         },
         {
           "edition": "en",
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": ".9994",
-          "context": "red validation optimum (MLP .9994; LR ≈1.0); Autoenco"
+          "context": "red validation optimum (MLP .9994; LR ≈ 1.0); Autoenc"
         },
         {
           "edition": "en",
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": ".9994",
-          "context": "d 9 false negatives; at τ\\*=.9994, 8 false positives"
+          "context": "9 false negatives; at τ\\* = .9994, 8 false positives"
         },
         {
           "edition": "en",
@@ -1958,32 +1944,32 @@
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": ",9994",
-          "context": "e o ótimo não-censurado τ\\*=,9994 (estrela) marcados."
+          "context": "o ótimo não-censurado τ\\* = ,9994 (estrela) marcados."
         },
         {
           "edition": "pt",
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": ",9994",
-          "context": "validação sem censura (MLP ,9994; LR ≈1,0); Autoenco"
+          "context": "validação sem censura (MLP ,9994; LR ≈ 1,0); Autoenc"
         },
         {
           "edition": "pt",
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": ",9994",
-          "context": "9 falsos negativos; em τ\\*=,9994, 8 falsos positivos"
+          "context": "falsos negativos; em τ\\* = ,9994, 8 falsos positivos"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",9994",
           "context": ",99 / ,99 (teto da grade) | ,9994 / ≈1,0 |"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",9994",
           "context": "sidem além de ,99 (τ\\*MLP = ,9994; τ\\*LR ≈ 1,0); o te"
@@ -2057,7 +2043,7 @@
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": "1.0",
-          "context": "ion optimum (MLP .9994; LR ≈1.0); Autoencoder and I"
+          "context": "on optimum (MLP .9994; LR ≈ 1.0); Autoencoder and I"
         },
         {
           "edition": "en",
@@ -2078,18 +2064,18 @@
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": "1,0",
-          "context": "sem censura (MLP ,9994; LR ≈1,0); Autoencoder e Iso"
+          "context": "em censura (MLP ,9994; LR ≈ 1,0); Autoencoder e Iso"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "1,0",
           "context": "(teto da grade) | ,9994 / ≈1,0 |"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "1,0",
           "context": "99 (τ\\*MLP = ,9994; τ\\*LR ≈ 1,0); o teto da grade m"
@@ -2163,14 +2149,14 @@
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": ".97",
-          "context": "shold of the fidelity grid (.97). Comparing the thr"
+          "context": "shold of the fidelity grid (.97; value in `output/r"
         },
         {
           "edition": "pt",
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": ",97",
-          "context": "ção da grade de fidelidade (,97). A comparação entr"
+          "context": "ção da grade de fidelidade (,97; valor em `output/r"
         }
       ]
     },
@@ -2497,14 +2483,14 @@
           "section": "Abstract",
           "locale": "en",
           "printed": ".267",
-          "context": "optimum raises test F1 from .267 to .812 (+.545): ab"
+          "context": "precision and recall) from .267 to .812 (+.545), th"
         },
         {
           "edition": "en",
           "section": "1. Introduction",
           "locale": "en",
           "printed": ".267",
-          "context": "MLP test F1 by +.545 (from .267 to .812), whereas t"
+          "context": "and recall) by +.545 (from .267 to .812), whereas t"
         },
         {
           "edition": "en",
@@ -2518,14 +2504,14 @@
           "section": "Resumo",
           "locale": "pt",
           "printed": ",267",
-          "context": "ação eleva o F1 de teste de ,267 para ,812 (+,545):"
+          "context": "ão e revocação) de teste de ,267 para ,812 (+,545),"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": ".267",
-          "context": "optimum raises test F1 from .267 to .812 (+.545): ab"
+          "context": "precision and recall) from .267 to .812 (+.545), th"
         },
         {
           "edition": "pt",
@@ -2571,14 +2557,14 @@
           "section": "Abstract",
           "locale": "en",
           "printed": ".812",
-          "context": "raises test F1 from .267 to .812 (+.545): about 10 t"
+          "context": "on and recall) from .267 to .812 (+.545), the correc"
         },
         {
           "edition": "en",
           "section": "1. Introduction",
           "locale": "en",
           "printed": ".812",
-          "context": "t F1 by +.545 (from .267 to .812), whereas the gap b"
+          "context": "all) by +.545 (from .267 to .812), whereas the gap b"
         },
         {
           "edition": "en",
@@ -2592,21 +2578,7 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": ".812",
-          "context": "not distinguishable in F1: .812 against .818 (ΔF1 ="
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": ".812",
           "context": "| F1 MLP (test) | .789 | .812 [.735, .877] |"
-        },
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".812",
-          "context": "s above the reweighted MLP (.812; .745) and LR (.818"
         },
         {
           "edition": "en",
@@ -2620,21 +2592,21 @@
           "section": "Resumo",
           "locale": "pt",
           "printed": ",812",
-          "context": "o F1 de teste de ,267 para ,812 (+,545): cerca de 1"
+          "context": "ação) de teste de ,267 para ,812 (+,545), correção d"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": ".812",
-          "context": "raises test F1 from .267 to .812 (+.545): about 10 t"
+          "context": "on and recall) from .267 to .812 (+.545), the correc"
         },
         {
           "edition": "pt",
           "section": "1. Introdução",
           "locale": "pt",
           "printed": ",812",
-          "context": "MLP em +,545 (de ,267 para ,812), enquanto o gap en"
+          "context": "MLP em +,545 (de ,267 para ,812), enquanto a difere"
         },
         {
           "edition": "pt",
@@ -2645,24 +2617,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": ",812",
-          "context": "ca não se distinguem em F1: ,812 contra ,818 (ΔF1 ="
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",812",
           "context": "| F1 MLP (teste) | ,789 | ,812 [,735; ,877] |"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",812",
-          "context": "e também fica acima do MLP (,812; ,745) e da LR (,81"
         },
         {
           "edition": "pt",
@@ -2712,14 +2670,14 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",789",
           "context": "| F1 MLP (teste) | ,789 | ,812 [,735; ,877]"
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": ",789",
           "context": "do pacote de replicação) e ,789 na reexecução deter"
@@ -2754,56 +2712,14 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": ".818",
-          "context": "ishable in F1: .812 against .818 (ΔF1 = −.007; paire"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": ".818",
           "context": "| F1 LR (test) | .736 | .818 [.739, .884] |"
         },
         {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".8182",
-          "context": "sion, deterministic, scores .8182 — within half a sta"
-        },
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".818",
-          "context": "ed MLP (.812; .745) and LR (.818; .792), with no pai"
-        },
-        {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": ",818",
-          "context": "stinguem em F1: ,812 contra ,818 (ΔF1 = −,007; IC 95"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",818",
           "context": "| F1 LR (teste) | ,736 | ,818 [,739; ,884] |"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",8182",
-          "context": "tica, determinística, marca ,8182 — dentro de meio de"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",818",
-          "context": "o MLP (,812; ,745) e da LR (,818; ,792) reponderados"
         }
       ]
     },
@@ -2839,7 +2755,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",736",
           "context": "| F1 LR (teste) | ,736 | ,818 [,739; ,884]"
@@ -3013,14 +2929,14 @@
           "section": "Abstract",
           "locale": "en",
           "printed": "+.545",
-          "context": "test F1 from .267 to .812 (+.545): about 10 times th"
+          "context": "recall) from .267 to .812 (+.545), the correction of"
         },
         {
           "edition": "en",
           "section": "1. Introduction",
           "locale": "en",
           "printed": "+.545",
-          "context": "ld moves the MLP test F1 by +.545 (from .267 to .812)"
+          "context": "of precision and recall) by +.545 (from .267 to .812)"
         },
         {
           "edition": "en",
@@ -3041,7 +2957,7 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "+.545",
-          "context": "ifference of −.008, against +.545 with reweighting. A"
+          "context": "timum (τ\\* = .563), against +.545 with reweighting. A"
         },
         {
           "edition": "en",
@@ -3055,28 +2971,28 @@
           "section": "9. Concluding remarks",
           "locale": "en",
           "printed": "+.545",
-          "context": "moves the operational F1 by +.545, about 10 times the"
+          "context": "moves the operational F1 by +.545; switching the LR f"
         },
         {
           "edition": "pt",
           "section": "Resumo",
           "locale": "pt",
           "printed": "+,545",
-          "context": "de teste de ,267 para ,812 (+,545): cerca de 10 vezes"
+          "context": "de teste de ,267 para ,812 (+,545), correção de uma m"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": "+.545",
-          "context": "test F1 from .267 to .812 (+.545): about 10 times th"
+          "context": "recall) from .267 to .812 (+.545), the correction of"
         },
         {
           "edition": "pt",
           "section": "1. Introdução",
           "locale": "pt",
           "printed": "+,545",
-          "context": "ove o F1 de teste do MLP em +,545 (de ,267 para ,812)"
+          "context": "vocação) de teste do MLP em +,545 (de ,267 para ,812)"
         },
         {
           "edition": "pt",
@@ -3087,7 +3003,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,545",
           "context": "o entre o efeito do limiar (+,545) e o do modelo é de"
@@ -3097,7 +3013,7 @@
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "+,545",
-          "context": "diferença de −,008, contra +,545 com reponderação. A"
+          "context": "idação (τ\\* = ,563), contra +,545 com reponderação. A"
         },
         {
           "edition": "pt",
@@ -3111,7 +3027,7 @@
           "section": "9. Considerações finais",
           "locale": "pt",
           "printed": "+,545",
-          "context": "ão move o F1 operacional em +,545, cerca de 10 vezes"
+          "context": "ão move o F1 operacional em +,545; a troca da LR pelo"
         }
       ]
     },
@@ -3156,13 +3072,6 @@
       "occurrences": [
         {
           "edition": "en",
-          "section": "Abstract",
-          "locale": "en",
-          "printed": "10",
-          "context": ".267 to .812 (+.545): about 10 times the architect"
-        },
-        {
-          "edition": "en",
           "section": "6.1. The effect of the operating point",
           "locale": "en",
           "printed": "10",
@@ -3176,34 +3085,6 @@
           "context": "d the model effect is about 10-fold. At the point"
         },
         {
-          "edition": "en",
-          "section": "7. Discussion",
-          "locale": "en",
-          "printed": "10",
-          "context": "the operating point, about 10-fold larger against"
-        },
-        {
-          "edition": "en",
-          "section": "9. Concluding remarks",
-          "locale": "en",
-          "printed": "10",
-          "context": "rational F1 by +.545, about 10 times the gap betwe"
-        },
-        {
-          "edition": "pt",
-          "section": "Resumo",
-          "locale": "pt",
-          "printed": "10",
-          "context": "para ,812 (+,545): cerca de 10 vezes o gap entre a"
-        },
-        {
-          "edition": "pt",
-          "section": "Abstract",
-          "locale": "en",
-          "printed": "10",
-          "context": ".267 to .812 (+.545): about 10 times the architect"
-        },
-        {
           "edition": "pt",
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
@@ -3212,24 +3093,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "10",
           "context": "e o do modelo é de cerca de 10 vezes. Na estimativ"
-        },
-        {
-          "edition": "pt",
-          "section": "7. Discussão",
-          "locale": "pt",
-          "printed": "10",
-          "context": "ponto de operação, cerca de 10 vezes maior contra"
-        },
-        {
-          "edition": "pt",
-          "section": "9. Considerações finais",
-          "locale": "pt",
-          "printed": "10",
-          "context": "racional em +,545, cerca de 10 vezes o gap entre a"
         }
       ]
     },
@@ -3282,13 +3149,6 @@
       "occurrences": [
         {
           "edition": "en",
-          "section": "Abstract",
-          "locale": "en",
-          "printed": "80",
-          "context": "confidence interval (about 80 at the point); the"
-        },
-        {
-          "edition": "en",
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "80",
@@ -3296,21 +3156,7 @@
         },
         {
           "edition": "pt",
-          "section": "Resumo",
-          "locale": "pt",
-          "printed": "80",
-          "context": "orda do intervalo (cerca de 80 no ponto); razão nã"
-        },
-        {
-          "edition": "pt",
-          "section": "Abstract",
-          "locale": "en",
-          "printed": "80",
-          "context": "confidence interval (about 80 at the point); the"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "80",
           "context": "ntual a razão é de cerca de 80, mas sobre um denom"
@@ -3357,7 +3203,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",0066",
           "context": ", mas sobre um denominador (,0066) estatisticamente i"
@@ -3400,21 +3246,21 @@
           "section": "Abstract",
           "locale": "en",
           "printed": "−.007",
-          "context": "F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.0"
+          "context": "F1, the MLP-minus-LR gap is −.007 (95% confidence int"
         },
         {
           "edition": "en",
           "section": "1. Introduction",
           "locale": "en",
           "printed": "−.007",
-          "context": "correct selection regime is −.007 [−.055, +.042] — in"
+          "context": "e correct selection regime, −.007, is indistinguishab"
         },
         {
           "edition": "en",
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "−.007",
-          "context": "1: .812 against .818 (ΔF1 = −.007; paired 95% CI [−.0"
+          "context": "F1: the paired gap is ΔF1 = −.007, and the 95% CI con"
         },
         {
           "edition": "en",
@@ -3422,13 +3268,6 @@
           "locale": "en",
           "printed": "−.007",
           "context": "R) | +.053 [+.019, +.093] | −.007 [−.055, +.042] |"
-        },
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": "−.007",
-          "context": "p under the primary regime (−.007), which is a differ"
         },
         {
           "edition": "en",
@@ -3442,42 +3281,35 @@
           "section": "Resumo",
           "locale": "pt",
           "printed": "−,007",
-          "context": "Em F1, o gap MLP menos LR é −,007 (IC 95% pareado [−,"
+          "context": "a diferença MLP menos LR é −,007 (intervalo de confi"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": "−.007",
-          "context": "F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.0"
+          "context": "F1, the MLP-minus-LR gap is −.007 (95% confidence int"
         },
         {
           "edition": "pt",
           "section": "1. Introdução",
           "locale": "pt",
           "printed": "−,007",
-          "context": "regime correto de seleção é −,007 [−,055; +,042] — in"
+          "context": "regime correto de seleção, −,007, é indistinguível d"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,007",
-          "context": "F1: ,812 contra ,818 (ΔF1 = −,007; IC 95% pareado [−,"
+          "context": "a diferença pareada é ΔF1 = −,007, e o IC 95% contém"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,007",
           "context": "R) | +,053 [+,019; +,093] | −,007 [−,055; +,042] |"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": "−,007",
-          "context": "e o gap do regime primário (−,007), que é outro regim"
         },
         {
           "edition": "pt",
@@ -3516,21 +3348,7 @@
           "section": "Abstract",
           "locale": "en",
           "printed": "−.055",
-          "context": "ap is −.007 (paired 95% CI [−.055, +.042]); but in AU"
-        },
-        {
-          "edition": "en",
-          "section": "1. Introduction",
-          "locale": "en",
-          "printed": "−.055",
-          "context": "selection regime is −.007 [−.055, +.042] — indisting"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "−.055",
-          "context": "ΔF1 = −.007; paired 95% CI [−.055, +.042], containing"
+          "context": "l, CI, by paired bootstrap [−.055, +.042]), within th"
         },
         {
           "edition": "en",
@@ -3551,39 +3369,25 @@
           "section": "Resumo",
           "locale": "pt",
           "printed": "−,055",
-          "context": "LR é −,007 (IC 95% pareado [−,055; +,042]); mas na AU"
+          "context": "5% por *bootstrap* pareado [−,055; +,042]), dentro do"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": "−.055",
-          "context": "ap is −.007 (paired 95% CI [−.055, +.042]); but in AU"
+          "context": "l, CI, by paired bootstrap [−.055, +.042]), within th"
         },
         {
           "edition": "pt",
-          "section": "1. Introdução",
-          "locale": "pt",
-          "printed": "−,055",
-          "context": "correto de seleção é −,007 [−,055; +,042] — indisting"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "−,055",
-          "context": "F1 = −,007; IC 95% pareado [−,055; +,042], contendo z"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,055",
           "context": "surado. O intervalo de 95% [−,055; +,042] contém zero"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,055",
           "context": "053 [+,019; +,093] | −,007 [−,055; +,042] |"
@@ -3618,21 +3422,7 @@
           "section": "Abstract",
           "locale": "en",
           "printed": "+.042",
-          "context": ".007 (paired 95% CI [−.055, +.042]); but in AUC-PR, t"
-        },
-        {
-          "edition": "en",
-          "section": "1. Introduction",
-          "locale": "en",
-          "printed": "+.042",
-          "context": "ion regime is −.007 [−.055, +.042] — indistinguishabl"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "+.042",
-          "context": ".007; paired 95% CI [−.055, +.042], containing zero w"
+          "context": "by paired bootstrap [−.055, +.042]), within the noise"
         },
         {
           "edition": "en",
@@ -3653,39 +3443,25 @@
           "section": "Resumo",
           "locale": "pt",
           "printed": "+,042",
-          "context": "007 (IC 95% pareado [−,055; +,042]); mas na AUC-PR, m"
+          "context": "*bootstrap* pareado [−,055; +,042]), dentro do ruído;"
         },
         {
           "edition": "pt",
           "section": "Abstract",
           "locale": "en",
           "printed": "+.042",
-          "context": ".007 (paired 95% CI [−.055, +.042]); but in AUC-PR, t"
+          "context": "by paired bootstrap [−.055, +.042]), within the noise"
         },
         {
           "edition": "pt",
-          "section": "1. Introdução",
-          "locale": "pt",
-          "printed": "+,042",
-          "context": "de seleção é −,007 [−,055; +,042] — indistinguível d"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "+,042",
-          "context": "007; IC 95% pareado [−,055; +,042], contendo zero com"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,042",
           "context": "O intervalo de 95% [−,055; +,042] contém zero.*"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,042",
           "context": "019; +,093] | −,007 [−,055; +,042] |"
@@ -3735,13 +3511,6 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "+.053",
-          "context": "the censored regime (ΔF1 = +.053 against ΔAUC-PR = −"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "+.053",
           "context": "| ΔF1 (MLP−LR) | +.053 [+.019, +.093] | −."
         },
         {
@@ -3749,14 +3518,7 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "+.053",
-          "context": "in with significance: ΔF1 = +.053, CI [+.019, +.093],"
-        },
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": "+.053",
-          "context": "gap between architectures (+.053) and larger than th"
+          "context": "in with significance: ΔF1 = +.053, with a 95% CI that"
         },
         {
           "edition": "pt",
@@ -3774,31 +3536,17 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "+,053",
-          "context": "no regime censurado (ΔF1 = +,053 contra ΔAUC-PR = −,"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,053",
           "context": "| ΔF1 (MLP−LR) | +,053 [+,019; +,093] | −,"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,053",
-          "context": "ia com significância: ΔF1 = +,053, IC [+,019; +,093],"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": "+,053",
-          "context": "nsurado entre arquiteturas (+,053) e maior que o gap"
+          "context": "ia com significância: ΔF1 = +,053, com IC 95% que exc"
         }
       ]
     },
@@ -3833,25 +3581,11 @@
           "context": "| ΔF1 (MLP−LR) | +.053 [+.019, +.093] | −.007 [−."
         },
         {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "+.019",
-          "context": "nificance: ΔF1 = +.053, CI [+.019, +.093], excluding"
-        },
-        {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,019",
           "context": "| ΔF1 (MLP−LR) | +,053 [+,019; +,093] | −,007 [−,"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "+,019",
-          "context": "ificância: ΔF1 = +,053, IC [+,019; +,093], excluindo"
         }
       ]
     },
@@ -3886,25 +3620,11 @@
           "context": "F1 (MLP−LR) | +.053 [+.019, +.093] | −.007 [−.055, +."
         },
         {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "+.093",
-          "context": "ce: ΔF1 = +.053, CI [+.019, +.093], excluding zero. T"
-        },
-        {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,093",
           "context": "F1 (MLP−LR) | +,053 [+,019; +,093] | −,007 [−,055; +,"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "+,093",
-          "context": "ia: ΔF1 = +,053, IC [+,019; +,093], excluindo zero. A"
         }
       ]
     },
@@ -3951,14 +3671,7 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "−.047",
-          "context": "745 against .792 (ΔAUC-PR = −.047; CI [−.111, +.005],"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "−.047",
-          "context": "1 = +.053 against ΔAUC-PR = −.047) and, per seed, whe"
+          "context": "745 against .792 (ΔAUC-PR = −.047), and the interval"
         },
         {
           "edition": "en",
@@ -3990,78 +3703,24 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,047",
-          "context": ",745 contra ,792 (ΔAUC-PR = −,047; IC [−,111; +,005],"
+          "context": ",745 contra ,792 (ΔAUC-PR = −,047), e o intervalo con"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "−,047",
-          "context": "F1 = +,053 contra ΔAUC-PR = −,047) e, por semente, on"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,047",
           "context": "| ΔAUC-PR (MLP−LR) | −,047 [−,111; +,005] | −,"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,047",
           "context": "R) | −,047 [−,111; +,005] | −,047 [−,111; +,005] |"
-        }
-      ]
-    },
-    {
-      "id": "dAUCPR.abs",
-      "description": "absolute AUC-PR gap at seed 42",
-      "kind": "derived",
-      "expr": "abs(m-l)",
-      "scale": 1,
-      "script": "scripts/run_experiment.py",
-      "file": "output/results.json",
-      "key": "auc/MLP_test/auc_pr",
-      "script_sha256": "900a1d1c873137ba3f9dc7133706a8630a0881226e128fc6b94130e23b8ec0d1",
-      "output_sha256": "7cce06339f453c65d7741d4770958da22852e667fd65d40ebb2b8c872e107ab9",
-      "inputs": [
-        {
-          "name": "m",
-          "file": "output/results.json",
-          "key": "auc/MLP_test/auc_pr",
-          "script": "scripts/run_experiment.py",
-          "script_sha256": "900a1d1c873137ba3f9dc7133706a8630a0881226e128fc6b94130e23b8ec0d1",
-          "output_sha256": "7cce06339f453c65d7741d4770958da22852e667fd65d40ebb2b8c872e107ab9"
-        },
-        {
-          "name": "l",
-          "file": "output/results.json",
-          "key": "auc/LR_test/auc_pr",
-          "script": "scripts/run_experiment.py",
-          "script_sha256": "900a1d1c873137ba3f9dc7133706a8630a0881226e128fc6b94130e23b8ec0d1",
-          "output_sha256": "7cce06339f453c65d7741d4770958da22852e667fd65d40ebb2b8c872e107ab9"
-        }
-      ],
-      "value_at_generation": 0.046942539346500944,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".047",
-          "context": "gap of .038 over the mean, .047 at seed 42, against"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",047",
-          "context": "gap de ,038 sobre a média, ,047 na semente 42, cont"
         }
       ]
     },
@@ -4100,13 +3759,6 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "−.111",
-          "context": ".792 (ΔAUC-PR = −.047; CI [−.111, +.005], which cont"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "−.111",
           "context": "| ΔAUC-PR (MLP−LR) | −.047 [−.111, +.005] | −.047 [−."
         },
         {
@@ -4132,21 +3784,14 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "−,111",
-          "context": ",792 (ΔAUC-PR = −,047; IC [−,111; +,005], que contém"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,111",
           "context": "| ΔAUC-PR (MLP−LR) | −,047 [−,111; +,005] | −,047 [−,"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "−,111",
           "context": "047 [−,111; +,005] | −,047 [−,111; +,005] |"
@@ -4187,15 +3832,8 @@
           "edition": "en",
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
-          "printed": "+.005",
-          "context": "ΔAUC-PR = −.047; CI [−.111, +.005], which contains ze"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
           "printed": ".005",
-          "context": "which contains zero by only .005). The fraction of b"
+          "context": "erval contains zero by only .005 (Table 2). The frac"
         },
         {
           "edition": "en",
@@ -4227,28 +3865,21 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "+,005",
-          "context": "ΔAUC-PR = −,047; IC [−,111; +,005], que contém zero p"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",005",
-          "context": "que contém zero por apenas ,005). A fração de répli"
+          "context": "valo contém zero por apenas ,005 (Tabela 2). A fraçã"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,005",
           "context": "PR (MLP−LR) | −,047 [−,111; +,005] | −,047 [−,111; +,"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "+,005",
           "context": "111; +,005] | −,047 [−,111; +,005] |"
@@ -4283,25 +3914,11 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "38.5%",
-          "context": "tes favorable to the MLP is 38.5% in F1 and 4.5% in A"
-        },
-        {
-          "edition": "en",
-          "section": "6.2. The gap between architectures and the censoring artifact",
-          "locale": "en",
-          "printed": "38.5%",
           "context": "e to the MLP (F1) | 99.9% | 38.5% |"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
-          "locale": "pt",
-          "printed": "38,5%",
-          "context": "trap* favorável ao MLP é de 38,5% em F1 e de 4,5% em"
-        },
-        {
-          "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "38,5%",
           "context": "áveis ao MLP (F1) | 99,9% | 38,5% |"
@@ -4340,7 +3957,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "99,9%",
           "context": "as favoráveis ao MLP (F1) | 99,9% | 38,5% |"
@@ -4375,14 +3992,14 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": "4.5%",
-          "context": "the MLP is 38.5% in F1 and 4.5% in AUC-PR; F1 and A"
+          "context": "inority in F1 (Table 2) and 4.5% in AUC-PR; F1 and A"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": "4,5%",
-          "context": "o MLP é de 38,5% em F1 e de 4,5% em AUC-PR; F1 e AUC"
+          "context": "tária em F1 (Tabela 2) e de 4,5% em AUC-PR; F1 e AUC"
         }
       ]
     },
@@ -4421,7 +4038,7 @@
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": "95.6%",
-          "context": "d deviation of .020) and in 95.6% of bootstrap replic"
+          "context": "20 seeds (same file) and in 95.6% of bootstrap replic"
         },
         {
           "edition": "pt",
@@ -4439,10 +4056,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "95,6%",
-          "context": "desvio-padrão de ,020) e em 95,6% das réplicas *boots"
+          "context": "mentes (mesmo arquivo) e em 95,6% das réplicas *boots"
         }
       ]
     },
@@ -4478,7 +4095,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",735",
           "context": "MLP (teste) | ,789 | ,812 [,735; ,877] |"
@@ -4517,7 +4134,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",877",
           "context": "teste) | ,789 | ,812 [,735; ,877] |"
@@ -4556,7 +4173,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",739",
           "context": "1 LR (teste) | ,736 | ,818 [,739; ,884] |"
@@ -4595,7 +4212,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",884",
           "context": "teste) | ,736 | ,818 [,739; ,884] |"
@@ -4634,13 +4251,6 @@
         },
         {
           "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".745",
-          "context": "e the reweighted MLP (.812; .745) and LR (.818; .792"
-        },
-        {
-          "edition": "en",
           "section": "8. Threats to validity and reproducibility",
           "locale": "en",
           "printed": ".745",
@@ -4648,17 +4258,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",745",
           "context": "AUC-PR, a LR fica à frente: ,745 contra ,792 (ΔAUC-P"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",745",
-          "context": "ém fica acima do MLP (,812; ,745) e da LR (,818; ,79"
         },
         {
           "edition": "pt",
@@ -4697,21 +4300,7 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": ".792",
-          "context": "e LR is ahead: .745 against .792 (ΔAUC-PR = −.047; C"
-        },
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".792",
-          "context": "he picture differs: the LR (.792) beats the MLP in a"
-        },
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".792",
-          "context": "(.812; .745) and LR (.818; .792), with no paired te"
+          "context": "e LR is ahead: .745 against .792 (ΔAUC-PR = −.047),"
         },
         {
           "edition": "en",
@@ -4729,24 +4318,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",792",
-          "context": "fica à frente: ,745 contra ,792 (ΔAUC-PR = −,047; I"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",792",
-          "context": "ia, o quadro é outro: a LR (,792) supera o MLP nas 2"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",792",
-          "context": "(,812; ,745) e da LR (,818; ,792) reponderados, sem"
+          "context": "fica à frente: ,745 contra ,792 (ΔAUC-PR = −,047),"
         },
         {
           "edition": "pt",
@@ -4870,14 +4445,14 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": ".977",
-          "context": "tradition, favors the MLP: .977 against .968). The"
+          "context": "tradition, favors the MLP: .977 against .968, in `o"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",977",
-          "context": "r tradição, favorece o MLP: ,977 contra ,968). As du"
+          "context": "r tradição, favorece o MLP: ,977 contra ,968, em `ou"
         }
       ]
     },
@@ -4909,14 +4484,14 @@
           "section": "6.2. The gap between architectures and the censoring artifact",
           "locale": "en",
           "printed": ".968",
-          "context": "avors the MLP: .977 against .968). The two metrics d"
+          "context": "avors the MLP: .977 against .968, in `output/results"
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",968",
-          "context": "favorece o MLP: ,977 contra ,968). As duas métricas"
+          "context": "favorece o MLP: ,977 contra ,968, em `output/results"
         }
       ]
     },
@@ -4955,7 +4530,7 @@
           "section": "5. Protocolo de avaliação",
           "locale": "pt",
           "printed": "99,2%",
-          "context": "e no regime de classe rara (99,2% no limiar ,5 coexis"
+          "context": "inutilidade na classe rara (99,2% no limiar ,5, com p"
         }
       ]
     },
@@ -6243,14 +5818,14 @@
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": ".815",
-          "context": ") produce test F1 with mean .815, standard deviation"
+          "context": ") produce test F1 with mean .815 and standard deviat"
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": ",815",
-          "context": "duzem F1 de teste com média ,815, desvio-padrão ,016"
+          "context": "duzem F1 de teste com média ,815 e desvio-padrão ,01"
         }
       ]
     },
@@ -6296,7 +5871,7 @@
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": ".016",
-          "context": "an .815, standard deviation .016 and range .7879–.84"
+          "context": ".815 and standard deviation .016; the Logistic Regre"
         },
         {
           "edition": "pt",
@@ -6307,95 +5882,17 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",016",
           "context": "ia de treino (desvio-padrão ,016; amplitude ,055; Se"
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": ",016",
-          "context": "m média ,815, desvio-padrão ,016 e amplitude ,7879–,"
-        }
-      ]
-    },
-    {
-      "id": "ms.f1_min",
-      "description": "min test F1 over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "mlp_f1_test_uncensored/min",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "mlp_f1_test_uncensored/min",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.7878787878787878,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".7879",
-          "context": "rd deviation .016 and range .7879–.8429. The Logistic"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",7879",
-          "context": "vio-padrão ,016 e amplitude ,7879–,8429. A Regressão"
-        }
-      ]
-    },
-    {
-      "id": "ms.f1_max",
-      "description": "max test F1 over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "mlp_f1_test_uncensored/max",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "mlp_f1_test_uncensored/max",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.8428571428571429,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".8429",
-          "context": "iation .016 and range .7879–.8429. The Logistic Regre"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",8429",
-          "context": "drão ,016 e amplitude ,7879–,8429. A Regressão Logíst"
+          "context": "média ,815 e desvio-padrão ,016; a Regressão Logíst"
         }
       ]
     },
@@ -6431,88 +5928,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",055",
           "context": "svio-padrão ,016; amplitude ,055; Seção 6.3)."
-        }
-      ]
-    },
-    {
-      "id": "ms.gap_min",
-      "description": "smallest per-seed gap MLP minus LR",
-      "kind": "derived",
-      "expr": "min(a)",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "gap_vs_lr_per_seed",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "gap_vs_lr_per_seed",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": -0.030303030303030387,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": "−.030",
-          "context": "he per-seed gap ranges from −.030 to +.025, and the M"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": "−,030",
-          "context": "O gap por semente varia de −,030 a +,025, e o MLP su"
-        }
-      ]
-    },
-    {
-      "id": "ms.gap_max",
-      "description": "largest per-seed gap MLP minus LR",
-      "kind": "derived",
-      "expr": "max(a)",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "gap_vs_lr_per_seed",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "gap_vs_lr_per_seed",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.024675324675324628,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": "+.025",
-          "context": "ed gap ranges from −.030 to +.025, and the MLP beats"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": "+,025",
-          "context": "or semente varia de −,030 a +,025, e o MLP supera a L"
         }
       ]
     },
@@ -6548,10 +5967,17 @@
         },
         {
           "edition": "en",
+          "section": "6.1. The effect of the operating point",
+          "locale": "en",
+          "printed": "8",
+          "context": "negatives; at τ\\* = .9994, 8 false positives and"
+        },
+        {
+          "edition": "en",
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": "8",
-          "context": "he MLP beats the LR in only 8 of the 20 seeds. Ce"
+          "context": "nd the MLP beats it in only 8 of the 20 seeds (pe"
         },
         {
           "edition": "pt",
@@ -6562,10 +5988,17 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": "8",
-          "context": "o MLP supera a LR em apenas 8 das 20 sementes. Ce"
+          "context": "negativos; em τ\\* = ,9994, 8 falsos positivos e"
+        },
+        {
+          "edition": "pt",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
+          "locale": "pt",
+          "printed": "8",
+          "context": "e o MLP a supera em apenas 8 das 20 sementes (va"
         }
       ]
     },
@@ -6594,13 +6027,6 @@
       "occurrences": [
         {
           "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".754",
-          "context": "e MLP in all 20 seeds (mean .754, maximum .778; gap"
-        },
-        {
-          "edition": "en",
           "section": "9. Concluding remarks",
           "locale": "en",
           "printed": ".754",
@@ -6608,142 +6034,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",754",
-          "context": "MLP nas 20 sementes (média ,754, máximo ,778; gap d"
-        },
-        {
-          "edition": "pt",
           "section": "9. Considerações finais",
           "locale": "pt",
           "printed": ",754",
           "context": "entes (,792 contra média de ,754), de modo que o emp"
-        }
-      ]
-    },
-    {
-      "id": "ms.aucpr_max",
-      "description": "max test AUC-PR over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "mlp_auc_pr_test/max",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "mlp_auc_pr_test/max",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.7781696653814815,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".778",
-          "context": "0 seeds (mean .754, maximum .778; gap of .038 over t"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",778",
-          "context": "ementes (média ,754, máximo ,778; gap de ,038 sobre"
-        }
-      ]
-    },
-    {
-      "id": "ms.aucpr_std",
-      "description": "std of test AUC-PR over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/multiseed_mlp.py",
-      "file": "output/multiseed_mlp.json",
-      "key": "mlp_auc_pr_test/std",
-      "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-      "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/multiseed_mlp.json",
-          "key": "mlp_auc_pr_test/std",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.020162635266726906,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".020",
-          "context": "nst a standard deviation of .020) and in 95.6% of bo"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",020",
-          "context": "42, contra desvio-padrão de ,020) e em 95,6% das rép"
-        }
-      ]
-    },
-    {
-      "id": "ms.aucpr_gap_mean",
-      "description": "LR AUC-PR minus mean MLP AUC-PR over seeds",
-      "kind": "derived",
-      "expr": "l-m",
-      "scale": 1,
-      "script": "scripts/run_experiment.py",
-      "file": "output/results.json",
-      "key": "auc/LR_test/auc_pr",
-      "script_sha256": "900a1d1c873137ba3f9dc7133706a8630a0881226e128fc6b94130e23b8ec0d1",
-      "output_sha256": "7cce06339f453c65d7741d4770958da22852e667fd65d40ebb2b8c872e107ab9",
-      "inputs": [
-        {
-          "name": "l",
-          "file": "output/results.json",
-          "key": "auc/LR_test/auc_pr",
-          "script": "scripts/run_experiment.py",
-          "script_sha256": "900a1d1c873137ba3f9dc7133706a8630a0881226e128fc6b94130e23b8ec0d1",
-          "output_sha256": "7cce06339f453c65d7741d4770958da22852e667fd65d40ebb2b8c872e107ab9"
-        },
-        {
-          "name": "m",
-          "file": "output/multiseed_mlp.json",
-          "key": "mlp_auc_pr_test/mean",
-          "script": "scripts/multiseed_mlp.py",
-          "script_sha256": "cd4153014487589e39f2d83426c43279a05d1c271807702ae7b68e642885f75d",
-          "output_sha256": "efd19d73684db8597626fe3fa12de6ab7a2b89a7d7677c6b2c6ba0649e342b2c"
-        }
-      ],
-      "value_at_generation": 0.0381912623489028,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.3. Training variance: the gap within the model's own noise",
-          "locale": "en",
-          "printed": ".038",
-          "context": ".754, maximum .778; gap of .038 over the mean, .047"
-        },
-        {
-          "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
-          "locale": "pt",
-          "printed": ",038",
-          "context": "a ,754, máximo ,778; gap de ,038 sobre a média, ,047"
         }
       ]
     },
@@ -6797,7 +6091,7 @@
           "section": "6.3. Training variance: the gap within the model's own noise",
           "locale": "en",
           "printed": "20",
-          "context": "(.792) beats the MLP in all 20 seeds (mean .754, m"
+          "context": "the LR beats the MLP in all 20 seeds (same file) a"
         },
         {
           "edition": "en",
@@ -6829,10 +6123,10 @@
         },
         {
           "edition": "pt",
-          "section": "6.3. Variância de treino: o gap dentro do ruído do próprio modelo",
+          "section": "6.3. Variância de treino: a diferença dentro do ruído do próprio modelo",
           "locale": "pt",
           "printed": "20",
-          "context": "LR (,792) supera o MLP nas 20 sementes (média ,75"
+          "context": "utro: a LR supera o MLP nas 20 sementes (mesmo arq"
         },
         {
           "edition": "pt",
@@ -6878,7 +6172,7 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": "1%",
-          "context": "cal F1 grows from .875 at π=1% to .895 at π=20% —"
+          "context": "l F1 grows from .875 at π = 1% to .895 at π = 20%"
         },
         {
           "edition": "pt",
@@ -6892,7 +6186,7 @@
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": "1%",
-          "context": "alítico cresce de ,875 em π=1% a ,895 em π=20% — c"
+          "context": "ítico cresce de ,875 em π = 1% a ,895 em π = 20% —"
         }
       ]
     },
@@ -6931,7 +6225,7 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": "20%",
-          "context": "m .875 at π=1% to .895 at π=20% — a mechanical grow"
+          "context": "75 at π = 1% to .895 at π = 20% — a mechanical grow"
         },
         {
           "edition": "pt",
@@ -6945,7 +6239,7 @@
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": "20%",
-          "context": "de ,875 em π=1% a ,895 em π=20% — crescimento mecân"
+          "context": "875 em π = 1% a ,895 em π = 20% — crescimento mecân"
         }
       ]
     },
@@ -7211,14 +6505,14 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": ".875",
-          "context": "he analytical F1 grows from .875 at π=1% to .895 at"
+          "context": "he analytical F1 grows from .875 at π = 1% to .895 a"
         },
         {
           "edition": "pt",
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": ",875",
-          "context": "), o F1 analítico cresce de ,875 em π=1% a ,895 em π"
+          "context": "), o F1 analítico cresce de ,875 em π = 1% a ,895 em"
         }
       ]
     },
@@ -7250,14 +6544,14 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": ".895",
-          "context": "grows from .875 at π=1% to .895 at π=20% — a mechan"
+          "context": "rows from .875 at π = 1% to .895 at π = 20% — a mech"
         },
         {
           "edition": "pt",
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": ",895",
-          "context": "co cresce de ,875 em π=1% a ,895 em π=20% — crescime"
+          "context": "cresce de ,875 em π = 1% a ,895 em π = 20% — cresci"
         }
       ]
     },
@@ -7336,14 +6630,14 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": ".440",
-          "context": "(FPR 15 times larger), from .440 to .619. The honest"
+          "context": "(FPR 15 times larger), from .440 to .619. The readin"
         },
         {
           "edition": "pt",
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": ",440",
-          "context": "st (FPR 15 vezes maior), de ,440 a ,619. A leitura h"
+          "context": "st (FPR 15 vezes maior), de ,440 a ,619. A leitura q"
         }
       ]
     },
@@ -7375,14 +6669,14 @@
           "section": "6.5. Prevalence sensitivity: forensics and closed form",
           "locale": "en",
           "printed": ".619",
-          "context": "times larger), from .440 to .619. The honest reading"
+          "context": "times larger), from .440 to .619. The reading the da"
         },
         {
           "edition": "pt",
           "section": "6.5. Sensibilidade à prevalência: forense e forma fechada",
           "locale": "pt",
           "printed": ",619",
-          "context": "15 vezes maior), de ,440 a ,619. A leitura honesta"
+          "context": "15 vezes maior), de ,440 a ,619. A leitura que os d"
         }
       ]
     },
@@ -7499,7 +6793,7 @@
           "section": "6.6. Importância por permutação",
           "locale": "pt",
           "printed": ",030",
-          "context": "es a segunda variável (V12, ,030 ± ,008) — mas o ran"
+          "context": "es a segunda variável (V12, ,030 ± ,008) — mas o *ra"
         }
       ]
     },
@@ -7538,7 +6832,7 @@
           "section": "6.6. Importância por permutação",
           "locale": "pt",
           "printed": ",008",
-          "context": "gunda variável (V12, ,030 ± ,008) — mas o ranking se"
+          "context": "gunda variável (V12, ,030 ± ,008) — mas o *ranking*"
         }
       ]
     },
@@ -7659,13 +6953,6 @@
           "context": "hold stops mattering (F1 of .855 at .5 and .847 at t"
         },
         {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".855",
-          "context": "ers for the MLP: test F1 is .855 at .5 and .847 at t"
-        },
-        {
           "edition": "pt",
           "section": "Resumo",
           "locale": "pt",
@@ -7678,13 +6965,6 @@
           "locale": "en",
           "printed": ".855",
           "context": "hold stops mattering (F1 of .855 at .5 and .847 at t"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",855",
-          "context": "para o MLP: o F1 de teste é ,855 em ,5 e ,847 no óti"
         }
       ]
     },
@@ -7719,20 +6999,6 @@
           "context": "ering (F1 of .855 at .5 and .847 at the optimum) and"
         },
         {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".847",
-          "context": ": test F1 is .855 at .5 and .847 at the validation o"
-        },
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".847",
-          "context": "e LR F1 is .750 and the MLP .847 (ΔF1 = +.097; paire"
-        },
-        {
           "edition": "pt",
           "section": "Resumo",
           "locale": "pt",
@@ -7745,20 +7011,6 @@
           "locale": "en",
           "printed": ".847",
           "context": "ering (F1 of .855 at .5 and .847 at the optimum) and"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",847",
-          "context": "F1 de teste é ,855 em ,5 e ,847 no ótimo de validaç"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",847",
-          "context": "F1 da LR é ,750 e o do MLP, ,847 (ΔF1 = +,097; IC 95"
         }
       ]
     },
@@ -7790,14 +7042,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": ".563",
-          "context": "e validation optimum (τ\\* = .563), a difference of −"
+          "context": "e validation optimum (τ\\* = .563), against +.545 wit"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": ",563",
-          "context": "o ótimo de validação (τ\\* = ,563), diferença de −,00"
+          "context": "o ótimo de validação (τ\\* = ,563), contra +,545 com"
         }
       ]
     },
@@ -7829,7 +7081,7 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "−.008",
-          "context": "\\* = .563), a difference of −.008, against +.545 with"
+          "context": "the MLP: test F1 changes by −.008 between .5 and the"
         },
         {
           "edition": "en",
@@ -7843,7 +7095,7 @@
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "−,008",
-          "context": "(τ\\* = ,563), diferença de −,008, contra +,545 com r"
+          "context": "a o MLP: o F1 de teste muda −,008 entre ,5 e o ótimo"
         },
         {
           "edition": "pt",
@@ -7882,21 +7134,7 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": ".750",
-          "context": ", now matters: the LR F1 is .750 and the MLP .847 (Δ"
-        },
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".750",
           "context": "93) yields a lower test F1 (.750) than the .5 thresh"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",750",
-          "context": "sa a importar: o F1 da LR é ,750 e o do MLP, ,847 (Δ"
         },
         {
           "edition": "pt",
@@ -8020,7 +7258,7 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "+.097",
-          "context": "750 and the MLP .847 (ΔF1 = +.097; paired 95% CI [+.0"
+          "context": "P beats the LR in F1 (ΔF1 = +.097; paired 95% CI [+.0"
         },
         {
           "edition": "en",
@@ -8048,7 +7286,7 @@
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "+,097",
-          "context": "750 e o do MLP, ,847 (ΔF1 = +,097; IC 95% pareado [+,"
+          "context": "LP supera a LR em F1 (ΔF1 = +,097; IC 95% pareado [+,"
         },
         {
           "edition": "pt",
@@ -8207,92 +7445,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "99.98%",
-          "context": "6], favorable to the MLP in 99.98% of replicates); on"
+          "context": "6], favorable to the MLP in 99.98% of replicates) and"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "99,98%",
-          "context": "+,156], favorável ao MLP em 99,98% das réplicas); na A"
-        }
-      ]
-    },
-    {
-      "id": "nw.mlp_aucpr",
-      "description": "no-weight MLP test AUC-PR",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "mlp_noweight/auc_pr_test",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "mlp_noweight/auc_pr_test",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.8410858448654311,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".841",
-          "context": "of replicates); on AUC-PR, .841 against .752 (ΔAUC-"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",841",
-          "context": "% das réplicas); na AUC-PR, ,841 contra ,752 (ΔAUC-P"
-        }
-      ]
-    },
-    {
-      "id": "nw.lr_aucpr",
-      "description": "no-weight LR test AUC-PR",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "lr_noweight/auc_pr_test",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "lr_noweight/auc_pr_test",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.7524597253684399,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".752",
-          "context": "s); on AUC-PR, .841 against .752 (ΔAUC-PR = +.089 [+"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",752",
-          "context": "as); na AUC-PR, ,841 contra ,752 (ΔAUC-PR = +,089 [+"
+          "context": "+,156], favorável ao MLP em 99,98% das réplicas) e em"
         }
       ]
     },
@@ -8324,14 +7484,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "+.089",
-          "context": "841 against .752 (ΔAUC-PR = +.089 [+.035, +.152]). In"
+          "context": "s) and in AUC-PR (ΔAUC-PR = +.089 [+.035, +.152]), an"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "+,089",
-          "context": ",841 contra ,752 (ΔAUC-PR = +,089 [+,035; +,152]). Na"
+          "context": "cas) e em AUC-PR (ΔAUC-PR = +,089 [+,035; +,152]), e"
         }
       ]
     },
@@ -8363,14 +7523,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "+.035",
-          "context": "inst .752 (ΔAUC-PR = +.089 [+.035, +.152]). In all 20"
+          "context": "in AUC-PR (ΔAUC-PR = +.089 [+.035, +.152]), and also"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "+,035",
-          "context": "ntra ,752 (ΔAUC-PR = +,089 [+,035; +,152]). Nas 20 se"
+          "context": "em AUC-PR (ΔAUC-PR = +,089 [+,035; +,152]), e também"
         }
       ]
     },
@@ -8402,14 +7562,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "+.152",
-          "context": "52 (ΔAUC-PR = +.089 [+.035, +.152]). In all 20 seeds,"
+          "context": "PR (ΔAUC-PR = +.089 [+.035, +.152]), and also in all"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "+,152",
-          "context": "52 (ΔAUC-PR = +,089 [+,035; +,152]). Nas 20 sementes,"
+          "context": "PR (ΔAUC-PR = +,089 [+,035; +,152]), e também em toda"
         }
       ]
     },
@@ -8441,170 +7601,14 @@
           "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
           "locale": "en",
           "printed": "20",
-          "context": "089 [+.035, +.152]). In all 20 seeds, the MLP beat"
+          "context": "5, +.152]), and also in all 20 seeds, in both metr"
         },
         {
           "edition": "pt",
           "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
           "locale": "pt",
           "printed": "20",
-          "context": "+,089 [+,035; +,152]). Nas 20 sementes, o MLP sup"
-        }
-      ]
-    },
-    {
-      "id": "nw.ms_f1_mean",
-      "description": "no-weight mean F1 over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "multiseed_mlp_noweight/f1_at_tstar/mean",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "multiseed_mlp_noweight/f1_at_tstar/mean",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.8434748311244353,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".843",
-          "context": "both F1 and AUC-PR (mean F1 .843, standard deviation"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",843",
-          "context": "m AUC-PR em todas (F1 médio ,843, desvio-padrão ,012"
-        }
-      ]
-    },
-    {
-      "id": "nw.ms_f1_std",
-      "description": "no-weight std F1 over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "multiseed_mlp_noweight/f1_at_tstar/std",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "multiseed_mlp_noweight/f1_at_tstar/std",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.011931134882239668,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".012",
-          "context": "F1 .843, standard deviation .012; mean AUC-PR .836,"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",012",
-          "context": "1 médio ,843, desvio-padrão ,012; AUC-PR médio ,836,"
-        }
-      ]
-    },
-    {
-      "id": "nw.ms_aucpr_mean",
-      "description": "no-weight mean AUC-PR over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "multiseed_mlp_noweight/auc_pr/mean",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "multiseed_mlp_noweight/auc_pr/mean",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.8363952004147013,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".836",
-          "context": "deviation .012; mean AUC-PR .836, standard deviation"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",836",
-          "context": "o-padrão ,012; AUC-PR médio ,836, desvio-padrão ,007"
-        }
-      ]
-    },
-    {
-      "id": "nw.ms_aucpr_std",
-      "description": "no-weight std AUC-PR over 20 seeds",
-      "kind": "direct",
-      "expr": "a",
-      "scale": 1,
-      "script": "scripts/v120/noweight_arm.py",
-      "file": "output/v120/noweight_arm.json",
-      "key": "multiseed_mlp_noweight/auc_pr/std",
-      "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-      "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291",
-      "inputs": [
-        {
-          "name": "a",
-          "file": "output/v120/noweight_arm.json",
-          "key": "multiseed_mlp_noweight/auc_pr/std",
-          "script": "scripts/v120/noweight_arm.py",
-          "script_sha256": "15f8cfbc47d790a07eba0b28c62855595a38d1a8ebbd550773ffda3ea669737e",
-          "output_sha256": "27e853ac06d57dfef9635a940f557aaf86b66fe4317f5e807c9f24a2d3dc7291"
-        }
-      ],
-      "value_at_generation": 0.006938666913531849,
-      "occurrences": [
-        {
-          "edition": "en",
-          "section": "6.7. Additional analysis of version 1.2.0: the arm without reweighting",
-          "locale": "en",
-          "printed": ".007",
-          "context": "PR .836, standard deviation .007). Numerically, it a"
-        },
-        {
-          "edition": "pt",
-          "section": "6.7. Análise adicional da versão 1.2.0: o braço sem reponderação",
-          "locale": "pt",
-          "printed": ",007",
-          "context": "R médio ,836, desvio-padrão ,007). Numericamente, el"
+          "context": "152]), e também em todas as 20 sementes, nas duas"
         }
       ]
     },
@@ -8848,25 +7852,11 @@
           "context": "positives fall from 348 to 8 (−97.7%) at the cos"
         },
         {
-          "edition": "en",
-          "section": "6.1. The effect of the operating point",
-          "locale": "en",
-          "printed": "8",
-          "context": "se negatives; at τ\\*=.9994, 8 false positives and"
-        },
-        {
           "edition": "pt",
           "section": "6.1. O efeito do ponto de operação",
           "locale": "pt",
           "printed": "8",
           "context": "positivos caem de 348 para 8 (−97,7%) ao custo d"
-        },
-        {
-          "edition": "pt",
-          "section": "6.1. O efeito do ponto de operação",
-          "locale": "pt",
-          "printed": "8",
-          "context": "os negativos; em τ\\*=,9994, 8 falsos positivos e"
         }
       ]
     },
@@ -9069,7 +8059,7 @@
           "section": "5. Protocolo de avaliação",
           "locale": "pt",
           "printed": ",157",
-          "context": "coexistindo com precisão de ,157). A interpretabilid"
+          "context": "limiar ,5, com precisão de ,157). A interpretabilid"
         }
       ]
     },
@@ -9144,7 +8134,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",99",
           "context": "MLP / τ\\* LR (validação) | ,99 / ,99 (teto da grad"
@@ -9183,7 +8173,7 @@
         },
         {
           "edition": "pt",
-          "section": "6.2. O gap entre arquiteturas e o artefato da censura",
+          "section": "6.2. A diferença entre arquiteturas e o artefato da censura",
           "locale": "pt",
           "printed": ",99",
           "context": "τ\\* LR (validação) | ,99 / ,99 (teto da grade) | ,"

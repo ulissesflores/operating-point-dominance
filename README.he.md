@@ -11,7 +11,7 @@
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-947%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/operating-point-dominance/blob/main/colab/replication.ipynb)
 
@@ -24,8 +24,7 @@
 > של המחלקות, הזזת הסף של ה־MLP מ־0.5 לאופטימום של קבוצת האימות מעלה את ה־F1 במבחן מ־
 > **0.267 ל־0.812 <span dir="ltr">(+0.545)</span>**, בעוד שהפער MLP פחות LR ב־F1 הוא **<span dir="ltr">−0.007</span>** (רווח סמך של 95%
 > זוגי <span dir="ltr">[−0.055, +0.042]</span>). שתי ההשפעות **אינן ברות השוואה**: הסף מתקן
-> תצורה שגויה, והארכיטקטורה משווה חלופות מכוונות (היחס הוא כ־10 מול
-> קצה הרווח, וכ־80 מול הנקודה). ב־AUC-PR, המדד הראשי, **ה־LR מקדים
+> תצורה שגויה, והארכיטקטורה משווה חלופות מכוונות. ב־AUC-PR, המדד הראשי, **ה־LR מקדים
 > את ה־MLP בכל 20 הזרעים וב־95.6% מהחזרות**. ניתוח נוסף מחוץ לפרוטוקול החתום,
 > **ללא שקלול מחדש, הופך את התמונה**: הסף חדל להיות חשוב (F1 של 0.855 ב־
 > 0.5, ו־0.847 באופטימום) וה־MLP מנצח את ה־LR <span dir="ltr">(ΔF1 = +0.097 [+0.043, +0.156])</span>.
@@ -39,7 +38,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py מאשר שכל 666 המספרים המודפסים במאמר תואמים לפלטים שלהם">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py מאשר שכל 574 ההופעות של מספרים במאמר שמקורם בקובץ פלט תואמות לפלטים אלה">
 </picture>
 
 ## המאמר
@@ -68,8 +67,9 @@
    נעל את השכיחות האפקטיבית על כ־0.2%).
 3. **פרוטוקול הניתן לביקורת וללא דליפת נתונים.** ה־scaler הותאם על חלק האימון בלבד, שקלול
    העלויות מחדש (ללא דגימת־יתר סינתטית), הסף נבחר על קבוצת האימות בלבד, הנתונים מעוגנים ב־SHA-256,
-   הדטרמיניזם אומת בהרצה חוזרת זהה, ו**כל מספר שמודפס במאמר
-   (666 הופעות של 171 ערכים) מוכח בבדיקה** מול הפלט שהפיק אותו.
+   הדטרמיניזם אומת בהרצה חוזרת זהה, ו**כל מספר במאמר שמקורו בקובץ פלט
+   (574 הופעות של 157 ערכים) מוכח בבדיקה** מול הפלט הזה; קבועי תצורה, נתונים שצוטטו מהספרות
+   וערכי המחברת הארכיונית מפורטים ב־`paper_numbers.json` כלא מכוסים.
 
 ## במבט אחד
 
@@ -95,8 +95,8 @@
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every number printed in the paper against its output
-pytest tests/ -q                   # 947 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # every paper number with an output key, against that output
+pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
 ```
 
 </div>
@@ -112,7 +112,7 @@ pytest tests/ -q                   # 947 tests; 9 need the dataset (scripts/get_
 ```text
 [seal] sealed run 20260704T204343Z: 37/37 OK (runs/20260704T204343Z/checksums.sha256)
 [seal] v1.2.0 no-weight arm (section 6.7): 2/2 OK (output/v120/SHA256SUMS)
-[hashes] 11 files; [numbers] 171 entries, 666 printed values
+[hashes] 11 files; [numbers] 157 entries, 574 printed values
 [OK] every mapped number matches its output
 ```
 
@@ -211,7 +211,7 @@ F1 של <span dir="ltr">0.815 ± 0.016</span>, ולכן ה־LR הדטרמיני�
 ```bash
 shasum -a 256 -c runs/20260704T204343Z/checksums.sha256   # 37 files: 7 scripts, config, manifest, 28 outputs
 shasum -a 256 -c output/v120/SHA256SUMS                     # 2 files: the no-reweighting arm and its output
-python verify_paper_numbers.py                              # 171 values, 666 printed occurrences
+python verify_paper_numbers.py                              # 157 values, 574 printed occurrences
 ```
 
 </div>
@@ -240,7 +240,7 @@ scripts/v120/           the additional no-reweighting arm
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
-paper_numbers.json      every number printed in the paper -> script -> output -> key
+paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
 tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook

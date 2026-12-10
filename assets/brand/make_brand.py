@@ -200,7 +200,7 @@ TEXTS = {
         "dec": ",",
         "rtl": False,
         "title": (
-            "Quando o limiar importa mais que o modelo: reponderação e ponto de operação "
+            "Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação "
             "na detecção de fraude em cartões"
         ),
         "thesis": (
