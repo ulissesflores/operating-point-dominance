@@ -7,14 +7,23 @@ authors:
     given-names: "Carlos Ulisses"
     orcid: "https://orcid.org/0000-0002-6034-7765"
     affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-12-11"
 # doi is the Zenodo concept (umbrella) DOI 10.5281/zenodo.21708708 — it always resolves to
 # the latest deposited version, so it stays correct as versions are added. Release 1.0.0 was
 # archived as Version DOI 10.5281/zenodo.21708709; each later release gets its own.
 doi: "10.5281/zenodo.21708708"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21708708"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25080624"
+    description: "Version DOI of release 1.2.0"
 repository-code: "https://github.com/ulissesflores/operating-point-dominance"
-license: Apache-2.0
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 abstract: >-
   Credit-card fraud detection is a rare-class problem — in the public ULB/Worldline benchmark,
   0.173% of 284,807 transactions — and the literature disputes which architecture detects best.
@@ -52,7 +61,7 @@ preferred-citation:
   doi: "10.5281/zenodo.21708708"
   languages:
     - en
-  notes: "Also published in Brazilian Portuguese as: Quando o limiar importa mais que o modelo: reponderação e ponto de operação na detecção de fraude em cartões."
+  notes: "Also published in Brazilian Portuguese as: Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação na detecção de fraude em cartões."
 references:
   - type: article
     title: "Balancing the scales: A comprehensive study on tackling class imbalance in binary classification"

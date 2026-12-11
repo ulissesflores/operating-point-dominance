@@ -8,7 +8,7 @@
   "rendering": "A printed value is checked by rendering the output value in the shape of the printed text (decimals, percent, sign, thousands separator, omitted leading zero, exponent) and comparing the strings; pt uses the comma as decimal separator, en the point; the English abstract inside the pt edition is rendered with the en locale.",
   "coverage": {
     "en": {
-      "excluded": 275,
+      "excluded": 277,
       "claim": 276,
       "config": 35,
       "cited": 12,
@@ -18,7 +18,7 @@
       "notebook": 4
     },
     "pt": {
-      "excluded": 275,
+      "excluded": 277,
       "claim": 298,
       "config": 36,
       "cited": 12,

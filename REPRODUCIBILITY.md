@@ -123,7 +123,7 @@ skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothin
 | `tests/test_brand.py` | 246 | every number drawn on the README artwork (banner, finding cards, results chart; five languages) is a number the paper prints, in the locale of the language, and equals the committed output value rendered in the same shape; the 30 SVG and 2 lockup PNG files exist; regenerating the artwork twice gives identical files, equal to the committed ones (skipped without matplotlib 3.11 or newer); `docs/findings.md` restates the same values |
 
 The version in `CITATION.cff`, `codemeta.json`, `.zenodo.json` and `pyproject.toml` changes in the release
-commit itself; this tree is release 1.2.0, tag `v1.2.0`.
+commit itself; this tree is release 1.2.1, tag `v1.2.1`.
 
 ## What cannot be fixed inside this package
 

@@ -7,10 +7,14 @@
   "codeRepository": "https://github.com/ulissesflores/operating-point-dominance",
   "relatedLink": [
     "https://colab.research.google.com/github/ulissesflores/operating-point-dominance/blob/main/colab/replication.ipynb",
-    "https://doi.org/10.5281/zenodo.21708708"
+    "https://doi.org/10.5281/zenodo.21708708",
+    "https://doi.org/10.5281/zenodo.25080624"
   ],
-  "license": "https://spdx.org/licenses/Apache-2.0",
-  "version": "1.2.0",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "version": "1.2.1",
   "dateCreated": "2026-07-04",
   "datePublished": "2026-12-11",
   "programmingLanguage": {

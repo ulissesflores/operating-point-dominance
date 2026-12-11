@@ -9,7 +9,7 @@
     }
   ],
   "upload_type": "software",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "access_right": "open",
   "license": "Apache-2.0",
   "keywords": [
@@ -27,6 +27,12 @@
     {
       "relation": "isSupplementTo",
       "identifier": "https://github.com/ulissesflores/operating-point-dominance",
+      "resource_type": "software"
+    },
+    {
+      "relation": "isNewVersionOf",
+      "identifier": "10.5281/zenodo.25080624",
+      "scheme": "doi",
       "resource_type": "software"
     }
   ],
