@@ -5,8 +5,8 @@
 # Purpose: on every push and pull request, (1) download the dataset and check its SHA-256,
 # (2) run the full test suite, (3) verify both seals (the sealed run
 # runs/20260704T204343Z/checksums.sha256 and the section 6.7 arm output/v120/SHA256SUMS),
-# (4) check every number printed in the paper against the outputs, (5) run the REUSE
-# licensing lint. On pushes to main it also attests the two seal files (build provenance).
+# (4) check every paper number that has an output key against that output, (5) run the
+# REUSE licensing lint. On pushes to main it also attests the two seal files (build provenance).
 # An informational job reports lint and docstring coverage.
 # Author: Carlos Ulisses Flores (Codex Hash Ltda.), ORCID 0000-0002-6034-7765.
 # Repository: https://github.com/ulissesflores/operating-point-dominance
@@ -101,5 +101,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install ruff interrogate
-      - run: ruff check scripts tests
-      - run: interrogate -vv scripts tests
+      - run: ruff check scripts tests assets/brand/make_brand.py run_all.py verify_paper_numbers.py
+      # Runs even when ruff exits non-zero on the checksum-pinned scripts above, so the
+      # docstring coverage report is not skipped.
+      - if: ${{ !cancelled() }}
+        run: interrogate -vv scripts tests assets/brand/make_brand.py run_all.py verify_paper_numbers.py

@@ -5,6 +5,10 @@
   "identifier": "https://doi.org/10.5281/zenodo.21708708",
   "description": "Replication package for the paper 'When the threshold matters more than the model: class reweighting and operating-point dominance in card fraud detection': an auditable, leakage-free, deterministic protocol on the ULB/Worldline benchmark.",
   "codeRepository": "https://github.com/ulissesflores/operating-point-dominance",
+  "relatedLink": [
+    "https://colab.research.google.com/github/ulissesflores/operating-point-dominance/blob/main/colab/replication.ipynb",
+    "https://doi.org/10.5281/zenodo.21708708"
+  ],
   "license": "https://spdx.org/licenses/Apache-2.0",
   "version": "1.1.0",
   "dateCreated": "2026-07-04",

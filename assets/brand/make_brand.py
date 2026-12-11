@@ -171,7 +171,7 @@ TEXTS = {
             "With class reweighting, the decision threshold moves F1 far more than the model;",
             "without it, the picture reverses.",
         ),
-        "seal": "Sealed with SHA-256 · every printed number checked by a test",
+        "seal": "Sealed with SHA-256 · every paper number from an output file checked by a test",
         "with": "WITH CLASS REWEIGHTING · SEALED RUN",
         "outside": "ADDITIONAL ANALYSIS · OUTSIDE THE SEALED PROTOCOL",
         "c1_title": ("The threshold moves F1",),
@@ -200,14 +200,18 @@ TEXTS = {
         "dec": ",",
         "rtl": False,
         "title": (
-            "Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação "
+            "Quando o limiar importa mais que o modelo: reponderação de classe e dominância "
+            "do ponto de operação "
             "na detecção de fraude em cartões"
         ),
         "thesis": (
             "Com reponderação de classes, o limiar de decisão move o F1 muito mais que o modelo;",
             "sem ela, o quadro se inverte.",
         ),
-        "seal": "Selado com SHA-256 · cada número impresso é conferido por um teste",
+        "seal": (
+            "Selado com SHA-256 · cada número do artigo vindo de um arquivo de saída "
+            "é conferido por um teste"
+        ),
         "with": "COM REPONDERAÇÃO DE CLASSES · EXECUÇÃO SELADA",
         "outside": "ANÁLISE ADICIONAL · FORA DO PROTOCOLO SELADO",
         "c1_title": ("O limiar move o F1",),
@@ -244,7 +248,10 @@ TEXTS = {
             "mueve el F1 mucho más que el modelo;",
             "sin ella, el cuadro se invierte.",
         ),
-        "seal": "Sellado con SHA-256 · cada número impreso se comprueba con una prueba",
+        "seal": (
+            "Sellado con SHA-256 · cada número del artículo que proviene de un archivo de salida "
+            "se comprueba con una prueba"
+        ),
         "with": "CON REPONDERACIÓN DE CLASES · EJECUCIÓN SELLADA",
         "outside": "ANÁLISIS ADICIONAL · FUERA DEL PROTOCOLO SELLADO",
         "c1_title": ("El umbral mueve el F1",),
@@ -284,7 +291,10 @@ TEXTS = {
             "decisione sposta l'F1 molto più del modello;",
             "senza di essa, il quadro si inverte.",
         ),
-        "seal": "Sigillato con SHA-256 · ogni numero stampato è verificato da un test",
+        "seal": (
+            "Sigillato con SHA-256 · ogni numero dell'articolo che proviene da un file di uscita "
+            "è verificato da un test"
+        ),
         "with": "CON RIPESATURA DELLE CLASSI · ESECUZIONE SIGILLATA",
         "outside": "ANALISI AGGIUNTIVA · FUORI DAL PROTOCOLLO SIGILLATO",
         "c1_title": ("La soglia sposta l'F1",),
@@ -323,7 +333,7 @@ TEXTS = {
             "עם שקלול מחדש של המחלקות, סף ההחלטה מזיז את ה־F1 הרבה יותר מהמודל;",
             "בלעדיו, התמונה מתהפכת.",
         ),
-        "seal": "חתום ב־SHA-256 · כל מספר מודפס נבדק במבחן",
+        "seal": "חתום ב־SHA-256 · כל מספר במאמר שמקורו בקובץ פלט נבדק במבחן",
         "with": "עם שקלול מחדש של המחלקות · הרצה חתומה",
         "outside": "ניתוח נוסף · מחוץ לפרוטוקול החתום",
         "c1_title": ("הסף מזיז את ה־F1",),

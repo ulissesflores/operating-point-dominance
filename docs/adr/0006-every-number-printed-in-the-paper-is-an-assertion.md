@@ -34,3 +34,12 @@ check each number, and the two language editions double the chance of a slip.
 
 A change to an output or to the paper text that breaks agreement fails the tests. Coverage is bounded by what has an
 output key, and the file says what is outside it.
+
+## Amendment (2026-12-11)
+
+The title is shorter than the decision. What is asserted are the entries of `paper_numbers.json`: 157 values
+in 574 printed occurrences across the English and Brazilian Portuguese editions, each equal to its output and
+present, as a standalone number, in the published DOCX of its edition (the Spanish and Italian editions are
+checked against the pt-BR values). The printed numbers that the `coverage` field of that file counts under any
+key other than `claim` are not asserted. The title is kept so that existing links
+keep working.

@@ -15,14 +15,20 @@ inside this package.
 Conflating the two would over-claim. The dataset is **external and pinned**; the
 derivation is **reproducible**.
 
-## Verifying the published artifact without re-running anything
+## Track 1 (light): verifying the published artifact without re-running anything
 
 ```bash
 sha256sum -c runs/20260704T204343Z/checksums.sha256    # macOS: shasum -a 256 -c
 ```
 
-37 files — the 7 scripts, `configs/run.json`, the run manifest, and all 28
-outputs. Any edit to a sealed file without a fresh run makes this fail loudly.
+```bash
+python run_all.py --seals-only    # both seals: the run above and output/v120/SHA256SUMS
+```
+
+The first seal holds 37 files — the 7 scripts, `configs/run.json`, the run
+manifest, and all 28 outputs; the second holds the script of the Section 6.7
+arm and its output. Neither seal covers the DOCX or PDF editions of the paper. Any edit to a
+sealed file without a fresh run makes this fail loudly.
 The same check runs in CI on every push (`.github/workflows/ci.yml`), together
 with the test suite and a syntax pass.
 
@@ -41,7 +47,7 @@ with the test suite and a syntax pass.
 > field by field (ignoring `runtime_seconds`) and the PNGs by hash. Reading 15
 > `FAILED` lines as evidence of a doctored package would be the wrong conclusion.
 
-## Determinism: the honest scope
+## Track 2 (full): re-running the pipeline, and the honest scope of determinism
 
 Re-running steps 2–5 of the protocol **on the same platform** reproduces every
 number bit-for-bit. That was verified by two independent full executions, and
@@ -113,8 +119,11 @@ skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothin
 | `tests/test_results.py` | 10 | the thesis itself: threshold swing dominates, uncensored gap is a tie within noise, the censored-grid artifact, bootstrap block complete, closed-form prior shift vs. Monte Carlo, confusion matrices consistent with the reported metrics |
 | `tests/test_metadata.py` | 1 | the version agrees across `CITATION.cff`, `.zenodo.json`, `codemeta.json` and `pyproject.toml` — a three-of-four bump would ship an **immutable** Zenodo deposit showing the wrong version |
 | `tests/test_export.py` | 11 | published-DOCX contract, checked on **both editions** (PT-BR and EN): page breaks, keep-together, bibliography style and hanging indent, figures numbered in mention order, and that the two editions are genuinely different documents |
-| `tests/test_paper_numbers.py` | 579 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 157 numbers, 574 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text; the recorded hashes of scripts and outputs are unchanged |
+| `tests/test_paper_numbers.py` | 579 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 157 numbers, 574 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text, and the printed text appears in the published DOCX of its edition, as a standalone number anywhere in the document, at least as many times as it is registered (the Spanish and Italian editions, translations of the pt-BR one, are checked against the pt-BR values); the recorded hashes of scripts and outputs are unchanged |
 | `tests/test_brand.py` | 246 | every number drawn on the README artwork (banner, finding cards, results chart; five languages) is a number the paper prints, in the locale of the language, and equals the committed output value rendered in the same shape; the 30 SVG and 2 lockup PNG files exist; regenerating the artwork twice gives identical files, equal to the committed ones (skipped without matplotlib 3.11 or newer); `docs/findings.md` restates the same values |
+
+The version in `CITATION.cff`, `codemeta.json`, `.zenodo.json` and `pyproject.toml` changes in the release
+itself, so these files say 1.1.0, the version of the last deposit, until version 1.2.0 is released.
 
 ## What cannot be fixed inside this package
 
