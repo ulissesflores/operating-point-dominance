@@ -33,6 +33,7 @@ path = [
   ".zenodo.json",
   "CITATION.cff",
   "codemeta.json",
+  ".bestpractices.json",
   "Dockerfile",
   "NOTICE",
   "pyproject.toml",
