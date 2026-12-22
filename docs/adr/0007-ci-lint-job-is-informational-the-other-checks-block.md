@@ -6,7 +6,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 # 0007. The CI lint job is informational; tests, seals, paper numbers and REUSE block
 
 - **Date:** 2026-12-01
-- **Status:** Accepted
+- **Status:** Accepted; the lint half is replaced by [0011](0011-lint-blocks-on-unsealed-files-and-reports-the-sealed-debt.md)
 
 ## Context and problem
 

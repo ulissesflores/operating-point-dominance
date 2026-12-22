@@ -83,16 +83,13 @@ jobs:
             output/v120/SHA256SUMS
             runs/20260704T204343Z/checksums.sha256
 
-  quality:
-    # Declared debt, reported not enforced: it sits only in the files sealed by the run
-    # manifest. Docstring coverage of the sealed scripts is 63.8% and ruff flags 25 findings,
-    # all inside scripts sealed by runs/20260704T204343Z/checksums.sha256; they cannot be
-    # fixed without invalidating the published run (see docs/code-reference.md). Unsealed
-    # files are kept clean. Failing CI on the sealed debt would only invite a chain-breaking
-    # fix, so the job reports and does not block.
-    name: lint + docstrings (informational)
+  lint:
+    # Blocks. It covers every Python file and notebook except the seven scripts sealed by
+    # runs/20260704T204343Z/checksums.sha256 and the archival notebook whose hash is fixed in
+    # paper_numbers.json (ADR 0004); those are reported by the next job. Same rule set, same
+    # line length: nothing is loosened to make this one green.
+    name: lint + docstrings (unsealed files)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -100,9 +97,29 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
-      - run: pip install ruff interrogate
-      - run: ruff check scripts tests assets/brand/make_brand.py run_all.py verify_paper_numbers.py
-      # Runs even when ruff exits non-zero on the checksum-pinned scripts above, so the
-      # docstring coverage report is not skipped.
-      - if: ${{ !cancelled() }}
-        run: interrogate -vv scripts tests assets/brand/make_brand.py run_all.py verify_paper_numbers.py
+      - run: pip install --require-hashes -r .github/requirements/lint.txt
+      - name: ruff check and format
+        run: |
+          ruff check . --extend-exclude "scripts/get_data.py,scripts/hash_utils.py,scripts/make_figures.py,scripts/make_run.py,scripts/multiseed_mlp.py,scripts/run_experiment.py,scripts/verify_original_priorshift_bug.py,docs/source"
+          ruff format --check . --extend-exclude "scripts/get_data.py,scripts/hash_utils.py,scripts/make_figures.py,scripts/make_run.py,scripts/multiseed_mlp.py,scripts/run_experiment.py,scripts/verify_original_priorshift_bug.py,docs/source"
+      - name: docstring coverage
+        run: interrogate -vv tests assets/brand/make_brand.py run_all.py verify_paper_numbers.py scripts/make_figures_en.py scripts/make_figures_i18n.py scripts/v120
+
+  lint-sealed:
+    # Declared debt, reported and not enforced: the seven sealed scripts (25 ruff findings,
+    # docstring coverage below 100%) and the archival notebook cannot be edited without
+    # invalidating the published run (docs/code-reference.md, ADR 0007 and 0011). The job
+    # has no continue-on-error: `--exit-zero` keeps the findings from failing it, and a crash
+    # of the tool itself still shows as a failure.
+    name: lint + docstrings (sealed files, informational)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install --require-hashes -r .github/requirements/lint.txt
+      - run: ruff check scripts docs/source --exit-zero --statistics
+      - run: interrogate -vv scripts --fail-under 0

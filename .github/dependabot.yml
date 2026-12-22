@@ -17,3 +17,9 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+  # The lint tools of CI (ruff, interrogate) are pinned by hash in .github/requirements/lint.txt; these
+  # updates do not touch the sealed environment and are safe to merge.
+  - package-ecosystem: pip
+    directory: "/.github/requirements"
+    schedule:
+      interval: weekly

@@ -38,6 +38,7 @@ path = [
   "pyproject.toml",
   "requirements.lock",
   "requirements.txt",
+  ".github/requirements/*",
   "schema/**",
   "docs/source/*.ipynb",
   "colab/*.ipynb",
