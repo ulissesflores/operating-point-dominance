@@ -5,6 +5,8 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 # Contributing
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 This repository is the replication package of a published paper. Issues are welcome: a number that does not match,
 a reading the data do not support, a script that fails on your machine. Please give the file or the paper section,
 what you expected and the command you ran.
@@ -30,3 +32,5 @@ Other changes (documentation, tests, infrastructure code) are welcome. Keep `pyt
 `python verify_paper_numbers.py` and `reuse lint` passing.
 
 Contributions are licensed under the terms in [`NOTICE`](NOTICE): Apache-2.0 for code, CC-BY-4.0 for text and data.
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
