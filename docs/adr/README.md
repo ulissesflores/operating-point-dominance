@@ -21,3 +21,4 @@ alternatives are reconstructed, not minutes of a deliberation.
 | [0007](0007-ci-lint-job-is-informational-the-other-checks-block.md) | The CI lint job is informational; tests, seals, paper numbers and REUSE block | 2026-12-01 | Accepted |
 | [0008](0008-change-history-and-roadmap-are-not-shipped.md) | Change history and roadmap are not shipped in the public package | 2026-12-01 | Accepted |
 | [0009](0009-security-baseline-and-protected-main.md) | Security baseline and a protected main branch | 2026-12-21 | Accepted |
+| [0010](0010-community-health-files-and-a-private-conduct-channel.md) | Community-health files and a private conduct channel | 2026-12-22 | Accepted |
