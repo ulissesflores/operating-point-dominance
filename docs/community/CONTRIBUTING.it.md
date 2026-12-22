@@ -31,6 +31,9 @@ pubblicata. Confluisce in una nuova versione, con una nuova esecuzione sigillata
 Altre modifiche (documentazione, test, codice di infrastruttura) sono benvenute. Fai in modo che `python -m pytest -q`,
 `python verify_paper_numbers.py` e `reuse lint` continuino a passare.
 
+Quando aggiungi codice nuovo, aggiungi un test per esso alla suite automatica (`python -m pytest -q` raccoglie 855 test);
+una modifica che tocca solo la documentazione non ne ha bisogno.
+
 I contributi sono rilasciati con le condizioni indicate in [`NOTICE`](../../NOTICE): Apache-2.0 per il codice, CC-BY-4.0 per testo e dati.
 
 La partecipazione è regolata dal [Codice di Condotta](../../CODE_OF_CONDUCT.md).
