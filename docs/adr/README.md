@@ -18,7 +18,9 @@ alternatives are reconstructed, not minutes of a deliberation.
 | [0004](0004-archival-notebook-without-execution-account-metadata-and-without-spdx-header.md) | Archival notebook: execution-account metadata removed, no SPDX header | 2026-12-01 | Accepted |
 | [0005](0005-published-tags-are-not-rewritten.md) | History of published tags is not rewritten | 2026-12-01 | Accepted |
 | [0006](0006-every-number-printed-in-the-paper-is-an-assertion.md) | Every number printed in the paper is an assertion | 2026-12-01 | Accepted |
-| [0007](0007-ci-lint-job-is-informational-the-other-checks-block.md) | The CI lint job is informational; tests, seals, paper numbers and REUSE block | 2026-12-01 | Accepted |
+| [0007](0007-ci-lint-job-is-informational-the-other-checks-block.md) | The CI lint job is informational; tests, seals, paper numbers and REUSE block | 2026-12-01 | Accepted; lint half replaced by 0011 |
 | [0008](0008-change-history-and-roadmap-are-not-shipped.md) | Change history and roadmap are not shipped in the public package | 2026-12-01 | Accepted |
 | [0009](0009-security-baseline-and-protected-main.md) | Security baseline and a protected main branch | 2026-12-21 | Accepted |
 | [0010](0010-community-health-files-and-a-private-conduct-channel.md) | Community-health files and a private conduct channel | 2026-12-22 | Accepted |
+| [0011](0011-lint-blocks-on-unsealed-files-and-reports-the-sealed-debt.md) | Lint blocks on the unsealed files and reports the sealed debt | 2026-12-22 | Accepted |
+| [0012](0012-the-pinned-environment-stays-a-newer-one-changes-the-numbers.md) | The pinned environment stays: a newer one changes the numbers | 2026-12-22 | Accepted |
