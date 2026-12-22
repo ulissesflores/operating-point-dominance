@@ -1,3 +1,8 @@
+<!--
+SPDX-License-Identifier: CC-BY-4.0
+SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+-->
+
 # 9. Security baseline and a protected main branch
 
 - Status: accepted
