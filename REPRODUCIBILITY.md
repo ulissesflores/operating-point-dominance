@@ -74,6 +74,15 @@ The published results were produced on **Python 3.11.15 (CPython), macOS-26.6
 arm64**, recorded in `runs/20260704T204343Z/manifest.json`. CI additionally runs
 the suite on Linux under Python 3.11 (the pinned stack targets 3.11 only).
 
+**A newer environment does not reproduce the numbers.** `pip-audit` reports 102 advisories against `torch 2.6.0`,
+`pillow 12.3.0` and `filelock 3.29.5` in `requirements.lock` (2026-12-22); 69 of them are rated medium or higher and have
+a fixed version. Re-running `scripts/run_experiment.py` on the same Mac in two environments gave: with the locked
+environment, all 743 values of `output/results.json` and all ten score arrays of `output/scores_test.npz` are identical
+to the sealed run (only `runtime_seconds` differs); with the direct pins unchanged and `torch 2.16.0`, `pillow 13.0.0`,
+`filelock 4.7.0`, 394 of the 743 values differ (the neural models, the MLP and the autoencoder; the Logistic Regression
+and Isolation Forest scores are identical). So the lock stays as the record of the sealed run and no second file ships.
+Details and the code paths that touch the advisories: [ADR 0012](docs/adr/0012-the-pinned-environment-stays-a-newer-one-changes-the-numbers.md).
+
 Cost note: step 4 of the protocol (`multiseed_mlp.py --n-seeds 20`, ~25 min CPU) and the
 section 6.7 arm (`scripts/v120/noweight_arm.py`, ~10 min CPU) are opt-in — `run_all.py` skips
 them unless asked (`--with-multiseed`, `--with-noweight`).
