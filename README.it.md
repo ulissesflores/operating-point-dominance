@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-it-light.svg" width="100%" alt="Quando la soglia conta più del modello: ripesatura delle classi e dominanza del punto operativo nel rilevamento delle frodi con carte di pagamento">
 </picture>
 
-<h3>Con la ripesatura delle classi, la soglia di decisione sposta l'F1 di un rilevatore di frodi molto più della scelta del modello; senza ripesatura, il quadro si ribalta. Il punto operativo dovrebbe essere un artefatto verificabile.</h3>
+<h3>Con la ripesatura delle classi, portare la soglia dell'MLP da 0,5 all'ottimo di validazione cambia l'F1 di test di 0,545; passare dall'MLP alla LR lo cambia di 0,007. Tra le quattro famiglie di modelli, ciascuna alla migliore soglia di validazione, la migliore e la peggiore differiscono di 0,574, più del guadagno della soglia. Un dataset, una suddivisione.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21708708.svg)](https://doi.org/10.5281/zenodo.21708708)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-872-informational.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml)
 [![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/operating-point-dominance)](https://api.reuse.software/info/github.com/ulissesflores/operating-point-dominance)
@@ -24,14 +24,12 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Sul benchmark ULB/Worldline (284.807 transazioni, 0,173% di frodi), con ripesatura
-> delle classi, spostare la soglia dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da
-> **0,267 a 0,812 (+0,545)**, mentre la differenza MLP meno LR nell'F1 è di **−0,007** (IC al 95%
-> appaiato [−0,055; +0,042]). I due effetti **non sono commensurabili**: la soglia corregge una
-> configurazione sbagliata, l'architettura confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, **la LR è davanti
-> all'MLP in tutti i 20 seed e nel 95,6% delle repliche**. Un'analisi aggiuntiva fuori dal protocollo sigillato,
-> **senza ripesatura, ribalta il quadro**: la soglia smette di contare (F1 0,855 a
-> 0,5, 0,847 all'ottimo) e l'MLP batte la LR (ΔF1 = +0,097 [+0,043; +0,156]).
+> **Risultato.** Su un benchmark di frodi con carte (ULB/Worldline), con la ripesatura delle classi, spostare la soglia
+> dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da **0,267 a 0,812**. Tra i modelli ottimizzati, l'F1 dell'MLP meno quello della LR è **−0,007**, con un intervallo al 95% che include lo zero. I due effetti non sono commensurabili: la soglia corregge
+> una configurazione sbagliata, mentre MLP contro LR confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, la LR ha
+> un valore più alto, e l'intervallo della differenza include lo zero. In un'analisi aggiuntiva fuori dal protocollo
+> sigillato, senza ripesatura, il quadro si ribalta: la soglia conta appena e l'MLP batte la LR nell'F1. Gli intervalli sono
+> nei risultati, più sotto.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
@@ -40,12 +38,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Registrazione del terminale: i 37 file dell'esecuzione sigillata e i 2 file del ramo senza ripesatura superano le verifiche SHA-256; poi verify_paper_numbers.py conferma che le 574 occorrenze di numeri dell'articolo che provengono da un file di uscita coincidono con quelle uscite">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Registrazione del terminale: i 37 file dell'esecuzione sigillata e i 2 file del ramo senza ripesatura superano le verifiche SHA-256; poi verify_paper_numbers.py confronta 574 occorrenze mappate di numeri dell'articolo con i rispettivi file di origine">
 </picture>
 
 ## Articolo
 
-**Quando la soglia conta più del modello: ripesatura delle classi e dominanza del punto operativo nel rilevamento delle frodi con carte di pagamento** (Codex Hash Research Laboratory, versione 1.2.0).
+**Quando la soglia conta più del modello: ripesatura delle classi e dominanza del punto operativo nel rilevamento delle frodi con carte di pagamento** (Codex Hash Research Laboratory, versione 1.2.1).
 
 | Edizione | PDF | DOCX |
 |---|---|---|
@@ -54,23 +52,25 @@
 | Português (Brasil) | [paper-final.pdf](docs/paper/paper-final.pdf) | [docx](docs/paper/paper-final.docx) |
 | Español | [paper-final-es.pdf](docs/paper/paper-final-es.pdf) | [docx](docs/paper/paper-final-es.docx) |
 
+Il titolo confronta la soglia con il passaggio tra MLP e LR. Non vale tra tutte e quattro le famiglie.
+
 Stessi dati, stessi numeri in ogni edizione.
 
-## Che cosa contribuisce
+## Contributi dello studio
 
 1. **Una scomposizione condizionale degli effetti.** Con un bootstrap appaiato (10.000 repliche) e uno studio
    della varianza di addestramento su 20 seed, separa ciò che il punto operativo e ciò che la famiglia di modelli
    apportano alla prestazione operativa, e mostra che la risposta dipende dalla ripesatura dei costi:
-   la ripesatura accoppia soglia e architettura. Con la ripesatura, la soglia domina l'F1 e la LR
-   è in testa nell'AUC-PR; senza, la soglia conta appena e l'MLP è in testa.
+   la ripesatura accoppia soglia e architettura. Con la ripesatura, la soglia sposta l'F1 più del
+   passaggio tra MLP e LR, e la LR è in testa nell'AUC-PR; senza ripesatura, la soglia conta appena e l'MLP è in testa.
 2. **Forense di protocollo.** Una vittoria apparente e statisticamente significativa dell'MLP (ΔF1 = +0,053, IC al 95%
    [+0,019; +0,093]) si rivela un **artefatto di una griglia di soglie troncata a 0,99** ereditata dal
    materiale precedente; e il test di robustezza alla prevalenza di quel materiale è confutato (un difetto di
    ricampionamento bloccava la prevalenza effettiva intorno allo 0,2%).
 3. **Un protocollo verificabile e senza fuga di dati.** Scaler adattato solo sulla partizione di addestramento, ripesatura
    dei costi (senza sovracampionamento sintetico), soglia scelta solo sulla validazione, dati ancorati a SHA-256,
-   determinismo verificato da una riesecuzione identica, e **ogni numero dell'articolo che proviene
-   da un file di uscita (574 occorrenze di 157 valori) asserito da un test** rispetto a quell'uscita;
+   e **test che confrontano 574 occorrenze
+   registrate di 157 valori dell'articolo**, nelle edizioni inglese e portoghese, con i rispettivi file di origine;
    le costanti di configurazione, le cifre citate dalla letteratura e i valori del notebook d'archivio
    figurano in `paper_numbers.json` come non coperti.
 
@@ -81,10 +81,10 @@ Stessi dati, stessi numeri in ogni edizione.
 | Dataset | ULB/Worldline `creditcard.csv` (284.807 transazioni; 0,173% di frodi; SHA-256 `76274b69…a89`), non ridistribuito |
 | Partizione | Stratificata 70/15/15, seed 42 (199.364 / 42.721 / 42.722); 74 frodi nella partizione di test |
 | Modelli | MLP 30-64-32-1 (BatchNorm, Dropout 0,2, `pos_weight` ≈ 578,5) · LR bilanciata · Autoencoder · Isolation Forest |
-| Scelta della soglia | Solo sulla validazione; due regimi riportati (griglia censurata dello studio precedente + curva PR non censurata) |
+| Scelta della soglia | Solo sulla validazione; due regimi riportati (griglia censurata dello studio precedente + curva PR non censurata); griglia di percentili per Autoencoder e Isolation Forest |
 | Inferenza | Bootstrap appaiato 10.000×; riaddestramento su 20 seed; precisione in forma chiusa con prevalenza variata |
 | Ramo aggiuntivo (1.2.0) | Stesso protocollo senza `pos_weight`/`class_weight`; post hoc, sigillato a parte (`output/v120/`) |
-| Determinismo | Thread singolo, algoritmi deterministici; due esecuzioni complete identiche |
+| Determinismo | PyTorch su un solo thread, con algoritmi deterministici; seed fissi |
 
 ## Avvio rapido
 
@@ -94,8 +94,8 @@ Verificare i risultati pubblicati senza rieseguire nulla (circa un minuto):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every paper number with an output key, against that output
-pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # 574 mapped occurrences, against their source files
+pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 
 Uscita attesa:
@@ -112,7 +112,7 @@ clona questo repository, esegue le stesse verifiche e la suite di test.
 
 ### Replica completa
 
-`python run_all.py` scarica e verifica i dati, riesegue l'esperimento, le figure e il manifesto
+`python run_all.py --with-multiseed --with-noweight` scarica e verifica i dati, riesegue l'esperimento, le figure e il manifesto
 dell'esecuzione. Passo per passo:
 
 1. `python scripts/get_data.py` — scarica `creditcard.csv` e **ne verifica lo SHA-256**; si interrompe se
@@ -130,7 +130,8 @@ dell'esecuzione. Passo per passo:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figure vettoriali e il contratto
    dell'esecuzione (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Rieseguire sulla piattaforma documentata riproduce ogni numero bit per bit. Che cosa dimostrano i sigilli, la portata
+I tempi,
+i registri dell'ambiente e i byte delle figure vettoriali possono differire tra le esecuzioni. Che cosa dimostrano i sigilli, la portata
 onesta dell'affermazione di determinismo e ciò che non si può rieseguire: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Risultati
@@ -146,9 +147,12 @@ onesta dell'affermazione di determinismo e ciò che non si può rieseguire: [`RE
 |---|---|---|---|---|
 | MLP, 0,5 (predefinita) | 0,157 | 0,878 | 0,267 | 0,745 |
 | MLP, τ\* = 0,9994 | 0,875 | 0,757 | **0,812** | 0,745 |
-| LR, τ\* ≈ 1,0 | 0,931 | 0,730 | **0,818** | 0,792 |
-| Autoencoder, F1 ottimo | 0,769 | 0,405 | 0,531 | |
-| Isolation Forest, F1 ottimo | 0,112 | 0,459 | 0,179 | |
+| LR, τ\* ≈ 0,9999999976 | 0,931 | 0,730 | **0,818** | 0,792 |
+| Autoencoder, miglior F1 di validazione sulla griglia di percentili | 0,769 | 0,405 | 0,531 | |
+| Isolation Forest, miglior F1 di validazione sulla griglia di percentili | 0,111 | 0,459 | 0,179 | |
+
+Le ultime due righe usano il migliore di 80 percentili di validazione. Con la ricerca su tutti i valori di validazione, post hoc,
+i rispettivi valori di F1 di test sono 0,571 e 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0,007 [−0,055; +0,042]: indistinguibile da zero. ΔAUC-PR = −0,047
 [−0,111; +0,005]: LR davanti nel 95,6% delle repliche e in tutti i 20 seed. MLP sui 20 seed:
@@ -171,13 +175,13 @@ F1 0,815 ± 0,016, quindi la LR deterministica rientra nella variazione di addes
 ## Che cosa si afferma e che cosa no
 
 **Si afferma.** Su questo benchmark, con questo protocollo: con la ripesatura delle classi, il punto operativo
-sposta l'F1 molto più della famiglia di modelli, e la LR precede l'MLP nell'AUC-PR; senza ripesatura, la
+sposta l'F1 dell'MLP molto più del passaggio tra MLP e LR ottimizzati, e la LR precede l'MLP nell'AUC-PR; senza ripesatura, la
 soglia conta appena e l'MLP è in testa, quindi la conclusione è condizionata alla ripesatura; la
 vittoria apparente dell'MLP con la griglia censurata è un artefatto di protocollo con spiegazione meccanica; il
-test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento; la pipeline è
-deterministica e riproducibile bit per bit sulla piattaforma documentata.
+test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento.
 
-**Non si afferma.** Nulla sul "rilevamento delle frodi in generale". Un dataset, due giorni del 2013,
+**Non si afferma.** Che la soglia pesi più di qualunque cambio di famiglia di modelli: la migliore e la peggiore delle quattro
+differiscono di 0,639 nell'F1, più del guadagno di 0,545 della soglia, e ancora di 0,574 con la ricerca completa. Nulla sul "rilevamento delle frodi in generale". Un dataset, due giorni del 2013,
 anonimizzato con PCA, **74 frodi nella partizione di test**: gli intervalli sono ampi, e l'assenza di evidenza di una
 differenza di F1 **non** è evidenza di equivalenza (uno scarto reale fino a circa ±0,05 nell'F1 è compatibile
 con questi dati). Il rapporto tra soglia e architettura non è una misura di effetto commensurabile. Il
@@ -197,7 +201,7 @@ shasum -a 256 -c output/v120/SHA256SUMS                     # 2 files: the no-re
 python verify_paper_numbers.py                              # 157 values, 574 printed occurrences
 ```
 
-Su Linux, `sha256sum -c` fa lo stesso. La CI esegue queste verifiche, i test e `reuse lint` a ogni push,
+Su Linux, `sha256sum -c` fa lo stesso. La CI esegue queste verifiche, i test e `reuse lint` a ogni push su `main` e nelle pull request,
 in un checkout pulito, come job bloccanti; le decisioni di architettura sono registrate in [`docs/adr/`](docs/adr/).
 
 ## Struttura
@@ -209,15 +213,17 @@ docs/adr/               architecture decision records
 docs/code-reference.md  file-by-file reference, including the sealed files
 docs/findings.md        findings and sensitivity of version 1.2.0
 docs/source/            archival notebook of the precedent study (execution-account metadata removed)
-configs/run.json        every hyperparameter and protocol contract
+configs/run.json        main experiment settings and protocol parameters
 scripts/                experiment, multi-seed, forensics, figures, run manifest, hashing
 scripts/v120/           the additional no-reweighting arm
+scripts/supplement/     post hoc comparison of the threshold gain with the gaps between families
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
+output/supplement/      its output, outside the seals
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
 paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
-tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
+tests/                  data, split and scaler reference checks, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook
 assets/                 banner, finding cards, results chart, terminal recording
 schema/                 run-manifest schema
@@ -237,7 +243,8 @@ CONTRIBUTING.md         how to propose a change without touching the sealed file
 **Carlos Ulisses Flores** — CTO e ricercatore capo, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Pagina di questo repository](https://ulissesflores.com/it/repositorios/operating-point-dominance)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
 
 ## Citazione
@@ -279,3 +286,5 @@ Voci esatte dell'elenco bibliografico dell'articolo (APA 7).
 - Hand, D. J. (2006). Classifier technology and the illusion of progress. *Statistical Science, 21*(1), 1–14. https://doi.org/10.1214/088342306000000060
 - Hayat, K., & Magnier, B. (2025). Data leakage and deceptive performance: A critical examination of credit card fraud detection methodologies. *Mathematics, 13*(16), Article 2563. https://doi.org/10.3390/math13162563
 - van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. *Journal of the American Medical Informatics Association, 29*(9), 1525–1534. https://doi.org/10.1093/jamia/ocac093
+
+**Correzione.** Il README della versione 1.2.1 diceva che la soglia sposta l'F1 "molto più" della scelta del modello. Vale per MLP contro LR; tra le quattro famiglie, il divario supera il guadagno della soglia. Chiamava inoltre ottimali i tagli per percentile e riportava precisione 0,112 invece di 0,111. I risultati sigillati non cambiano.

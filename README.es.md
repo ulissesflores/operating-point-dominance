@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-es-light.svg" width="100%" alt="Cuando el umbral importa más que el modelo: reponderación de clases y dominancia del punto de operación en la detección de fraude con tarjetas">
 </picture>
 
-<h3>Bajo reponderación de clases, el umbral de decisión mueve el F1 de un detector de fraude mucho más que la elección del modelo; sin reponderación, el panorama se invierte. El punto de operación debería ser un artefacto auditable.</h3>
+<h3>Con reponderación de clases, llevar el umbral del MLP de 0,5 al óptimo de validación cambia el F1 de prueba en 0,545; cambiar el MLP por la LR lo cambia en 0,007. Entre las cuatro familias de modelos, cada una en su mejor corte de validación, la mejor y la peor difieren en 0,574, más que la ganancia del umbral. Una base, una división.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21708708.svg)](https://doi.org/10.5281/zenodo.21708708)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-872-informational.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml)
 [![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/operating-point-dominance)](https://api.reuse.software/info/github.com/ulissesflores/operating-point-dominance)
@@ -24,14 +24,12 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** En el benchmark ULB/Worldline (284.807 transacciones, 0,173% de fraude), con reponderación
-> de clases, mover el umbral del MLP de 0,5 al óptimo de validación eleva el F1 de prueba de
-> **0,267 a 0,812 (+0,545)**, mientras que la diferencia MLP menos LR en F1 es de **−0,007** (IC del 95%
-> pareado [−0,055; +0,042]). Los dos efectos **no son conmensurables**: el umbral corrige una
-> configuración errónea, la arquitectura compara alternativas optimizadas. En AUC-PR, la métrica primaria, **la LR va por delante
-> del MLP en las 20 semillas y en el 95,6% de las réplicas**. Un análisis adicional fuera del protocolo sellado,
-> **sin reponderación, invierte el panorama**: el umbral deja de importar (F1 0,855 en
-> 0,5, 0,847 en el óptimo) y el MLP supera a la LR (ΔF1 = +0,097 [+0,043; +0,156]).
+> **Hallazgo.** En un benchmark de fraude con tarjetas (ULB/Worldline), con reponderación de clases, mover el umbral del
+> MLP de 0,5 al óptimo de validación eleva el F1 de prueba de **0,267 a 0,812**. Entre los modelos optimizados, el F1 del MLP menos el de la LR es **−0,007**, con un intervalo del 95% que incluye el cero. Los dos efectos no son conmensurables: el umbral corrige una
+> configuración errónea, mientras que MLP frente a LR compara alternativas optimizadas. En AUC-PR, la métrica primaria, la LR obtiene un
+> valor mayor, y el intervalo de la diferencia incluye el cero. En un análisis adicional fuera del protocolo sellado, sin
+> reponderación, el panorama se invierte: el umbral apenas importa y el MLP supera a la LR en F1. Los intervalos están en
+> los resultados, más abajo.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
@@ -40,12 +38,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Grabación de terminal: los 37 archivos de la ejecución sellada y los 2 archivos del brazo sin reponderación pasan sus verificaciones SHA-256; luego verify_paper_numbers.py confirma que las 574 apariciones de números del artículo que provienen de un archivo de salida coinciden con esas salidas">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Grabación de terminal: los 37 archivos de la ejecución sellada y los 2 archivos del brazo sin reponderación pasan sus verificaciones SHA-256; luego verify_paper_numbers.py comprueba 574 apariciones mapeadas de números del artículo con sus archivos de origen">
 </picture>
 
 ## Artículo
 
-**Cuando el umbral importa más que el modelo: reponderación de clases y dominancia del punto de operación en la detección de fraude con tarjetas** (Codex Hash Research Laboratory, versión 1.2.0).
+**Cuando el umbral importa más que el modelo: reponderación de clases y dominancia del punto de operación en la detección de fraude con tarjetas** (Codex Hash Research Laboratory, versión 1.2.1).
 
 | Edición | PDF | DOCX |
 |---|---|---|
@@ -54,6 +52,8 @@
 | Português (Brasil) | [paper-final.pdf](docs/paper/paper-final.pdf) | [docx](docs/paper/paper-final.docx) |
 | Italiano | [paper-final-it.pdf](docs/paper/paper-final-it.pdf) | [docx](docs/paper/paper-final-it.docx) |
 
+El título compara el umbral con el cambio entre MLP y LR. No vale entre las cuatro familias.
+
 Mismos datos, mismos números en todas las ediciones.
 
 ## Qué aporta
@@ -61,16 +61,16 @@ Mismos datos, mismos números en todas las ediciones.
 1. **Una descomposición condicional de efectos.** Con bootstrap pareado (10.000 réplicas) y un estudio de
    varianza de entrenamiento con 20 semillas, separa lo que aportan el punto de operación y la familia de modelos
    al desempeño operativo, y muestra que la respuesta depende de la reponderación de costos:
-   la reponderación acopla umbral y arquitectura. Con reponderación, el umbral domina el F1 y la LR
-   lidera en AUC-PR; sin ella, el umbral apenas importa y el MLP lidera.
+   la reponderación acopla umbral y arquitectura. Con reponderación, el umbral mueve el F1 más que el
+   cambio entre MLP y LR, y la LR lidera en AUC-PR; sin ella, el umbral apenas importa y el MLP lidera.
 2. **Forense de protocolo.** Una victoria aparente y estadísticamente significativa del MLP (ΔF1 = +0,053, IC del 95%
    [+0,019; +0,093]) resulta ser un **artefacto de una malla de umbrales truncada en 0,99** heredada del
    material precedente; y la prueba de robustez a la prevalencia de ese material queda refutada (un defecto de
    remuestreo fijó la prevalencia efectiva en torno al 0,2%).
 3. **Un protocolo auditable y sin fuga de datos.** Scaler ajustado solo en la partición de entrenamiento, reponderación
    de costos (sin sobremuestreo sintético), umbral elegido solo en validación, datos anclados en SHA-256,
-   determinismo verificado por reejecución idéntica, y **cada número del artículo que proviene
-   de un archivo de salida (574 apariciones de 157 valores) afirmado por una prueba** contra esa salida;
+   y **pruebas que comparan 574 apariciones
+   registradas de 157 valores del artículo**, en las ediciones en inglés y portugués, con sus archivos de origen;
    las constantes de configuración, las cifras citadas de la literatura y los valores del cuaderno de
    archivo figuran en `paper_numbers.json` como no cubiertos.
 
@@ -81,10 +81,10 @@ Mismos datos, mismos números en todas las ediciones.
 | Conjunto de datos | ULB/Worldline `creditcard.csv` (284.807 transacciones; 0,173% de fraude; SHA-256 `76274b69…a89`), no redistribuido |
 | Partición | Estratificada 70/15/15, semilla 42 (199.364 / 42.721 / 42.722); 74 fraudes en la partición de prueba |
 | Modelos | MLP 30-64-32-1 (BatchNorm, Dropout 0,2, `pos_weight` ≈ 578,5) · LR balanceada · Autoencoder · Isolation Forest |
-| Elección del umbral | Solo en validación; se reportan dos regímenes (malla censurada del estudio precedente + curva PR sin censura) |
+| Elección del umbral | Solo en validación; se reportan dos regímenes (malla censurada del estudio precedente + curva PR sin censura); malla de percentiles para Autoencoder e Isolation Forest |
 | Inferencia | Bootstrap pareado 10.000×; reentrenamiento con 20 semillas; precisión en forma cerrada bajo cambio de prevalencia |
 | Brazo adicional (1.2.0) | Mismo protocolo sin `pos_weight`/`class_weight`; post hoc, sellado por separado (`output/v120/`) |
-| Determinismo | Un solo hilo, algoritmos deterministas; dos ejecuciones completas idénticas |
+| Determinismo | PyTorch en un solo hilo, con algoritmos deterministas; semillas fijas |
 
 ## Inicio rápido
 
@@ -94,8 +94,8 @@ Verifique los resultados publicados sin reejecutar nada (cerca de un minuto):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every paper number with an output key, against that output
-pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # 574 mapped occurrences, against their source files
+pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 
 Salida esperada:
@@ -112,7 +112,7 @@ clona este repositorio, ejecuta las mismas verificaciones y la suite de pruebas.
 
 ### Replicación completa
 
-`python run_all.py` descarga y verifica los datos, vuelve a ejecutar el experimento, las figuras y el manifiesto
+`python run_all.py --with-multiseed --with-noweight` descarga y verifica los datos, vuelve a ejecutar el experimento, las figuras y el manifiesto
 de la ejecución. Paso a paso:
 
 1. `python scripts/get_data.py` — descarga `creditcard.csv` y **verifica su SHA-256**; aborta si
@@ -130,7 +130,8 @@ de la ejecución. Paso a paso:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figuras vectoriales y el contrato
    de la ejecución (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Volver a ejecutar en la plataforma documentada reproduce cada número bit a bit. Lo que prueban los sellos, el alcance
+Los tiempos,
+los registros del entorno y los bytes de las figuras vectoriales pueden diferir entre ejecuciones. Lo que prueban los sellos, el alcance
 honesto de la afirmación de determinismo y lo que no se puede reejecutar: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Resultados
@@ -146,9 +147,12 @@ honesto de la afirmación de determinismo y lo que no se puede reejecutar: [`REP
 |---|---|---|---|---|
 | MLP, 0,5 (por defecto) | 0,157 | 0,878 | 0,267 | 0,745 |
 | MLP, τ\* = 0,9994 | 0,875 | 0,757 | **0,812** | 0,745 |
-| LR, τ\* ≈ 1,0 | 0,931 | 0,730 | **0,818** | 0,792 |
-| Autoencoder, F1 óptimo | 0,769 | 0,405 | 0,531 | |
-| Isolation Forest, F1 óptimo | 0,112 | 0,459 | 0,179 | |
+| LR, τ\* ≈ 0,9999999976 | 0,931 | 0,730 | **0,818** | 0,792 |
+| Autoencoder, mejor F1 de validación en la malla de percentiles | 0,769 | 0,405 | 0,531 | |
+| Isolation Forest, mejor F1 de validación en la malla de percentiles | 0,111 | 0,459 | 0,179 | |
+
+Las dos últimas filas usan el mejor de 80 percentiles de validación. Con búsqueda en todos los valores de validación, post hoc,
+sus valores de F1 de prueba son 0,571 y 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0,007 [−0,055; +0,042]: indistinguible de cero. ΔAUC-PR = −0,047
 [−0,111; +0,005]: LR por delante en el 95,6% de las réplicas y en las 20 semillas. MLP en las 20 semillas:
@@ -171,13 +175,13 @@ F1 0,815 ± 0,016, de modo que la LR determinista cae dentro de la propia variac
 ## Qué se afirma y qué no
 
 **Se afirma.** En este benchmark, bajo este protocolo: con reponderación de clases, el punto de operación
-mueve el F1 mucho más que la familia de modelos, y la LR supera al MLP en AUC-PR; sin reponderación, el
+mueve el F1 del MLP mucho más que el cambio entre MLP y LR optimizados, y la LR supera al MLP en AUC-PR; sin reponderación, el
 umbral apenas importa y el MLP lidera, de modo que la conclusión es condicional a la reponderación; la
 victoria aparente del MLP bajo la malla censurada es un artefacto de protocolo con explicación mecánica; la
-prueba de robustez a la prevalencia del material precedente queda refutada por un defecto de remuestreo; el pipeline es
-determinista y reproducible bit a bit en la plataforma documentada.
+prueba de robustez a la prevalencia del material precedente queda refutada por un defecto de remuestreo.
 
-**No se afirma.** Nada sobre la "detección de fraude en general". Un conjunto de datos, dos días de 2013,
+**No se afirma.** Que el umbral pese más que cualquier cambio de familia de modelos: la mejor y la peor de las cuatro difieren en
+0,639 en F1, más que la ganancia de 0,545 del umbral, y aún en 0,574 con la búsqueda completa. Nada sobre la "detección de fraude en general". Un conjunto de datos, dos días de 2013,
 anonimizado por PCA, **74 fraudes en la partición de prueba**: los intervalos son amplios, y la ausencia de evidencia de una
 diferencia de F1 **no** es evidencia de equivalencia (una brecha real de hasta unos ±0,05 en F1 es compatible
 con estos datos). La razón entre umbral y arquitectura no es un tamaño de efecto conmensurable. El
@@ -197,7 +201,7 @@ shasum -a 256 -c output/v120/SHA256SUMS                     # 2 files: the no-re
 python verify_paper_numbers.py                              # 157 values, 574 printed occurrences
 ```
 
-En Linux, `sha256sum -c` hace lo mismo. La CI ejecuta estas verificaciones, las pruebas y `reuse lint` en cada push,
+En Linux, `sha256sum -c` hace lo mismo. La CI ejecuta estas verificaciones, las pruebas y `reuse lint` en cada push a `main` y en pull requests,
 en un checkout limpio, como jobs bloqueantes; las decisiones de arquitectura se registran en [`docs/adr/`](docs/adr/).
 
 ## Estructura
@@ -209,15 +213,17 @@ docs/adr/               architecture decision records
 docs/code-reference.md  file-by-file reference, including the sealed files
 docs/findings.md        findings and sensitivity of version 1.2.0
 docs/source/            archival notebook of the precedent study (execution-account metadata removed)
-configs/run.json        every hyperparameter and protocol contract
+configs/run.json        main experiment settings and protocol parameters
 scripts/                experiment, multi-seed, forensics, figures, run manifest, hashing
 scripts/v120/           the additional no-reweighting arm
+scripts/supplement/     post hoc comparison of the threshold gain with the gaps between families
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
+output/supplement/      its output, outside the seals
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
 paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
-tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
+tests/                  data, split and scaler reference checks, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook
 assets/                 banner, finding cards, results chart, terminal recording
 schema/                 run-manifest schema
@@ -237,7 +243,8 @@ CONTRIBUTING.md         how to propose a change without touching the sealed file
 **Carlos Ulisses Flores** — CTO e investigador principal, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Página de este repositorio](https://ulissesflores.com/es/repositorios/operating-point-dominance)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
 
 ## Cita
@@ -279,3 +286,5 @@ Entradas exactas de la lista de referencias del artículo (APA 7).
 - Hand, D. J. (2006). Classifier technology and the illusion of progress. *Statistical Science, 21*(1), 1–14. https://doi.org/10.1214/088342306000000060
 - Hayat, K., & Magnier, B. (2025). Data leakage and deceptive performance: A critical examination of credit card fraud detection methodologies. *Mathematics, 13*(16), Article 2563. https://doi.org/10.3390/math13162563
 - van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. *Journal of the American Medical Informatics Association, 29*(9), 1525–1534. https://doi.org/10.1093/jamia/ocac093
+
+**Corrección.** El README de la versión 1.2.1 decía que el umbral mueve el F1 "mucho más" que la elección del modelo. Eso vale para MLP frente a LR; entre las cuatro familias, la diferencia supera la ganancia del umbral. También llamaba óptimos a los cortes por percentil y daba precisión 0,112 en vez de 0,111. Los resultados sellados no cambian.
