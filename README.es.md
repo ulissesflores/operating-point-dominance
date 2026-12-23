@@ -38,7 +38,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Grabación de terminal: los 37 archivos de la ejecución sellada y los 2 archivos del brazo sin reponderación pasan sus verificaciones SHA-256; luego verify_paper_numbers.py comprueba 574 apariciones mapeadas de números del artículo con sus salidas">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Grabación de terminal: los 37 archivos de la ejecución sellada y los 2 archivos del brazo sin reponderación pasan sus verificaciones SHA-256; luego verify_paper_numbers.py comprueba 574 apariciones mapeadas de números del artículo con sus archivos de origen">
 </picture>
 
 ## Artículo
@@ -70,7 +70,7 @@ Mismos datos, mismos números en todas las ediciones.
 3. **Un protocolo auditable y sin fuga de datos.** Scaler ajustado solo en la partición de entrenamiento, reponderación
    de costos (sin sobremuestreo sintético), umbral elegido solo en validación, datos anclados en SHA-256,
    y **pruebas que comparan 574 apariciones
-   registradas de 157 valores del artículo**, en las ediciones en inglés y portugués, con sus salidas;
+   registradas de 157 valores del artículo**, en las ediciones en inglés y portugués, con sus archivos de origen;
    las constantes de configuración, las cifras citadas de la literatura y los valores del cuaderno de
    archivo figuran en `paper_numbers.json` como no cubiertos.
 
@@ -94,7 +94,7 @@ Verifique los resultados publicados sin reejecutar nada (cerca de un minuto):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # 574 mapped occurrences, against their outputs
+python verify_paper_numbers.py     # 574 mapped occurrences, against their source files
 pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 

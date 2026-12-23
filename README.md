@@ -38,7 +38,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="Terminal recording: the 37 files of the sealed run and the 2 files of the no-reweighting arm pass their SHA-256 checks, then verify_paper_numbers.py checks 574 mapped occurrences of paper numbers against their outputs">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="Terminal recording: the 37 files of the sealed run and the 2 files of the no-reweighting arm pass their SHA-256 checks, then verify_paper_numbers.py checks 574 mapped occurrences of paper numbers against their source files">
 </picture>
 
 ## Paper
@@ -70,7 +70,7 @@ Same data, same numbers in every edition; the Hebrew README points to the Englis
 3. **A leakage-free, auditable protocol.** Scaler fitted on the training split only, cost
    reweighting (no synthetic oversampling), threshold selected on validation only, SHA-256-anchored
    data, and **tests that compare 574 registered occurrences
-   of 157 paper values**, in the English and Portuguese editions, with their outputs;
+   of 157 paper values**, in the English and Portuguese editions, with their source files;
    configuration constants, figures quoted from the literature and values of the archival notebook
    are listed in `paper_numbers.json` as not covered.
 
@@ -94,7 +94,7 @@ Verify the published results without re-running anything (about one minute):
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # 574 mapped occurrences, against their outputs
+python verify_paper_numbers.py     # 574 mapped occurrences, against their source files
 pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 

@@ -171,7 +171,7 @@ TEXTS = {
             "With class reweighting, the MLP threshold moves F1 more than the MLP-LR switch,",
             "but less than the gap across the four model families.",
         ),
-        "seal": "Sealed with SHA-256 · 574 occurrences of paper numbers compared with outputs",
+        "seal": "Sealed with SHA-256 · 574 occurrences of paper numbers compared with their source files",
         "with": "WITH CLASS REWEIGHTING · SEALED RUN",
         "outside": "ADDITIONAL ANALYSIS · OUTSIDE THE SEALED PROTOCOL",
         "c1_title": ("The threshold moves F1",),
@@ -209,7 +209,7 @@ TEXTS = {
             "mas menos que a diferença entre as quatro famílias de modelos.",
         ),
         "seal": (
-            "Selado com SHA-256 · 574 ocorrências de números do artigo comparadas com as saídas"
+            "Selado com SHA-256 · 574 ocorrências de números do artigo comparadas com os arquivos de origem"
         ),
         "with": "COM REPONDERAÇÃO DE CLASSES · EXECUÇÃO SELADA",
         "outside": "ANÁLISE ADICIONAL · FORA DO PROTOCOLO SELADO",
@@ -248,7 +248,7 @@ TEXTS = {
         ),
         "seal": (
             "Sellado con SHA-256 · 574 apariciones de números del artículo "
-            "comparadas con las salidas"
+            "comparadas con sus archivos de origen"
         ),
         "with": "CON REPONDERACIÓN DE CLASES · EJECUCIÓN SELLADA",
         "outside": "ANÁLISIS ADICIONAL · FUERA DEL PROTOCOLO SELLADO",
@@ -290,7 +290,7 @@ TEXTS = {
         ),
         "seal": (
             "Sigillato con SHA-256 · 574 occorrenze di numeri dell'articolo "
-            "confrontate con le uscite"
+            "confrontate con i file di origine"
         ),
         "with": "CON RIPESATURA DELLE CLASSI · ESECUZIONE SIGILLATA",
         "outside": "ANALISI AGGIUNTIVA · FUORI DAL PROTOCOLLO SIGILLATO",
@@ -330,7 +330,7 @@ TEXTS = {
             "עם שקלול מחדש, הסף של ה־MLP מזיז את ה־F1 יותר מהמעבר בין MLP ל־LR,",
             "אך פחות מהפער בין ארבע משפחות המודלים.",
         ),
-        "seal": "חתום ב־SHA-256 · מספרי המאמר: 574 הופעות הושוו לפלטים",
+        "seal": "חתום ב־SHA-256 · מספרי המאמר: 574 הופעות הושוו לקובצי המקור",
         "with": "עם שקלול מחדש של המחלקות · הרצה חתומה",
         "outside": "ניתוח נוסף · מחוץ לפרוטוקול החתום",
         "c1_title": ("הסף מזיז את ה־F1",),

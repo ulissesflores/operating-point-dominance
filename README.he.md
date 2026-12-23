@@ -39,7 +39,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py משווה 574 הופעות ממופות של מספרים במאמר לפלטים שלהן">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py משווה 574 הופעות ממופות של מספרים במאמר לקובצי המקור שלהן">
 </picture>
 
 ## המאמר
@@ -70,8 +70,8 @@
    נעל את השכיחות האפקטיבית על כ־0.2%).
 3. **פרוטוקול הניתן לביקורת וללא דליפת נתונים.** ה־scaler הותאם על חלק האימון בלבד, שקלול
    העלויות מחדש (ללא דגימת־יתר סינתטית), הסף נבחר על קבוצת האימות בלבד, הנתונים מעוגנים ב־SHA-256,
-   ו**בדיקות המשוות 574 הופעות רשומות
-   של 157 ערכים מהמאמר**, במהדורות באנגלית ובפורטוגזית, לפלטים שלהן; קבועי תצורה, נתונים שצוטטו מהספרות
+   ו**הבדיקות משוות 574 הופעות רשומות
+   של 157 ערכים מהמאמר**, במהדורות באנגלית ובפורטוגזית, לקובצי המקור שלהן; קבועי תצורה, נתונים שצוטטו מהספרות
    וערכי המחברת הארכיונית מפורטים ב־`paper_numbers.json` כלא מכוסים.
 
 ## במבט אחד
@@ -98,7 +98,7 @@
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # 574 mapped occurrences, against their outputs
+python verify_paper_numbers.py     # 574 mapped occurrences, against their source files
 pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 
