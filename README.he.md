@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-he-light.svg" width="100%" alt="כאשר הסף חשוב יותר מהמודל: שקלול מחדש של המחלקות ודומיננטיות של נקודת הפעולה בזיהוי הונאות בכרטיסי אשראי">
 </picture>
 
-<h3>כששוקללות המחלקות מחדש, סף ההחלטה מזיז את ה־F1 של גלאי הונאות הרבה יותר מבחירת המודל; ללא שקלול מחדש התמונה מתהפכת. נקודת הפעולה צריכה להיות תוצר הניתן לביקורת.</h3>
+<h3>עם שקלול מחדש של המחלקות, העברת הסף של ה־MLP מ־0.5 לאופטימום האימות משנה את ה־F1 במבחן ב־0.545; מעבר מ־MLP ל־LR משנה אותו ב־0.007. בין ארבע משפחות המודלים, כל אחת בסף האימות הטוב ביותר שלה, הטובה והגרועה נבדלות ב־0.574, יותר מהרווח מהסף. מערך נתונים אחד, חלוקה אחת.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21708708.svg)](https://doi.org/10.5281/zenodo.21708708)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-855%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-872-informational.svg)](tests/)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/operating-point-dominance/actions/workflows/ci.yml)
 [![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/operating-point-dominance)](https://api.reuse.software/info/github.com/ulissesflores/operating-point-dominance)
@@ -24,14 +24,11 @@
 </div>
 
 > [!IMPORTANT]
-> **ממצא.** במבחן ההשוואה ULB/Worldline (284,807 עסקאות, 0.173% הונאות), עם שקלול מחדש
-> של המחלקות, הזזת הסף של ה־MLP מ־0.5 לאופטימום של קבוצת האימות מעלה את ה־F1 במבחן מ־
-> **0.267 ל־0.812 <span dir="ltr">(+0.545)</span>**, בעוד שהפער MLP פחות LR ב־F1 הוא **<span dir="ltr">−0.007</span>** (רווח סמך של 95%
-> זוגי <span dir="ltr">[−0.055, +0.042]</span>). שתי ההשפעות **אינן ברות השוואה**: הסף מתקן
-> תצורה שגויה, והארכיטקטורה משווה חלופות מכוונות. ב־AUC-PR, המדד הראשי, **ה־LR מקדים
-> את ה־MLP בכל 20 הזרעים וב־95.6% מהחזרות**. ניתוח נוסף מחוץ לפרוטוקול החתום,
-> **ללא שקלול מחדש, הופך את התמונה**: הסף חדל להיות חשוב (F1 של 0.855 ב־
-> 0.5, ו־0.847 באופטימום) וה־MLP מנצח את ה־LR <span dir="ltr">(ΔF1 = +0.097 [+0.043, +0.156])</span>.
+> **ממצא.** במבחן השוואה אחד של הונאות בכרטיסי אשראי (ULB/Worldline), עם שקלול מחדש של המחלקות, הזזת הסף של ה־MLP
+> מ־0.5 לאופטימום של קבוצת האימות מעלה את ה־F1 במבחן מ־**0.267 ל־0.812**. ה־MLP וה־LR המכוונים נבדלים ב־F1 ב־**<span dir="ltr">−0.007</span>**,
+> עם רווח סמך של 95% שכולל אפס. שתי ההשפעות אינן ברות השוואה: הסף מתקן תצורה שגויה, והארכיטקטורה משווה חלופות מכוונות.
+> ב־AUC-PR, המדד הראשי, ל־LR ערך גבוה יותר, גם הוא עם רווח שכולל אפס. בניתוח נוסף מחוץ לפרוטוקול החתום, ללא שקלול מחדש,
+> התמונה מתהפכת: הסף כמעט אינו חשוב וה־MLP מנצח את ה־LR ב־F1. הרווחים מופיעים בתוצאות, בהמשך.
 
 <div dir="rtl">
 
@@ -42,12 +39,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py מאשר שכל 574 ההופעות של מספרים במאמר שמקורם בקובץ פלט תואמות לפלטים אלה">
+  <img src="assets/demo/verify-light.gif" width="100%" alt="הקלטת מסוף: 37 הקבצים של ההרצה החתומה ו־2 הקבצים של הזרוע ללא שקלול מחדש עוברים את בדיקות ה־SHA-256, ולאחר מכן verify_paper_numbers.py משווה 574 הופעות ממופות של מספרים במאמר לפלטים שלהן">
 </picture>
 
 ## המאמר
 
-**כאשר הסף חשוב יותר מהמודל: שקלול מחדש של המחלקות ודומיננטיות של נקודת הפעולה בזיהוי הונאות בכרטיסי אשראי** (Codex Hash Research Laboratory, גרסה 1.2.0).
+**כאשר הסף חשוב יותר מהמודל: שקלול מחדש של המחלקות ודומיננטיות של נקודת הפעולה בזיהוי הונאות בכרטיסי אשראי** (Codex Hash Research Laboratory, גרסה 1.2.1).
 
 | מהדורה | PDF | DOCX |
 |---|---|---|
@@ -56,6 +53,8 @@
 | Español | [paper-final-es.pdf](docs/paper/paper-final-es.pdf) | [docx](docs/paper/paper-final-es.docx) |
 | Italiano | [paper-final-it.pdf](docs/paper/paper-final-it.pdf) | [docx](docs/paper/paper-final-it.docx) |
 
+הכותרת משווה את הסף למעבר בין MLP ל־LR. היא אינה תקפה בין כל ארבע המשפחות.
+
 אותם נתונים ואותם מספרים בכל המהדורות.
 
 ## מה העבודה הזו תורמת
@@ -63,16 +62,16 @@
 1. **פירוק מותנה של ההשפעות.** באמצעות bootstrap זוגי (10,000 חזרות) ומחקר של
    שונות האימון על 20 זרעים, העבודה מפרידה בין תרומת נקודת הפעולה לתרומת משפחת המודלים
    לביצועים התפעוליים, ומראה שהתשובה תלויה בשקלול העלויות מחדש:
-   שקלול מחדש מצמיד את הסף לארכיטקטורה. עם שקלול מחדש הסף שולט ב־F1 וה־LR
-   מוביל ב־AUC-PR; בלעדיו הסף כמעט אינו חשוב וה־MLP מוביל.
+   שקלול מחדש מצמיד את הסף לארכיטקטורה. עם שקלול מחדש הסף מזיז את ה־F1 יותר
+   מהמעבר בין MLP ל־LR, וה־LR מוביל ב־AUC-PR; בלעדיו הסף כמעט אינו חשוב וה־MLP מוביל.
 2. **פורנזיקה של פרוטוקול.** ניצחון לכאורה, מובהק סטטיסטית, של ה־MLP (<span dir="ltr">ΔF1 = +0.053</span>, רווח סמך של 95%
    <span dir="ltr">[+0.019, +0.093]</span>) מתברר כ**תוצר לוואי של רשת ספים שנחתכה ב־0.99**, שעברה בירושה מהחומר
    הקודם; ומבחן העמידות לשכיחות של אותו חומר נשלל (פגם בדגימה חוזרת
    נעל את השכיחות האפקטיבית על כ־0.2%).
 3. **פרוטוקול הניתן לביקורת וללא דליפת נתונים.** ה־scaler הותאם על חלק האימון בלבד, שקלול
    העלויות מחדש (ללא דגימת־יתר סינתטית), הסף נבחר על קבוצת האימות בלבד, הנתונים מעוגנים ב־SHA-256,
-   הדטרמיניזם אומת בהרצה חוזרת זהה, ו**כל מספר במאמר שמקורו בקובץ פלט
-   (574 הופעות של 157 ערכים) מוכח בבדיקה** מול הפלט הזה; קבועי תצורה, נתונים שצוטטו מהספרות
+   התוצאות המדעיות חזרו על עצמן בהרצה מלאה שנייה, ו**בדיקות משוות 574 הופעות רשומות
+   של 157 ערכים מהמאמר**, במהדורות באנגלית ובפורטוגזית, לפלטים שלהן; קבועי תצורה, נתונים שצוטטו מהספרות
    וערכי המחברת הארכיונית מפורטים ב־`paper_numbers.json` כלא מכוסים.
 
 ## במבט אחד
@@ -82,10 +81,10 @@
 | מערך נתונים | ULB/Worldline `creditcard.csv` (284,807 עסקאות; 0.173% הונאות; SHA-256 `76274b69…a89`), אינו מופץ מחדש |
 | חלוקה | מרובדת 70/15/15, זרע 42 (199,364 / 42,721 / 42,722); 74 הונאות בחלק המבחן |
 | מודלים | MLP 30-64-32-1 (BatchNorm, Dropout 0.2, `pos_weight` ≈ 578.5) · LR מאוזנת · Autoencoder · Isolation Forest |
-| בחירת הסף | על קבוצת האימות בלבד; מדווחים שני משטרים (הרשת הקטומה של המחקר הקודם + עקומת PR ללא קטימה) |
+| בחירת הסף | על קבוצת האימות בלבד; מדווחים שני משטרים (הרשת הקטומה של המחקר הקודם + עקומת PR ללא קטימה); רשת אחוזונים עבור Autoencoder ו־Isolation Forest |
 | היסק | bootstrap זוגי 10,000×; אימון מחדש על 20 זרעים; דיוק בצורה סגורה תחת שינוי בשכיחות |
 | זרוע נוספת (1.2.0) | אותו פרוטוקול ללא `pos_weight`/`class_weight`; post hoc, חתומה בנפרד (`output/v120/`) |
-| דטרמיניזם | תהליכון יחיד, אלגוריתמים דטרמיניסטיים; שתי הרצות מלאות זהות |
+| דטרמיניזם | תהליכון יחיד, אלגוריתמים דטרמיניסטיים; שתי הרצות מלאות עם תוצאות מדעיות זהות |
 
 ## איך לבדוק
 
@@ -99,8 +98,8 @@
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py --seals-only     # both SHA-256 seals
-python verify_paper_numbers.py     # every paper number with an output key, against that output
-pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_data.py)
+python verify_paper_numbers.py     # 574 mapped occurrences, against their outputs
+pytest tests/ -q                   # 872 tests; 9 skipped without the dataset (scripts/get_data.py)
 ```
 
 </div>
@@ -129,7 +128,7 @@ pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_
 
 ### שחזור מלא
 
-`python run_all.py` מוריד ומאמת את הנתונים, ומריץ מחדש את הניסוי, את האיורים ואת מניפסט
+`python run_all.py --with-multiseed --with-noweight` מוריד ומאמת את הנתונים, ומריץ מחדש את הניסוי, את האיורים ואת מניפסט
 ההרצה. צעד אחר צעד:
 
 1. `python scripts/get_data.py` — מוריד את `creditcard.csv` ו**מאמת את ה־SHA-256 שלו**; נעצר אם
@@ -147,7 +146,8 @@ pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — איורים וקטוריים וחוזה
    ההרצה (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-הרצה חוזרת בפלטפורמה המתועדת משחזרת כל מספר ביט לביט. מה החותמות מוכיחות, ההיקף
+בפלטפורמה המתועדת, הרצה מלאה שנייה חזרה על התוצאות המדעיות ביט לביט; זמני הריצה, רישומי הסביבה
+והבתים של האיורים הווקטוריים עשויים להשתנות. מה החותמות מוכיחות, ההיקף
 הכן של טענת הדטרמיניזם ומה שאי אפשר להריץ מחדש: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## תוצאות
@@ -163,9 +163,12 @@ pytest tests/ -q                   # 855 tests; 9 need the dataset (scripts/get_
 |---|---|---|---|---|
 | MLP, 0.5 (ברירת מחדל) | 0.157 | 0.878 | 0.267 | 0.745 |
 | MLP, τ\* = 0.9994 | 0.875 | 0.757 | **0.812** | 0.745 |
-| LR, τ\* ≈ 1.0 | 0.931 | 0.730 | **0.818** | 0.792 |
-| Autoencoder, F1 אופטימלי | 0.769 | 0.405 | 0.531 | |
-| Isolation Forest, F1 אופטימלי | 0.112 | 0.459 | 0.179 | |
+| LR, τ\* ≈ 0.9999999976 | 0.931 | 0.730 | **0.818** | 0.792 |
+| Autoencoder, ה־F1 הטוב ביותר באימות על רשת האחוזונים | 0.769 | 0.405 | 0.531 | |
+| Isolation Forest, ה־F1 הטוב ביותר באימות על רשת האחוזונים | 0.111 | 0.459 | 0.179 | |
+
+שתי השורות האחרונות משתמשות בטוב ביותר מ־80 אחוזוני אימות. בחיפוש על כל ערכי האימות, לאחר מעשה, ה־F1 שלהן במבחן
+הוא 0.571 ו־0.244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 <span dir="ltr">ΔF1 (MLP − LR) = −0.007 [−0.055, +0.042]</span>: אינו ניתן להבחנה מאפס. <span dir="ltr">ΔAUC-PR = −0.047</span>
 <span dir="ltr">[−0.111, +0.005]</span>: ה־LR מקדים ב־95.6% מהחזרות ובכל 20 הזרעים. ה־MLP על פני 20 זרעים:
@@ -188,13 +191,14 @@ F1 של <span dir="ltr">0.815 ± 0.016</span>, ולכן ה־LR הדטרמיני�
 ## מה נטען ומה אינו נטען
 
 **נטען.** במבחן ההשוואה הזה, תחת הפרוטוקול הזה: עם שקלול מחדש של המחלקות, נקודת הפעולה
-מזיזה את ה־F1 הרבה יותר ממשפחת המודלים, וה־LR מקדים את ה־MLP ב־AUC-PR; בלי שקלול מחדש,
+מזיזה את ה־F1 של ה־MLP הרבה יותר מהמעבר בין MLP ל־LR מכוונים, וה־LR מקדים את ה־MLP ב־AUC-PR; בלי שקלול מחדש,
 הסף כמעט אינו חשוב וה־MLP מוביל, ולכן המסקנה מותנית בשקלול מחדש; ניצחון
 ה־MLP לכאורה תחת הרשת הקטומה הוא תוצר לוואי של הפרוטוקול עם הסבר מכני; מבחן
 העמידות לשכיחות של החומר הקודם נשלל בשל פגם בדגימה חוזרת; הצנרת
-דטרמיניסטית וניתנת לשחזור ביט לביט בפלטפורמה המתועדת.
+דטרמיניסטית בפלטפורמה המתועדת, שבה הרצה מלאה שנייה חזרה על התוצאות המדעיות.
 
-**אינו נטען.** שום דבר על "זיהוי הונאות באופן כללי". מערך נתונים אחד, יומיים של 2013,
+**אינו נטען.** שהסף משפיע יותר מכל החלפה של משפחת מודלים: הטובה והגרועה מבין הארבע נבדלות ב־0.639 ב־F1,
+יותר מהרווח של 0.545 מהסף, ועדיין ב־0.574 בחיפוש המלא. שום דבר על "זיהוי הונאות באופן כללי". מערך נתונים אחד, יומיים של 2013,
 אנונימי באמצעות PCA, **74 הונאות בחלק המבחן**: הרווחים רחבים, והיעדר ראיה לפער ב־F1
 **אינו** ראיה לשקילות (פער אמיתי של עד כ־±0.05 ב־F1 מתיישב
 עם הנתונים האלה). היחס בין הסף לארכיטקטורה אינו גודל השפעה ברת השוואה. הזרוע
@@ -222,7 +226,7 @@ python verify_paper_numbers.py                              # 157 values, 574 pr
 
 <div dir="rtl">
 
-ב־Linux, `sha256sum -c` עושה את אותו הדבר. ה־CI מריץ את הבדיקות האלה, את הטסטים ואת `reuse lint` בכל push,
+ב־Linux, `sha256sum -c` עושה את אותו הדבר. ה־CI מריץ את הבדיקות האלה, את הטסטים ואת `reuse lint` בכל push ל־`main` וב־pull requests,
 ב־checkout נקי, כמשימות חוסמות; החלטות הארכיטקטורה מתועדות ב־[`docs/adr/`](docs/adr/).
 
 ## מה יש במאגר הזה
@@ -238,15 +242,17 @@ docs/adr/               architecture decision records
 docs/code-reference.md  file-by-file reference, including the sealed files
 docs/findings.md        findings and sensitivity of version 1.2.0
 docs/source/            archival notebook of the precedent study (execution-account metadata removed)
-configs/run.json        every hyperparameter and protocol contract
+configs/run.json        main experiment settings and protocol parameters
 scripts/                experiment, multi-seed, forensics, figures, run manifest, hashing
 scripts/v120/           the additional no-reweighting arm
+scripts/supplement/     post hoc comparison of the threshold gain with the gaps between families
 output/                 results.json, raw scores, CSV tables, figures (PDF, SVG, PNG)
 output/v120/            no-reweighting output + its SHA256SUMS
+output/supplement/      its output, outside the seals
 runs/<id>/              manifest.json + checksums.sha256 of the sealed run
 paper_numbers.json      each paper number with an output key -> script -> output -> key
 verify_paper_numbers.py checks paper_numbers.json against the outputs
-tests/                  data, anti-leakage protocol, results, export, metadata, printed numbers, artwork numbers
+tests/                  data, split and scaler reference checks, results, export, metadata, printed numbers, artwork numbers
 colab/                  zero-setup replication notebook
 assets/                 banner, finding cards, results chart, terminal recording
 schema/                 run-manifest schema
@@ -270,7 +276,8 @@ CONTRIBUTING.md         how to propose a change without touching the sealed file
 **Carlos Ulisses Flores** — CTO וחוקר ראשי, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[העמוד של מאגר זה](https://ulissesflores.com/he/repositorios/operating-point-dominance)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
 
 ## ציטוט
@@ -320,5 +327,7 @@ CONTRIBUTING.md         how to propose a change without touching the sealed file
 - Hand, D. J. (2006). Classifier technology and the illusion of progress. *Statistical Science, 21*(1), 1–14. https://doi.org/10.1214/088342306000000060
 - Hayat, K., & Magnier, B. (2025). Data leakage and deceptive performance: A critical examination of credit card fraud detection methodologies. *Mathematics, 13*(16), Article 2563. https://doi.org/10.3390/math13162563
 - van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. *Journal of the American Medical Informatics Association, 29*(9), 1525–1534. https://doi.org/10.1093/jamia/ocac093
+
+**תיקון.** ה־README של גרסה 1.2.1 טען שהסף מזיז את ה־F1 "הרבה יותר" מבחירת המודל. זה נכון ל־MLP מול LR; בין ארבע המשפחות הפער גדול מהרווח מהסף. הוא גם כינה את ספי האחוזונים מיטביים והציג דיוק של 0.112 במקום 0.111. התוצאות החתומות אינן משתנות.
 
 </div>

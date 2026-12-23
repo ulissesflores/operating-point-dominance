@@ -168,17 +168,17 @@ TEXTS = {
             "operating-point dominance in card fraud detection"
         ),
         "thesis": (
-            "With class reweighting, the decision threshold moves F1 far more than the model;",
-            "without it, the picture reverses.",
+            "With class reweighting, the MLP threshold moves F1 more than the MLP-LR switch,",
+            "but less than the gap across the four model families.",
         ),
-        "seal": "Sealed with SHA-256 · every paper number from an output file checked by a test",
+        "seal": "Sealed with SHA-256 · 574 occurrences of paper numbers compared with outputs",
         "with": "WITH CLASS REWEIGHTING · SEALED RUN",
         "outside": "ADDITIONAL ANALYSIS · OUTSIDE THE SEALED PROTOCOL",
         "c1_title": ("The threshold moves F1",),
         "c1_rows": ("Threshold {t}", "Validation optimum"),
         "c1_effect": "change in MLP test F1",
         "c1_note": ("MLP, test F1, threshold {t} to the", "validation optimum; class reweighting"),
-        "c2_title": ("Architecture gap: small in F1,", "LR ahead in AUC-PR"),
+        "c2_title": ("MLP against LR: small gap in F1,", "LR ahead in AUC-PR"),
         "c2_rows": ("ΔF1, MLP − LR", "ΔAUC-PR, MLP − LR"),
         "c2_note": (
             "Paired 95% interval. LR ahead in AUC-PR",
@@ -205,12 +205,11 @@ TEXTS = {
             "na detecção de fraude em cartões"
         ),
         "thesis": (
-            "Com reponderação de classes, o limiar de decisão move o F1 muito mais que o modelo;",
-            "sem ela, o quadro se inverte.",
+            "Com reponderação, o limiar do MLP move o F1 mais que a troca entre MLP e LR,",
+            "mas menos que a diferença entre as quatro famílias de modelos.",
         ),
         "seal": (
-            "Selado com SHA-256 · cada número do artigo vindo de um arquivo de saída "
-            "é conferido por um teste"
+            "Selado com SHA-256 · 574 ocorrências de números do artigo comparadas com as saídas"
         ),
         "with": "COM REPONDERAÇÃO DE CLASSES · EXECUÇÃO SELADA",
         "outside": "ANÁLISE ADICIONAL · FORA DO PROTOCOLO SELADO",
@@ -218,7 +217,7 @@ TEXTS = {
         "c1_rows": ("Limiar {t}", "Ótimo de validação"),
         "c1_effect": "variação do F1 de teste do MLP",
         "c1_note": ("MLP, F1 de teste, do limiar {t} ao", "ótimo de validação; com reponderação"),
-        "c2_title": ("Diferença de arquitetura: pequena no", "F1, LR à frente na AUC-PR"),
+        "c2_title": ("MLP contra LR: diferença pequena no", "F1, LR à frente na AUC-PR"),
         "c2_rows": ("ΔF1, MLP − LR", "ΔAUC-PR, MLP − LR"),
         "c2_note": (
             "Intervalo pareado de 95%. LR à frente na AUC-PR",
@@ -244,13 +243,12 @@ TEXTS = {
             "del punto de operación en la detección de fraude con tarjetas"
         ),
         "thesis": (
-            "Con reponderación de clases, el umbral de decisión "
-            "mueve el F1 mucho más que el modelo;",
-            "sin ella, el cuadro se invierte.",
+            "Con reponderación, el umbral del MLP mueve el F1 más que el cambio entre MLP y LR,",
+            "pero menos que la diferencia entre las cuatro familias.",
         ),
         "seal": (
-            "Sellado con SHA-256 · cada número del artículo que proviene de un archivo de salida "
-            "se comprueba con una prueba"
+            "Sellado con SHA-256 · 574 apariciones de números del artículo "
+            "comparadas con las salidas"
         ),
         "with": "CON REPONDERACIÓN DE CLASES · EJECUCIÓN SELLADA",
         "outside": "ANÁLISIS ADICIONAL · FUERA DEL PROTOCOLO SELLADO",
@@ -261,7 +259,7 @@ TEXTS = {
             "MLP, F1 de prueba, del umbral {t} al",
             "óptimo de validación; con reponderación",
         ),
-        "c2_title": ("Brecha de arquitectura: pequeña en", "F1, LR por delante en AUC-PR"),
+        "c2_title": ("MLP frente a LR: brecha pequeña en", "F1, LR por delante en AUC-PR"),
         "c2_rows": ("ΔF1, MLP − LR", "ΔAUC-PR, MLP − LR"),
         "c2_note": (
             "Intervalo pareado del 95%. LR por delante en AUC-PR",
@@ -287,13 +285,12 @@ TEXTS = {
             "del punto operativo nel rilevamento delle frodi con carte di pagamento"
         ),
         "thesis": (
-            "Con la ripesatura delle classi, la soglia di "
-            "decisione sposta l'F1 molto più del modello;",
-            "senza di essa, il quadro si inverte.",
+            "Con la ripesatura, la soglia dell'MLP sposta l'F1 più del passaggio tra MLP e LR,",
+            "ma meno del divario tra le quattro famiglie di modelli.",
         ),
         "seal": (
-            "Sigillato con SHA-256 · ogni numero dell'articolo che proviene da un file di uscita "
-            "è verificato da un test"
+            "Sigillato con SHA-256 · 574 occorrenze di numeri dell'articolo "
+            "confrontate con le uscite"
         ),
         "with": "CON RIPESATURA DELLE CLASSI · ESECUZIONE SIGILLATA",
         "outside": "ANALISI AGGIUNTIVA · FUORI DAL PROTOCOLLO SIGILLATO",
@@ -304,7 +301,7 @@ TEXTS = {
             "MLP, F1 di test, dalla soglia {t}",
             "all'ottimo di validazione; con ripesatura",
         ),
-        "c2_title": ("Divario di architettura: piccolo", "nell'F1, LR avanti nell'AUC-PR"),
+        "c2_title": ("MLP contro LR: divario piccolo", "nell'F1, LR avanti nell'AUC-PR"),
         "c2_rows": ("ΔF1, MLP − LR", "ΔAUC-PR, MLP − LR"),
         "c2_note": (
             "Intervallo accoppiato al 95%. LR avanti nell'AUC-PR",
@@ -330,17 +327,17 @@ TEXTS = {
             "בזיהוי הונאות בכרטיסי אשראי"
         ),
         "thesis": (
-            "עם שקלול מחדש של המחלקות, סף ההחלטה מזיז את ה־F1 הרבה יותר מהמודל;",
-            "בלעדיו, התמונה מתהפכת.",
+            "עם שקלול מחדש, הסף של ה־MLP מזיז את ה־F1 יותר מהמעבר בין MLP ל־LR,",
+            "אך פחות מהפער בין ארבע משפחות המודלים.",
         ),
-        "seal": "חתום ב־SHA-256 · כל מספר במאמר שמקורו בקובץ פלט נבדק במבחן",
+        "seal": "חתום ב־SHA-256 · מספרי המאמר: 574 הופעות הושוו לפלטים",
         "with": "עם שקלול מחדש של המחלקות · הרצה חתומה",
         "outside": "ניתוח נוסף · מחוץ לפרוטוקול החתום",
         "c1_title": ("הסף מזיז את ה־F1",),
         "c1_rows": ("סף {t}", "אופטימום האימות"),
         "c1_effect": "שינוי ב־F1 של ה־MLP במבחן",
         "c1_note": ("MLP, F1 במבחן, מסף {t} אל", "אופטימום האימות; עם שקלול מחדש"),
-        "c2_title": ("פער הארכיטקטורה: קטן ב־F1,", "ה־LR מקדים ב־AUC-PR"),
+        "c2_title": ("MLP מול LR: פער קטן ב־F1,", "ה־LR מקדים ב־AUC-PR"),
         "c2_rows": ("ΔF1, MLP − LR", "ΔAUC-PR, MLP − LR"),
         "c2_note": (
             "רווח זוגי של 95%. ה־LR מקדים ב־AUC-PR",

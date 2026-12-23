@@ -31,7 +31,7 @@ Ele vai para uma nova versão, com uma nova execução selada, porque editá-los
 Outras alterações (documentação, testes, código de infraestrutura) são bem-vindas. Mantenha `python -m pytest -q`,
 `python verify_paper_numbers.py` e `reuse lint` passando.
 
-Ao adicionar código novo, adicione um teste dele à suíte automática (`python -m pytest -q` coleta 855 testes); uma
+Ao adicionar código novo, adicione um teste dele à suíte automática (`python -m pytest -q` coleta 872 testes); uma
 mudança só de documentação não precisa.
 
 As contribuições são licenciadas nos termos de [`NOTICE`](../../NOTICE): Apache-2.0 para o código, CC-BY-4.0 para texto e dados.

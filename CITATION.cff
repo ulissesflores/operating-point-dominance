@@ -20,6 +20,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25080624"
     description: "Version DOI of release 1.2.0"
+  - type: doi
+    value: "10.5281/zenodo.25081828"
+    description: "Version DOI of release 1.2.1"
 repository-code: "https://github.com/ulissesflores/operating-point-dominance"
 license:
   - Apache-2.0
@@ -32,16 +35,17 @@ abstract: >-
   families — Multi-Layer Perceptron (MLP), Logistic Regression (LR), Autoencoder, and Isolation
   Forest — are compared under an auditable, leakage-free protocol. Under reweighting, moving the
   MLP threshold from .5 to the validation optimum raises test F1 from .267 to .812 (+.545): about
-  10 times the architecture gap against the edge of the confidence interval (about 80 at the
-  point); the ratio is not commensurable (the threshold corrects a misconfiguration; architecture
-  compares optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055,
-  +.042]); but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6%
-  of replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact
-  of a threshold grid truncated at .99. An additional analysis outside the sealed protocol,
-  without reweighting, reverses the picture: the threshold stops mattering (F1 of .855 at .5 and
-  .847 at the optimum) and the MLP beats LR (ΔF1 = +.097 [+.043, +.156]). The conclusion is
-  conditional: cost reweighting couples threshold and architecture, and the operating point should
-  be an auditable artifact.
+  10 times the MLP-LR gap against the edge of the confidence interval (about 80 at the point); the
+  ratio is not commensurable (the threshold corrects a misconfiguration; architecture compares
+  optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055, +.042]);
+  but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6% of
+  replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact of
+  a threshold grid truncated at .99. Across the four families, each at its best validation cutoff,
+  the best and the worst differ by .574 in test F1, more than the threshold gain. An additional
+  analysis outside the sealed protocol, without reweighting, reverses the picture: the threshold
+  stops mattering (F1 of .855 at .5 and .847 at the optimum) and the MLP beats LR (ΔF1 = +.097
+  [+.043, +.156]). The conclusion is conditional: cost reweighting couples threshold and
+  architecture, and the operating point should be an auditable artifact.
 keywords:
   - fraud detection
   - rare class

@@ -1,0 +1,49 @@
+{
+  "models": {
+    "mlp": {
+      "every_validation_score": {
+        "threshold": 0.999363362789154,
+        "validation_f1": 0.7619047619047619,
+        "test_f1": 0.8115942028985508
+      }
+    },
+    "lr": {
+      "every_validation_score": {
+        "threshold": 0.9999999976247518,
+        "validation_f1": 0.7746478873239436,
+        "test_f1": 0.8181818181818182
+      }
+    },
+    "autoencoder": {
+      "every_validation_score": {
+        "threshold": 3.3942604398270846,
+        "validation_f1": 0.5605095541401274,
+        "test_f1": 0.5714285714285714
+      },
+      "percentile_grid": {
+        "threshold": 5.767259660242208,
+        "validation_f1": 0.46153846153846156,
+        "test_f1": 0.5309734513274337
+      }
+    },
+    "isolation_forest": {
+      "every_validation_score": {
+        "threshold": 0.6355343983124938,
+        "validation_f1": 0.24175824175824176,
+        "test_f1": 0.24444444444444444
+      },
+      "percentile_grid": {
+        "threshold": 0.5937508004243047,
+        "validation_f1": 0.18087855297157623,
+        "test_f1": 0.17941952506596306
+      }
+    }
+  },
+  "mlp_test_f1_at_0.5": 0.2669404517453799,
+  "mlp_threshold_gain": 0.5446537511531708,
+  "gap_mlp_minus_lr": -0.006587615283267456,
+  "gap_best_minus_worst_family": {
+    "percentile_grid": 0.6387622931158552,
+    "every_validation_score": 0.5737373737373738
+  }
+}

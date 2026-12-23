@@ -31,7 +31,7 @@ publicada. Va a una nueva versión, con una nueva ejecución sellada, porque edi
 Otros cambios (documentación, pruebas, código de infraestructura) son bienvenidos. Mantén en verde
 `python -m pytest -q`, `python verify_paper_numbers.py` y `reuse lint`.
 
-Al añadir código nuevo, añada una prueba para él a la suite automática (`python -m pytest -q` recoge 855 pruebas); un
+Al añadir código nuevo, añada una prueba para él a la suite automática (`python -m pytest -q` recoge 872 pruebas); un
 cambio que solo toca la documentación no la necesita.
 
 Las contribuciones se licencian en los términos de [`NOTICE`](../../NOTICE): Apache-2.0 para el código, CC-BY-4.0 para el texto y los datos.

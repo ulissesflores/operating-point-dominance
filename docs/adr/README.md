@@ -24,3 +24,4 @@ alternatives are reconstructed, not minutes of a deliberation.
 | [0010](0010-community-health-files-and-a-private-conduct-channel.md) | Community-health files and a private conduct channel | 2026-12-22 | Accepted |
 | [0011](0011-lint-blocks-on-unsealed-files-and-reports-the-sealed-debt.md) | Lint blocks on the unsealed files and reports the sealed debt | 2026-12-22 | Accepted |
 | [0012](0012-the-pinned-environment-stays-a-newer-one-changes-the-numbers.md) | The pinned environment stays: a newer one changes the numbers | 2026-12-22 | Accepted |
+| [0013](0013-readme-claims-limited-to-what-is-checked.md) | README claims limited to what the checks cover | 2026-12-23 | Accepted |

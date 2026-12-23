@@ -26,6 +26,12 @@ metric, **LR is ahead of the MLP in all 20 seeds and in 95.6% of replicates**. A
 sealed protocol, **without reweighting, reverses the picture**: the threshold stops mattering (F1 0.855 at 0.5,
 0.847 at the optimum) and the MLP beats LR (ΔF1 = +0.097 [+0.043, +0.156]).
 
+"Architecture" here means MLP against LR. Across the four families the threshold gain is not the larger effect: LR and
+Isolation Forest, the best and the worst, are 0.639 apart in test F1 in the published table. That table picks the
+Autoencoder and Isolation Forest cutoffs from 80 validation percentiles. With every validation score searched, post hoc,
+their test F1 is 0.571 and 0.244 instead of 0.531 and 0.179, and the gap is 0.574
+(`scripts/supplement/family_thresholds.py`).
+
 ## Results
 
 With class reweighting (sealed run, seed 42, test split of 42,722 transactions with 74 frauds):

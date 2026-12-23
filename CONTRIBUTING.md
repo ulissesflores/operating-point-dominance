@@ -31,7 +31,7 @@ version. It goes into a new version with a new sealed run, because editing them 
 Other changes (documentation, tests, infrastructure code) are welcome. Keep `python -m pytest -q`,
 `python verify_paper_numbers.py` and `reuse lint` passing.
 
-When you add new code, add a test for it to the automated suite (`python -m pytest -q` collects 855 tests); a change
+When you add new code, add a test for it to the automated suite (`python -m pytest -q` collects 872 tests); a change
 that only touches documentation needs none.
 
 Contributions are licensed under the terms in [`NOTICE`](NOTICE): Apache-2.0 for code, CC-BY-4.0 for text and data.

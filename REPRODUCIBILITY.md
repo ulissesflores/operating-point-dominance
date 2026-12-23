@@ -29,7 +29,7 @@ The first seal holds 37 files — the 7 scripts, `configs/run.json`, the run
 manifest, and all 28 outputs; the second holds the script of the Section 6.7
 arm and its output. Neither seal covers the DOCX or PDF editions of the paper. Any edit to a
 sealed file without a fresh run makes this fail loudly.
-The same check runs in CI on every push (`.github/workflows/ci.yml`), together
+The same check runs in CI on pushes to `main` and on pull requests (`.github/workflows/ci.yml`), together
 with the test suite and a syntax pass.
 
 > **A legitimate re-run also makes this check fail — and that is not tampering.**
@@ -49,9 +49,9 @@ with the test suite and a syntax pass.
 
 ## Track 2 (full): re-running the pipeline, and the honest scope of determinism
 
-Re-running steps 2–5 of the protocol **on the same platform** reproduces every
-number bit-for-bit. That was verified by two independent full executions, and
-the seed (42), the split, and every hyperparameter are fixed in
+Re-running steps 2–5 of the protocol **on the same platform** repeats the
+scientific results bit for bit (timings and figure bytes differ, as above). Two
+full executions showed it. The seed (42), the split and the main settings are in
 [`configs/run.json`](configs/run.json).
 
 Bit-for-bit equality is **not** claimed across platforms: PyTorch and BLAS
@@ -118,7 +118,7 @@ in the two editions that has an output key against the outputs of both runs (see
 
 ## Test suite
 
-855 tests are collected. Without `data/creditcard.csv`, 9 of them are
+872 tests are collected. Without `data/creditcard.csv`, 9 of them are
 skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothing is skipped there.
 
 | File | Tests | Covers |
@@ -130,6 +130,7 @@ skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothin
 | `tests/test_export.py` | 11 | published-DOCX contract, checked on **both editions** (PT-BR and EN): page breaks, keep-together, bibliography style and hanging indent, figures numbered in mention order, and that the two editions are genuinely different documents |
 | `tests/test_paper_numbers.py` | 579 | one assertion per printed occurrence of a number that has an output key, in the two v1.2.0 editions (`paper_numbers.json`: 157 numbers, 574 occurrences; constants of the configuration, quoted literature figures, curve readings and archival-notebook values have no output key and are not covered): the output value, rendered in the printed shape (decimals, percent, sign, thousands separator, omitted leading zero, comma or point), equals the printed text, and the printed text appears in the published DOCX of its edition, as a standalone number anywhere in the document, at least as many times as it is registered (the Spanish and Italian editions, translations of the pt-BR one, are checked against the pt-BR values); the recorded hashes of scripts and outputs are unchanged |
 | `tests/test_brand.py` | 246 | every number drawn on the README artwork (banner, finding cards, results chart; five languages) is a number the paper prints, in the locale of the language, and equals the committed output value rendered in the same shape; the 30 SVG and 2 lockup PNG files exist; regenerating the artwork twice gives identical files, equal to the committed ones (skipped without matplotlib 3.11 or newer); `docs/findings.md` restates the same values |
+| `tests/test_family_thresholds.py` | 17 | the post hoc comparison of the threshold gain with the gaps between model families, recomputed from the saved scores and matched with the READMEs |
 
 The version in `CITATION.cff`, `codemeta.json`, `.zenodo.json` and `pyproject.toml` changes in the release
 commit itself; this tree is release 1.2.1, tag `v1.2.1`.
