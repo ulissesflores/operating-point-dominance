@@ -18,8 +18,8 @@ A blind review of the five READMEs against the files found sentences wider than 
 - "F1-optimal" named the Autoencoder and Isolation Forest rows. `percentile_threshold` searches 80 percentiles. Over
   every validation score, the best thresholds give test F1 of 0.571 and 0.244 instead of 0.531 and 0.179.
 - The Isolation Forest precision is 34/305 = 0.111; the README printed 0.112.
-- "Every number in the paper that comes from an output file" is 574 registered occurrences
-  in the English and Portuguese editions, two of them the hash of the archival notebook.
+- The registry holds 574 occurrences across the English and Portuguese editions: 572 come from output files and two are
+  the hash of the archival notebook.
 - `python run_all.py` skips the 20-seed study and the arm without reweighting; each has its own flag.
 - "Bit for bit" went beyond the record: the author reports that a second full run matched
   `output/results.json` except for `runtime_seconds`, and the outputs of that run are not kept here.

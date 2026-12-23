@@ -171,7 +171,10 @@ TEXTS = {
             "With class reweighting, the MLP threshold moves F1 more than the MLP-LR switch,",
             "but less than the gap across the four model families.",
         ),
-        "seal": "Sealed with SHA-256 · 574 occurrences of paper numbers compared with their source files",
+        "seal": (
+            "Sealed with SHA-256 · 574 occurrences of paper numbers "
+            "compared with their source files"
+        ),
         "with": "WITH CLASS REWEIGHTING · SEALED RUN",
         "outside": "ADDITIONAL ANALYSIS · OUTSIDE THE SEALED PROTOCOL",
         "c1_title": ("The threshold moves F1",),
@@ -209,7 +212,8 @@ TEXTS = {
             "mas menos que a diferença entre as quatro famílias de modelos.",
         ),
         "seal": (
-            "Selado com SHA-256 · 574 ocorrências de números do artigo comparadas com os arquivos de origem"
+            "Selado com SHA-256 · 574 ocorrências de números do artigo "
+            "comparadas com os arquivos de origem"
         ),
         "with": "COM REPONDERAÇÃO DE CLASSES · EXECUÇÃO SELADA",
         "outside": "ANÁLISE ADICIONAL · FORA DO PROTOCOLO SELADO",
