@@ -25,10 +25,10 @@
 
 > [!IMPORTANT]
 > **Finding.** On one card-fraud benchmark (ULB/Worldline), with class reweighting, moving the MLP threshold from 0.5 to
-> the validation optimum raises test F1 from **0.267 to 0.812**. The optimized MLP and LR differ by **−0.007** in F1, with
+> the validation optimum raises test F1 from **0.267 to 0.812**. Between the optimized models, the F1 of the MLP minus that of LR is **−0.007**, with
 > a 95% interval that includes zero. The two effects are not commensurable: the threshold corrects a misconfiguration,
-> while MLP against LR compares optimized alternatives. In AUC-PR, the primary metric, LR scores higher, also with an interval
-> that includes zero. In an additional analysis outside the sealed protocol, without reweighting, the picture reverses:
+> while MLP against LR compares optimized alternatives. In AUC-PR, the primary metric, LR scores higher, and the interval of the difference
+> includes zero. In an additional analysis outside the sealed protocol, without reweighting, the picture reverses:
 > the threshold barely matters and the MLP beats LR in F1. The intervals are in the results below.
 
 <picture>
@@ -130,8 +130,7 @@ manifest. Step by step:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — vector figures and the run
    contract (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-On the documented platform, a second full run gave the same `output/results.json`, field by field, except for the run time; timings, environment records
-and vector-figure bytes can differ. What the seals prove, the
+Timings, environment records and vector-figure bytes can differ between runs. What the seals prove, the
 honest scope of the determinism claim and what cannot be re-run: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Results
@@ -177,8 +176,7 @@ F1 0.815 ± 0.016, so the deterministic LR falls inside the MLP's own training v
 moves the MLP's F1 far more than the switch between the optimized MLP and LR, and LR leads the MLP in AUC-PR; without reweighting, the
 threshold barely matters and the MLP leads, so the conclusion is conditional on reweighting; the
 apparent MLP win under the censored grid is a protocol artifact with a mechanical explanation; the
-precedent material's prevalence-robustness test is refuted by a resampling defect; a second full run
-on the documented platform gave the same `output/results.json` except for the run time.
+precedent material's prevalence-robustness test is refuted by a resampling defect.
 
 **Not claimed.** That the threshold outweighs every change of model family: the best and the worst of the four are
 0.639 apart in F1, more than the threshold gain of 0.545, and still 0.574 apart with the full search. Nothing about "fraud detection in general". One dataset, two days of 2013,

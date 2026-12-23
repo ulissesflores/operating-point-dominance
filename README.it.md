@@ -5,7 +5,7 @@
   <img src="assets/brand/banner-it-light.svg" width="100%" alt="Quando la soglia conta più del modello: ripesatura delle classi e dominanza del punto operativo nel rilevamento delle frodi con carte di pagamento">
 </picture>
 
-<h3>Con la ripesatura delle classi, portare la soglia dell'MLP da 0,5 all'ottimo di validazione cambia l'F1 di test di 0,545; passare dall'MLP alla LR lo cambia di 0,007. Tra le quattro famiglie di modelli, ciascuna al miglior taglio di validazione, la migliore e la peggiore differiscono di 0,574, più del guadagno della soglia. Un dataset, una suddivisione.</h3>
+<h3>Con la ripesatura delle classi, portare la soglia dell'MLP da 0,5 all'ottimo di validazione cambia l'F1 di test di 0,545; passare dall'MLP alla LR lo cambia di 0,007. Tra le quattro famiglie di modelli, ciascuna alla migliore soglia di validazione, la migliore e la peggiore differiscono di 0,574, più del guadagno della soglia. Un dataset, una suddivisione.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21708708.svg)](https://doi.org/10.5281/zenodo.21708708)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
@@ -25,10 +25,9 @@
 
 > [!IMPORTANT]
 > **Risultato.** Su un benchmark di frodi con carte (ULB/Worldline), con la ripesatura delle classi, spostare la soglia
-> dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da **0,267 a 0,812**. MLP e LR ottimizzati differiscono di
-> **−0,007** nell'F1, con un intervallo al 95% che include lo zero. I due effetti non sono commensurabili: la soglia corregge
+> dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da **0,267 a 0,812**. Tra i modelli ottimizzati, l'F1 dell'MLP meno quello della LR è **−0,007**, con un intervallo al 95% che include lo zero. I due effetti non sono commensurabili: la soglia corregge
 > una configurazione sbagliata, mentre MLP contro LR confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, la LR ha
-> un valore più alto, anch'esso con un intervallo che include lo zero. In un'analisi aggiuntiva fuori dal protocollo
+> un valore più alto, e l'intervallo della differenza include lo zero. In un'analisi aggiuntiva fuori dal protocollo
 > sigillato, senza ripesatura, il quadro si ribalta: la soglia conta appena e l'MLP batte la LR nell'F1. Gli intervalli sono
 > nei risultati, più sotto.
 
@@ -131,8 +130,8 @@ dell'esecuzione. Passo per passo:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figure vettoriali e il contratto
    dell'esecuzione (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Sulla piattaforma documentata, una seconda esecuzione completa ha dato lo stesso `output/results.json`, campo per campo, salvo il tempo di esecuzione; i tempi,
-i registri dell'ambiente e i byte delle figure vettoriali possono differire. Che cosa dimostrano i sigilli, la portata
+I tempi,
+i registri dell'ambiente e i byte delle figure vettoriali possono differire tra le esecuzioni. Che cosa dimostrano i sigilli, la portata
 onesta dell'affermazione di determinismo e ciò che non si può rieseguire: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Risultati
@@ -179,8 +178,7 @@ F1 0,815 ± 0,016, quindi la LR deterministica rientra nella variazione di addes
 sposta l'F1 dell'MLP molto più del passaggio tra MLP e LR ottimizzati, e la LR precede l'MLP nell'AUC-PR; senza ripesatura, la
 soglia conta appena e l'MLP è in testa, quindi la conclusione è condizionata alla ripesatura; la
 vittoria apparente dell'MLP con la griglia censurata è un artefatto di protocollo con spiegazione meccanica; il
-test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento; una seconda
-esecuzione completa sulla piattaforma documentata ha dato lo stesso `output/results.json`, salvo il tempo di esecuzione.
+test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento.
 
 **Non si afferma.** Che la soglia pesi più di qualunque cambio di famiglia di modelli: la migliore e la peggiore delle quattro
 differiscono di 0,639 nell'F1, più del guadagno di 0,545 della soglia, e ancora di 0,574 con la ricerca completa. Nulla sul "rilevamento delle frodi in generale". Un dataset, due giorni del 2013,

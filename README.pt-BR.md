@@ -5,7 +5,7 @@
   <img src="assets/brand/banner-pt-BR-light.svg" width="100%" alt="Quando o limiar importa mais que o modelo: reponderação de classe e dominância do ponto de operação na detecção de fraude em cartões">
 </picture>
 
-<h3>Com reponderação de classes, levar o limiar do MLP de 0,5 ao ótimo de validação muda o F1 de teste em 0,545; trocar o MLP pela LR muda em 0,007. Entre as quatro famílias de modelos, cada uma no melhor corte de validação, a melhor e a pior diferem em 0,574, mais que o ganho do limiar. Uma base, uma divisão.</h3>
+<h3>Com reponderação de classes, levar o limiar do MLP de 0,5 ao ótimo de validação muda o F1 de teste em 0,545; trocar o MLP pela LR muda o F1 em 0,007. Entre as quatro famílias de modelos, cada uma no melhor corte de validação, a melhor e a pior diferem em 0,574, mais que o ganho do limiar. Uma base, uma divisão.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21708708.svg)](https://doi.org/10.5281/zenodo.21708708)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
@@ -25,9 +25,9 @@
 
 > [!IMPORTANT]
 > **Achado.** Num benchmark de fraude em cartões (ULB/Worldline), com reponderação de classes, mover o limiar do MLP de 0,5
-> para o ótimo de validação eleva o F1 de teste de **0,267 para 0,812**. MLP e LR otimizados diferem em **−0,007** no F1,
+> para o ótimo de validação eleva o F1 de teste de **0,267 para 0,812**. Entre os modelos otimizados, o F1 do MLP menos o da LR é **−0,007**,
 > com intervalo de 95% que inclui zero. Os dois efeitos não são comensuráveis: o limiar corrige uma configuração errada,
-> enquanto MLP contra LR compara alternativas otimizadas. Na AUC-PR, a métrica primária, a LR tem valor maior, também com intervalo que
+> enquanto MLP contra LR compara alternativas otimizadas. Na AUC-PR, a métrica primária, a LR tem valor maior, e o intervalo da diferença
 > inclui zero. Numa análise adicional fora do protocolo selado, sem reponderação, o quadro se inverte: o limiar quase não
 > importa e o MLP vence a LR no F1. Os intervalos estão nos resultados, abaixo.
 
@@ -130,8 +130,7 @@ execução. Passo a passo:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figuras vetoriais e o contrato
    da execução (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Na plataforma documentada, uma segunda execução completa deu o mesmo `output/results.json`, campo a campo, exceto o tempo de execução; tempos, registros
-do ambiente e os bytes das figuras vetoriais podem diferir. O que os selos provam, o alcance
+Tempos, registros do ambiente e os bytes das figuras vetoriais podem diferir entre execuções. O que os selos provam, o alcance
 honesto da afirmação de determinismo e o que não pode ser reexecutado: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Resultados
@@ -177,8 +176,7 @@ F1 0,815 ± 0,016, de modo que a LR determinística cai dentro da própria varia
 move o F1 do MLP muito mais que a troca entre MLP e LR otimizados, e a LR supera o MLP na AUC-PR; sem reponderação, o
 limiar quase não importa e o MLP lidera, de modo que a conclusão é condicional à reponderação; a
 vitória aparente do MLP sob a grade censurada é um artefato de protocolo com explicação mecânica; o
-teste de robustez à prevalência do material precedente é refutado por um defeito de reamostragem; uma segunda
-execução completa na plataforma documentada deu o mesmo `output/results.json`, exceto o tempo de execução.
+teste de robustez à prevalência do material precedente é refutado por um defeito de reamostragem.
 
 **Não afirmado.** Que o limiar pese mais que qualquer troca de família de modelos: a melhor e a pior das quatro diferem em
 0,639 no F1, mais que o ganho de 0,545 do limiar, e ainda em 0,574 com a busca completa. Nada sobre "detecção de fraude em geral". Um conjunto de dados, dois dias de 2013,

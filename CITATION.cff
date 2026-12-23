@@ -35,8 +35,7 @@ abstract: >-
   families — Multi-Layer Perceptron (MLP), Logistic Regression (LR), Autoencoder, and Isolation
   Forest — are compared under an auditable, leakage-free protocol. Under reweighting, moving the
   MLP threshold from .5 to the validation optimum raises test F1 from .267 to .812 (+.545): about
-  10 times the MLP-LR gap against the edge of the confidence interval (about 80 at the point); the
-  ratio is not commensurable (the threshold corrects a misconfiguration; architecture compares
+  10 times the MLP-LR gap against the edge of the confidence interval (about 80 at the point); the two effects are not directly comparable (the threshold corrects a misconfiguration; architecture compares
   optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055, +.042]);
   but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6% of
   replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact of
