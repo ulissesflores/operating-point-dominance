@@ -84,7 +84,7 @@ Mesmos dados, mesmos números em todas as edições.
 | Escolha do limiar | Só na validação; dois regimes reportados (grade censurada do estudo precedente + curva PR não censurada); grade de percentis para Autoencoder e Isolation Forest |
 | Inferência | Bootstrap pareado 10.000×; retreino com 20 sementes; precisão em forma fechada sob mudança de prevalência |
 | Braço adicional (1.2.0) | Mesmo protocolo sem `pos_weight`/`class_weight`; post hoc, selado à parte (`output/v120/`) |
-| Determinismo | PyTorch em um único thread, com algoritmos determinísticos; sementes fixas |
+| Determinismo | PyTorch em uma única thread, com algoritmos determinísticos; sementes fixas |
 
 ## Início rápido
 

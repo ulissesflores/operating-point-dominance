@@ -119,7 +119,7 @@ in the two editions that has an output key against the outputs of both runs (see
 ## Test suite
 
 872 tests are collected. Without `data/creditcard.csv`, 9 of them are
-skipped (their modules require the dataset) and 863 run; CI downloads the dataset, so nothing is skipped there.
+skipped (they require the dataset) and 863 run; CI downloads the dataset, so nothing is skipped there.
 
 | File | Tests | Covers |
 |---|---|---|

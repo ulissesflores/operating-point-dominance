@@ -62,7 +62,7 @@ Stessi dati, stessi numeri in ogni edizione.
    della varianza di addestramento su 20 seed, separa ciò che il punto operativo e ciò che la famiglia di modelli
    apportano alla prestazione operativa, e mostra che la risposta dipende dalla ripesatura dei costi:
    la ripesatura accoppia soglia e architettura. Con la ripesatura, la soglia sposta l'F1 più del
-   passaggio tra MLP e LR, e la LR è in testa nell'AUC-PR; senza, la soglia conta appena e l'MLP è in testa.
+   passaggio tra MLP e LR, e la LR è in testa nell'AUC-PR; senza ripesatura, la soglia conta appena e l'MLP è in testa.
 2. **Forense di protocollo.** Una vittoria apparente e statisticamente significativa dell'MLP (ΔF1 = +0,053, IC al 95%
    [+0,019; +0,093]) si rivela un **artefatto di una griglia di soglie troncata a 0,99** ereditata dal
    materiale precedente; e il test di robustezza alla prevalenza di quel materiale è confutato (un difetto di

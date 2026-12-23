@@ -18,10 +18,11 @@ A blind review of the five READMEs against the files found sentences wider than 
 - "F1-optimal" named the Autoencoder and Isolation Forest rows. `percentile_threshold` searches 80 percentiles. Over
   every validation score, the best thresholds give test F1 of 0.571 and 0.244 instead of 0.531 and 0.179.
 - The Isolation Forest precision is 34/305 = 0.111; the README printed 0.112.
-- "Every paper number asserted by a test" is 574 registered occurrences, in the English and Portuguese editions.
+- "Every number in the paper that comes from an output file" is 574 registered occurrences,
+  in the English and Portuguese editions.
 - `python run_all.py` skips the 20-seed study and the arm without reweighting; each has its own flag.
-- "Bit for bit" went beyond the record: a second full run matched `output/results.json` in every field except the run
-  time, and its outputs are not kept here.
+- "Bit for bit" went beyond the record: the author reports that a second full run matched
+  `output/results.json` except for `runtime_seconds`, and the outputs of that run are not kept here.
 - CI runs on pushes to `main` and on pull requests, not on every push.
 
 ## Decision
@@ -33,7 +34,7 @@ sealed file is edited ([0002](0002-version-1.2.0-is-additive-the-sealed-run-is-n
 
 ## Alternatives
 
-- **Search every threshold and publish the new scores.** Left for a new sealed run: it edits a sealed script.
+- **Replace the percentile-grid scores with the full search.** Left for a new sealed run: it edits a sealed script.
 - **Keep the sentences and add a note.** Rejected: a reader sees the opening first and the note last.
 
 ## Consequences
