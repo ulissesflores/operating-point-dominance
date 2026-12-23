@@ -26,8 +26,8 @@
 > [!IMPORTANT]
 > **Achado.** Num benchmark de fraude em cartões (ULB/Worldline), com reponderação de classes, mover o limiar do MLP de 0,5
 > para o ótimo de validação eleva o F1 de teste de **0,267 para 0,812**. MLP e LR otimizados diferem em **−0,007** no F1,
-> com intervalo de 95% que inclui zero. Os dois efeitos não são comensuráveis: o limiar corrige uma configuração errada, a
-> arquitetura compara alternativas otimizadas. Na AUC-PR, a métrica primária, a LR tem valor maior, também com intervalo que
+> com intervalo de 95% que inclui zero. Os dois efeitos não são comensuráveis: o limiar corrige uma configuração errada,
+> enquanto MLP contra LR compara alternativas otimizadas. Na AUC-PR, a métrica primária, a LR tem valor maior, também com intervalo que
 > inclui zero. Numa análise adicional fora do protocolo selado, sem reponderação, o quadro se inverte: o limiar quase não
 > importa e o MLP vence a LR no F1. Os intervalos estão nos resultados, abaixo.
 
@@ -69,7 +69,7 @@ Mesmos dados, mesmos números em todas as edições.
    reamostragem travou a prevalência efetiva em cerca de 0,2%).
 3. **Um protocolo auditável e sem vazamento.** Scaler ajustado só na partição de treino, reponderação
    de custos (sem sobreamostragem sintética), limiar escolhido só na validação, dados ancorados em SHA-256,
-   resultados científicos repetidos numa segunda execução completa, e **testes que comparam 574 ocorrências
+   e **testes que comparam 574 ocorrências
    registradas de 157 valores do artigo**, nas edições em inglês e português, com as saídas correspondentes;
    constantes de configuração, números citados da literatura e valores do caderno de arquivo constam
    em `paper_numbers.json` como não cobertos.
@@ -84,7 +84,7 @@ Mesmos dados, mesmos números em todas as edições.
 | Escolha do limiar | Só na validação; dois regimes reportados (grade censurada do estudo precedente + curva PR não censurada); grade de percentis para Autoencoder e Isolation Forest |
 | Inferência | Bootstrap pareado 10.000×; retreino com 20 sementes; precisão em forma fechada sob mudança de prevalência |
 | Braço adicional (1.2.0) | Mesmo protocolo sem `pos_weight`/`class_weight`; post hoc, selado à parte (`output/v120/`) |
-| Determinismo | Um único thread, algoritmos determinísticos; duas execuções completas com resultados científicos idênticos |
+| Determinismo | PyTorch em um único thread, com algoritmos determinísticos; sementes fixas |
 
 ## Início rápido
 
@@ -130,7 +130,7 @@ execução. Passo a passo:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figuras vetoriais e o contrato
    da execução (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Na plataforma documentada, uma segunda execução completa repetiu os resultados científicos bit a bit; tempos, registros
+Na plataforma documentada, uma segunda execução completa deu o mesmo `output/results.json`, campo a campo, exceto o tempo de execução; tempos, registros
 do ambiente e os bytes das figuras vetoriais podem diferir. O que os selos provam, o alcance
 honesto da afirmação de determinismo e o que não pode ser reexecutado: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -151,8 +151,7 @@ honesto da afirmação de determinismo e o que não pode ser reexecutado: [`REPR
 | Autoencoder, melhor F1 de validação na grade de percentis | 0,769 | 0,405 | 0,531 | |
 | Isolation Forest, melhor F1 de validação na grade de percentis | 0,111 | 0,459 | 0,179 | |
 
-As duas últimas linhas usam o melhor de 80 percentis de validação. Com busca em todos os valores de validação, post hoc, o F1
-de teste delas é 0,571 e 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
+As duas últimas linhas usam o melhor de 80 percentis de validação. Com busca em todos os valores de validação, post hoc, os valores de F1 de teste são 0,571 e 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0,007 [−0,055; +0,042]: indistinguível de zero. ΔAUC-PR = −0,047
 [−0,111; +0,005]: LR à frente em 95,6% das réplicas e em todas as 20 sementes. MLP nas 20 sementes:
@@ -175,11 +174,11 @@ F1 0,815 ± 0,016, de modo que a LR determinística cai dentro da própria varia
 ## O que é e o que não é afirmado
 
 **Afirmado.** Neste benchmark, sob este protocolo: com reponderação de classes, o ponto de operação
-move o F1 do MLP muito mais que a troca entre MLP e LR otimizados, e a LR lidera o MLP na AUC-PR; sem reponderação, o
+move o F1 do MLP muito mais que a troca entre MLP e LR otimizados, e a LR supera o MLP na AUC-PR; sem reponderação, o
 limiar quase não importa e o MLP lidera, de modo que a conclusão é condicional à reponderação; a
 vitória aparente do MLP sob a grade censurada é um artefato de protocolo com explicação mecânica; o
-teste de robustez à prevalência do material precedente é refutado por um defeito de reamostragem; o pipeline é
-determinístico na plataforma documentada, onde uma segunda execução completa repetiu os resultados científicos.
+teste de robustez à prevalência do material precedente é refutado por um defeito de reamostragem; uma segunda
+execução completa na plataforma documentada deu o mesmo `output/results.json`, exceto o tempo de execução.
 
 **Não afirmado.** Que o limiar pese mais que qualquer troca de família de modelos: a melhor e a pior das quatro diferem em
 0,639 no F1, mais que o ganho de 0,545 do limiar, e ainda em 0,574 com a busca completa. Nada sobre "detecção de fraude em geral". Um conjunto de dados, dois dias de 2013,

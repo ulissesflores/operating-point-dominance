@@ -49,9 +49,9 @@ with the test suite and a syntax pass.
 
 ## Track 2 (full): re-running the pipeline, and the honest scope of determinism
 
-Re-running steps 2–5 of the protocol **on the same platform** repeats the
-scientific results bit for bit (timings and figure bytes differ, as above). Two
-full executions showed it. The seed (42), the split and the main settings are in
+Re-running steps 2–5 of the protocol **on the same platform** is expected to repeat
+`output/results.json`. One second full run did, in every field except `runtime_seconds`, as above; its outputs are not
+kept in this repository. The seed (42), the split and the main settings are in
 [`configs/run.json`](configs/run.json).
 
 Bit-for-bit equality is **not** claimed across platforms: PyTorch and BLAS
@@ -119,7 +119,7 @@ in the two editions that has an output key against the outputs of both runs (see
 ## Test suite
 
 872 tests are collected. Without `data/creditcard.csv`, 9 of them are
-skipped (they read the dataset) and 846 run; CI downloads the dataset, so nothing is skipped there.
+skipped (they read the dataset) and 863 run; CI downloads the dataset, so nothing is skipped there.
 
 | File | Tests | Covers |
 |---|---|---|

@@ -40,10 +40,9 @@ abstract: >-
   optimized alternatives). In F1, the MLP-minus-LR gap is −.007 (paired 95% CI [−.055, +.042]);
   but in AUC-PR, the primary metric, LR is ahead of the MLP in all 20 seeds and in 95.6% of
   replicates (ΔAUC-PR = −.047 [−.111, +.005]). An apparent MLP win (ΔF1 = +.053) is an artifact of
-  a threshold grid truncated at .99. Across the four families, each at its best validation cutoff,
+  a threshold grid truncated at .99. In a post hoc analysis outside the paper, across the four families, each at its best validation cutoff,
   the best and the worst differ by .574 in test F1, more than the threshold gain. An additional
-  analysis outside the sealed protocol, without reweighting, reverses the picture: the threshold
-  stops mattering (F1 of .855 at .5 and .847 at the optimum) and the MLP beats LR (ΔF1 = +.097
+  analysis outside the sealed protocol, without reweighting, reverses the picture: the MLP threshold barely matters (F1 of .855 at .5 and .847 at the optimum) and the MLP beats LR (ΔF1 = +.097
   [+.043, +.156]). The conclusion is conditional: cost reweighting couples threshold and
   architecture, and the operating point should be an auditable artifact.
 keywords:

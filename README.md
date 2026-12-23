@@ -27,7 +27,7 @@
 > **Finding.** On one card-fraud benchmark (ULB/Worldline), with class reweighting, moving the MLP threshold from 0.5 to
 > the validation optimum raises test F1 from **0.267 to 0.812**. The optimized MLP and LR differ by **−0.007** in F1, with
 > a 95% interval that includes zero. The two effects are not commensurable: the threshold corrects a misconfiguration,
-> the architecture compares optimized alternatives. In AUC-PR, the primary metric, LR scores higher, also with an interval
+> while MLP against LR compares optimized alternatives. In AUC-PR, the primary metric, LR scores higher, also with an interval
 > that includes zero. In an additional analysis outside the sealed protocol, without reweighting, the picture reverses:
 > the threshold barely matters and the MLP beats LR in F1. The intervals are in the results below.
 
@@ -69,7 +69,7 @@ Same data, same numbers in every edition; the Hebrew README points to the Englis
    defect locked effective prevalence at about 0.2%).
 3. **A leakage-free, auditable protocol.** Scaler fitted on the training split only, cost
    reweighting (no synthetic oversampling), threshold selected on validation only, SHA-256-anchored
-   data, scientific results repeated in a second full run, and **tests that compare 574 registered occurrences
+   data, and **tests that compare 574 registered occurrences
    of 157 paper values**, in the English and Portuguese editions, with their outputs;
    configuration constants, figures quoted from the literature and values of the archival notebook
    are listed in `paper_numbers.json` as not covered.
@@ -84,7 +84,7 @@ Same data, same numbers in every edition; the Hebrew README points to the Englis
 | Threshold selection | Validation only; two regimes reported (censored grid of the precedent study + uncensored PR curve); percentile grid for Autoencoder and Isolation Forest |
 | Inference | Paired bootstrap 10,000×; 20-seed retraining; closed-form precision under prior shift |
 | Additional arm (1.2.0) | Same protocol without `pos_weight`/`class_weight`; post hoc, sealed separately (`output/v120/`) |
-| Determinism | Single-threaded, deterministic algorithms; two full runs with identical scientific results |
+| Determinism | PyTorch on one thread with deterministic algorithms; fixed seeds |
 
 ## Quick start
 
@@ -130,7 +130,7 @@ manifest. Step by step:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — vector figures and the run
    contract (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-On the documented platform, a second full run repeated the scientific results bit for bit; timings, environment records
+On the documented platform, a second full run gave the same `output/results.json`, field by field, except for the run time; timings, environment records
 and vector-figure bytes can differ. What the seals prove, the
 honest scope of the determinism claim and what cannot be re-run: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -151,8 +151,7 @@ honest scope of the determinism claim and what cannot be re-run: [`REPRODUCIBILI
 | Autoencoder, best validation F1 on the percentile grid | 0.769 | 0.405 | 0.531 | |
 | Isolation Forest, best validation F1 on the percentile grid | 0.111 | 0.459 | 0.179 | |
 
-The last two rows take the best of 80 validation percentiles. With every validation score searched, post hoc, their test F1
-is 0.571 and 0.244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
+The last two rows take the best of 80 validation percentiles. With every validation score searched, post hoc, their test F1 scores are 0.571 and 0.244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0.007 [−0.055, +0.042]: indistinguishable from zero. ΔAUC-PR = −0.047
 [−0.111, +0.005]: LR ahead in 95.6% of replicates and in all 20 seeds. MLP across 20 seeds:
@@ -178,8 +177,8 @@ F1 0.815 ± 0.016, so the deterministic LR falls inside the MLP's own training v
 moves the MLP's F1 far more than the switch between the optimized MLP and LR, and LR leads the MLP in AUC-PR; without reweighting, the
 threshold barely matters and the MLP leads, so the conclusion is conditional on reweighting; the
 apparent MLP win under the censored grid is a protocol artifact with a mechanical explanation; the
-precedent material's prevalence-robustness test is refuted by a resampling defect; the pipeline is
-deterministic on the documented platform, where a second full run repeated the scientific results.
+precedent material's prevalence-robustness test is refuted by a resampling defect; a second full run
+on the documented platform gave the same `output/results.json` except for the run time.
 
 **Not claimed.** That the threshold outweighs every change of model family: the best and the worst of the four are
 0.639 apart in F1, more than the threshold gain of 0.545, and still 0.574 apart with the full search. Nothing about "fraud detection in general". One dataset, two days of 2013,

@@ -15,7 +15,7 @@ Env PYTHONDONTWRITEBYTECODE "1"
 Hide
 Type "clear" Enter
 Show
-Type "# Verify both SHA-256 seals, then 574 mapped paper numbers" Enter
+Type "# Verify both SHA-256 seals, then 574 occurrences of paper numbers" Enter
 Sleep 600ms
 Type "python run_all.py --seals-only" Enter
 Sleep 5s

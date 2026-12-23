@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from sklearn.metrics import f1_score
+from sklearn.metrics import precision_recall_curve
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = importlib.util.spec_from_file_location(
@@ -44,13 +44,13 @@ def test_saved_output_is_the_recomputed_one():
 
 @pytest.mark.parametrize("model", list(ft.MODELS))
 def test_no_validation_score_beats_the_cutoff(model):
-    """No distinct validation score near the top gives a higher validation F1 (scikit-learn)."""
+    """No distinct validation score gives a higher validation F1 (scikit-learn curve)."""
     z = np.load(ROOT / "output" / "scores_test.npz")
-    scores, y = z[ft.MODELS[model][0]], z["y_va"].astype(int)
+    y = z["y_va"].astype(int)
+    precision, recall, _ = precision_recall_curve(y, z[ft.MODELS[model][0]])
+    f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
     best = SAVED["models"][model]["every_validation_score"]["validation_f1"]
-    top = np.unique(scores)[::-1][:1500]
-    step = top[:: 1 if len(top) < 400 else 5]
-    assert max(f1_score(y, scores >= t) for t in step) <= best + 1e-12
+    assert best == pytest.approx(f1.max(), abs=1e-12)
 
 
 def test_percentile_search_is_the_sealed_one():

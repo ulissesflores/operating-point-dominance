@@ -27,7 +27,7 @@
 > **Hallazgo.** En un benchmark de fraude con tarjetas (ULB/Worldline), con reponderación de clases, mover el umbral del
 > MLP de 0,5 al óptimo de validación eleva el F1 de prueba de **0,267 a 0,812**. MLP y LR optimizados difieren en **−0,007**
 > en F1, con un intervalo del 95% que incluye el cero. Los dos efectos no son conmensurables: el umbral corrige una
-> configuración errónea, la arquitectura compara alternativas optimizadas. En AUC-PR, la métrica primaria, la LR obtiene un
+> configuración errónea, mientras que MLP frente a LR compara alternativas optimizadas. En AUC-PR, la métrica primaria, la LR obtiene un
 > valor mayor, también con un intervalo que incluye el cero. En un análisis adicional fuera del protocolo sellado, sin
 > reponderación, el panorama se invierte: el umbral apenas importa y el MLP supera a la LR en F1. Los intervalos están en
 > los resultados, más abajo.
@@ -70,7 +70,7 @@ Mismos datos, mismos números en todas las ediciones.
    remuestreo fijó la prevalencia efectiva en torno al 0,2%).
 3. **Un protocolo auditable y sin fuga de datos.** Scaler ajustado solo en la partición de entrenamiento, reponderación
    de costos (sin sobremuestreo sintético), umbral elegido solo en validación, datos anclados en SHA-256,
-   resultados científicos repetidos en una segunda ejecución completa, y **pruebas que comparan 574 apariciones
+   y **pruebas que comparan 574 apariciones
    registradas de 157 valores del artículo**, en las ediciones en inglés y portugués, con sus salidas;
    las constantes de configuración, las cifras citadas de la literatura y los valores del cuaderno de
    archivo figuran en `paper_numbers.json` como no cubiertos.
@@ -85,7 +85,7 @@ Mismos datos, mismos números en todas las ediciones.
 | Elección del umbral | Solo en validación; se reportan dos regímenes (malla censurada del estudio precedente + curva PR sin censura); malla de percentiles para Autoencoder e Isolation Forest |
 | Inferencia | Bootstrap pareado 10.000×; reentrenamiento con 20 semillas; precisión en forma cerrada bajo cambio de prevalencia |
 | Brazo adicional (1.2.0) | Mismo protocolo sin `pos_weight`/`class_weight`; post hoc, sellado por separado (`output/v120/`) |
-| Determinismo | Un solo hilo, algoritmos deterministas; dos ejecuciones completas con resultados científicos idénticos |
+| Determinismo | PyTorch en un solo hilo, con algoritmos deterministas; semillas fijas |
 
 ## Inicio rápido
 
@@ -131,7 +131,7 @@ de la ejecución. Paso a paso:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figuras vectoriales y el contrato
    de la ejecución (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-En la plataforma documentada, una segunda ejecución completa repitió los resultados científicos bit a bit; los tiempos,
+En la plataforma documentada, una segunda ejecución completa dio el mismo `output/results.json`, campo a campo, salvo el tiempo de ejecución; los tiempos,
 los registros del entorno y los bytes de las figuras vectoriales pueden diferir. Lo que prueban los sellos, el alcance
 honesto de la afirmación de determinismo y lo que no se puede reejecutar: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -153,7 +153,7 @@ honesto de la afirmación de determinismo y lo que no se puede reejecutar: [`REP
 | Isolation Forest, mejor F1 de validación en la malla de percentiles | 0,111 | 0,459 | 0,179 | |
 
 Las dos últimas filas usan el mejor de 80 percentiles de validación. Con búsqueda en todos los valores de validación, post hoc,
-su F1 de prueba es 0,571 y 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
+sus valores de F1 de prueba son 0,571 y 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0,007 [−0,055; +0,042]: indistinguible de cero. ΔAUC-PR = −0,047
 [−0,111; +0,005]: LR por delante en el 95,6% de las réplicas y en las 20 semillas. MLP en las 20 semillas:
@@ -179,8 +179,8 @@ F1 0,815 ± 0,016, de modo que la LR determinista cae dentro de la propia variac
 mueve el F1 del MLP mucho más que el cambio entre MLP y LR optimizados, y la LR supera al MLP en AUC-PR; sin reponderación, el
 umbral apenas importa y el MLP lidera, de modo que la conclusión es condicional a la reponderación; la
 victoria aparente del MLP bajo la malla censurada es un artefacto de protocolo con explicación mecánica; la
-prueba de robustez a la prevalencia del material precedente queda refutada por un defecto de remuestreo; el pipeline es
-determinista en la plataforma documentada, donde una segunda ejecución completa repitió los resultados científicos.
+prueba de robustez a la prevalencia del material precedente queda refutada por un defecto de remuestreo; una segunda
+ejecución completa en la plataforma documentada dio el mismo `output/results.json`, salvo el tiempo de ejecución.
 
 **No se afirma.** Que el umbral pese más que cualquier cambio de familia de modelos: la mejor y la peor de las cuatro difieren en
 0,639 en F1, más que la ganancia de 0,545 del umbral, y aún en 0,574 con la búsqueda completa. Nada sobre la "detección de fraude en general". Un conjunto de datos, dos días de 2013,

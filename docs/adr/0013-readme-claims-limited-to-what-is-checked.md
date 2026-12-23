@@ -20,7 +20,8 @@ A blind review of the five READMEs against the files found sentences wider than 
 - The Isolation Forest precision is 34/305 = 0.111; the README printed 0.112.
 - "Every paper number asserted by a test" is 574 registered occurrences, in the English and Portuguese editions.
 - `python run_all.py` skips the 20-seed study and the arm without reweighting unless two flags are given.
-- "Bit for bit" covers the scientific results, not timings, environment records or vector-figure bytes.
+- "Bit for bit" went beyond the record: a second full run matched `output/results.json` in every field except the run
+  time, and its outputs are not kept here.
 - CI runs on pushes to `main` and on pull requests, not on every push.
 
 ## Decision

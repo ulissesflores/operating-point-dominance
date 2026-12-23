@@ -27,7 +27,7 @@
 > **Risultato.** Su un benchmark di frodi con carte (ULB/Worldline), con la ripesatura delle classi, spostare la soglia
 > dell'MLP da 0,5 all'ottimo di validazione porta l'F1 di test da **0,267 a 0,812**. MLP e LR ottimizzati differiscono di
 > **−0,007** nell'F1, con un intervallo al 95% che include lo zero. I due effetti non sono commensurabili: la soglia corregge
-> una configurazione sbagliata, l'architettura confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, la LR ha
+> una configurazione sbagliata, mentre MLP contro LR confronta alternative ottimizzate. Nell'AUC-PR, la metrica primaria, la LR ha
 > un valore più alto, anch'esso con un intervallo che include lo zero. In un'analisi aggiuntiva fuori dal protocollo
 > sigillato, senza ripesatura, il quadro si ribalta: la soglia conta appena e l'MLP batte la LR nell'F1. Gli intervalli sono
 > nei risultati, più sotto.
@@ -70,7 +70,7 @@ Stessi dati, stessi numeri in ogni edizione.
    ricampionamento bloccava la prevalenza effettiva intorno allo 0,2%).
 3. **Un protocollo verificabile e senza fuga di dati.** Scaler adattato solo sulla partizione di addestramento, ripesatura
    dei costi (senza sovracampionamento sintetico), soglia scelta solo sulla validazione, dati ancorati a SHA-256,
-   risultati scientifici ripetuti in una seconda esecuzione completa, e **test che confrontano 574 occorrenze
+   e **test che confrontano 574 occorrenze
    registrate di 157 valori dell'articolo**, nelle edizioni inglese e portoghese, con le rispettive uscite;
    le costanti di configurazione, le cifre citate dalla letteratura e i valori del notebook d'archivio
    figurano in `paper_numbers.json` come non coperti.
@@ -85,7 +85,7 @@ Stessi dati, stessi numeri in ogni edizione.
 | Scelta della soglia | Solo sulla validazione; due regimi riportati (griglia censurata dello studio precedente + curva PR non censurata); griglia di percentili per Autoencoder e Isolation Forest |
 | Inferenza | Bootstrap appaiato 10.000×; riaddestramento su 20 seed; precisione in forma chiusa con prevalenza variata |
 | Ramo aggiuntivo (1.2.0) | Stesso protocollo senza `pos_weight`/`class_weight`; post hoc, sigillato a parte (`output/v120/`) |
-| Determinismo | Thread singolo, algoritmi deterministici; due esecuzioni complete con risultati scientifici identici |
+| Determinismo | PyTorch su un solo thread, con algoritmi deterministici; seed fissi |
 
 ## Avvio rapido
 
@@ -131,7 +131,7 @@ dell'esecuzione. Passo per passo:
 6. `python scripts/make_figures.py && (cd scripts && python make_run.py)` — figure vettoriali e il contratto
    dell'esecuzione (`runs/<id>/manifest.json` + `checksums.sha256`).
 
-Sulla piattaforma documentata, una seconda esecuzione completa ha ripetuto i risultati scientifici bit per bit; i tempi,
+Sulla piattaforma documentata, una seconda esecuzione completa ha dato lo stesso `output/results.json`, campo per campo, salvo il tempo di esecuzione; i tempi,
 i registri dell'ambiente e i byte delle figure vettoriali possono differire. Che cosa dimostrano i sigilli, la portata
 onesta dell'affermazione di determinismo e ciò che non si può rieseguire: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -153,7 +153,7 @@ onesta dell'affermazione di determinismo e ciò che non si può rieseguire: [`RE
 | Isolation Forest, miglior F1 di validazione sulla griglia di percentili | 0,111 | 0,459 | 0,179 | |
 
 Le ultime due righe usano il migliore di 80 percentili di validazione. Con la ricerca su tutti i valori di validazione, post hoc,
-il loro F1 di test è 0,571 e 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
+i rispettivi valori di F1 di test sono 0,571 e 0,244 ([`output/supplement/family_thresholds.json`](output/supplement/family_thresholds.json)).
 
 ΔF1 (MLP − LR) = −0,007 [−0,055; +0,042]: indistinguibile da zero. ΔAUC-PR = −0,047
 [−0,111; +0,005]: LR davanti nel 95,6% delle repliche e in tutti i 20 seed. MLP sui 20 seed:
@@ -179,8 +179,8 @@ F1 0,815 ± 0,016, quindi la LR deterministica rientra nella variazione di addes
 sposta l'F1 dell'MLP molto più del passaggio tra MLP e LR ottimizzati, e la LR precede l'MLP nell'AUC-PR; senza ripesatura, la
 soglia conta appena e l'MLP è in testa, quindi la conclusione è condizionata alla ripesatura; la
 vittoria apparente dell'MLP con la griglia censurata è un artefatto di protocollo con spiegazione meccanica; il
-test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento; la pipeline è
-deterministica sulla piattaforma documentata, dove una seconda esecuzione completa ha ripetuto i risultati scientifici.
+test di robustezza alla prevalenza del materiale precedente è confutato da un difetto di ricampionamento; una seconda
+esecuzione completa sulla piattaforma documentata ha dato lo stesso `output/results.json`, salvo il tempo di esecuzione.
 
 **Non si afferma.** Che la soglia pesi più di qualunque cambio di famiglia di modelli: la migliore e la peggiore delle quattro
 differiscono di 0,639 nell'F1, più del guadagno di 0,545 della soglia, e ancora di 0,574 con la ricerca completa. Nulla sul "rilevamento delle frodi in generale". Un dataset, due giorni del 2013,
