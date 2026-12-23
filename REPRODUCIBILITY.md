@@ -119,7 +119,7 @@ in the two editions that has an output key against the outputs of both runs (see
 ## Test suite
 
 872 tests are collected. Without `data/creditcard.csv`, 9 of them are
-skipped (eight read the dataset and one shares their skip condition) and 863 run; CI downloads the dataset and runs those nine too.
+skipped (eight read the dataset and one shares their skip condition); CI downloads the dataset and runs those nine too.
 
 | File | Tests | Covers |
 |---|---|---|
